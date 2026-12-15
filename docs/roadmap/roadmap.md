@@ -14,12 +14,12 @@ BC Course Finder is a functional single-page app with search and filtering acros
 | R-002 | Course comparison | Select multiple courses to compare side-by-side | Unassigned | Planned |
 | R-003 | Improved search | Fuzzy matching, search highlighting, relevance ranking | Unassigned | Planned |
 | R-011 | Fill missing course descriptions | ~951 of 5,569 courses have no `publishedDescription` (mostly French-language and newer courses). Scrape from BC curriculum website or use browser-based search to retrieve descriptions for the remaining courses | Unassigned | Planned |
+| R-004 | Graduation planning | For each grad requirement (e.g. Language Arts 12, Career-Life Connections), list the courses that satisfy it, using the existing `gradRequirement` field. Answers "what do I need to graduate?" — the question the removed course map didn't | Unassigned | Planned |
 
 ## Medium-Term
 
 | ID | Feature | Description | Assigned | Status |
 |----|---------|-------------|----------|--------|
-| R-004 | Graduation planning | Help students see which courses satisfy grad requirements | Unassigned | Planned |
 | R-005 | Mobile optimization | Responsive design improvements for smaller screens | Unassigned | Planned |
 | R-010 | LLM chat interface | Natural language chat to explore course data — "what math courses are available in grade 11?", "which courses count toward graduation?", course recommendations based on interests | Unassigned | Planned |
 | R-012 | Self-serve account deletion | Delete-account button in profile UI → API route → Clerk `deleteUser`. Blocked on TD-019 (Clerk `user.deleted` webhook needed first, so `profiles`/`saved_filter_sets` rows don't orphan) | Unassigned | Planned |
