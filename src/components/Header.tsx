@@ -2,27 +2,44 @@ import Link from "next/link";
 import { SignOutButton } from "@clerk/nextjs";
 import { getSessionUser } from "@/lib/auth";
 
+/** Original mark: three stacked bars, echoing the course-map chip stacks. */
+function Mark() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" className="shrink-0">
+      <rect x="1" y="13" width="5.5" height="8" rx="1" className="fill-accent" />
+      <rect x="8.25" y="7" width="5.5" height="14" rx="1" className="fill-accent opacity-70" />
+      <rect x="15.5" y="1" width="5.5" height="20" rx="1" className="fill-ink" />
+    </svg>
+  );
+}
+
 export default async function Header() {
   const user = await getSessionUser();
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <div className="max-w-[880px] mx-auto px-4 h-12 flex items-center justify-between">
-        <span className="text-sm font-semibold text-[#1A1D21]">BC Course Finder</span>
-        <nav className="flex items-center gap-4 text-sm">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/80 backdrop-blur-md">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-6">
+        <Link href="/" className="flex items-center gap-2.5">
+          <Mark />
+          <span className="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink">
+            BC Course Finder
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-2.5 text-sm">
           {user ? (
             <>
               <a
                 href="/profile"
                 aria-label="Your profile"
-                className="w-8 h-8 rounded-full bg-[#1A1D21] text-white flex items-center justify-center text-sm font-semibold hover:bg-[#3C4043] transition-colors shrink-0"
+                className="w-9 h-9 rounded-[6px] bg-ink text-paper flex items-center justify-center text-sm font-semibold font-mono hover:opacity-85 transition-opacity shrink-0"
               >
                 {(user.email ?? user.userId)[0].toUpperCase()}
               </a>
               <SignOutButton redirectUrl="/">
                 <button
                   type="button"
-                  className="font-medium text-[#1A1D21] hover:text-[#6B7075] transition-colors"
+                  className="font-medium text-ink border border-line bg-surface rounded-[6px] px-3.5 py-2 hover:bg-surface-strong transition-colors"
                 >
                   Log out
                 </button>
@@ -31,12 +48,12 @@ export default async function Header() {
           ) : (
             <Link
               href="/login"
-              className="font-medium text-[#1A1D21] hover:text-[#6B7075] transition-colors"
+              className="font-medium text-paper bg-ink rounded-[6px] px-4 py-2 hover:opacity-85 transition-opacity"
             >
               Log in
             </Link>
           )}
-        </nav>
+        </div>
       </div>
     </header>
   );
