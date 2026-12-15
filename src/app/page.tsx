@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { CourseListItem } from "@/lib/types";
 import { filterCourses, getFilterOptions, filtersEqual, emptyFilters, type Filters } from "@/lib/search";
 import type { SavedFilterSet } from "@/lib/user-types";
-import CourseMap from "@/components/CourseMap";
 
 const PAGE_SIZE = 50;
 
@@ -196,13 +195,6 @@ export default function Home() {
           ))}
         </dl>
       </header>
-
-      {/* Course map */}
-      {courses && courses.length > 0 && (
-        <div className="mt-16 sm:mt-20">
-          <CourseMap courses={courses} filters={filters} onToggle={toggleFilter} />
-        </div>
-      )}
 
       {/* Explore panel */}
       <section

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SignOutButton } from "@clerk/nextjs";
 import { getSessionUser } from "@/lib/auth";
 
-/** Original mark: three stacked bars, echoing the course-map chip stacks. */
+/** Original mark: three stacked bars. */
 function Mark() {
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" className="shrink-0">
