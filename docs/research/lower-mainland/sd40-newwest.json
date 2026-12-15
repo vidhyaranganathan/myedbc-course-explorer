@@ -1,0 +1,326 @@
+{
+  "district": "New Westminster",
+  "sd": "SD40",
+  "schools": [
+    {
+      "name": "New Westminster Secondary School (NWSS)",
+      "url": "https://newwestschools.ca/nwss/",
+      "grades": "9-12",
+      "notes": "District's main (and only main) secondary school, ~2,400 students in grades 9-12; 820 6th Street (source: https://newwestschools.ca/our-schools/new-westminster-secondary-school/ and https://newwestschools.ca/our-schools/). District page links to https://nwss.ca/ which is blocked; school content is mirrored at newwestschools.ca/nwss/.",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "not found - no AP courses or mention of Advanced Placement in the 2027-2028 NWSS Course Description Booklet or on NWSS/district pages; site search for 'advanced placement' returned no results (the IB FAQ only links to UBC's IB/AP admissions page).",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "not_found"
+        },
+        {
+          "type": "IB",
+          "name": "IB Diploma Programme (Grades 11-12)",
+          "details": "Full IB DP in grades 11 and 12; also 'Partial IB Courses' pathway (individual courses -> IB certificate). Six subjects, 3-4 at HL, plus TOK, Extended Essay, CAS. Subjects listed: Group 1 English A: Language and Literature (SL), English A: Literature (HL); Group 2 French B HL (for French Immersion students), French B SL, Spanish ab initio; Group 3 Global Politics, Psychology, Environmental Systems and Societies; Group 4 Biology, Chemistry, Physics, ESS; Group 5 Math Analysis and Approaches, Applications and Interpretation. 'Offerings depend on enrolment each year.' Application with written statements; 2027-28 application available late Nov 2026 after IB Info Night (Nov 24). IB Diploma + BC Dual Dogwood possible (complete FI through gr 10 and Sciences humaines 11 before IB; French B HL). Coordinator: Pawel Korczyk.",
+          "source": "https://newwestschools.ca/nwss/programs/international-baccalaureate/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf ; https://newwestschools.ca/nwss/programs/international-baccalaureate/admissions-and-policies/ ; https://newwestschools.ca/nwss/programs/international-baccalaureate/frequently-asked-questions/",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (secondary continuation) / Double Dogwood",
+          "details": "Continuation of Early (K/1) and Late (Gr 6) French Immersion. Double Dogwood requires Français langue seconde 10, 11, 12 plus three additional 4-credit courses taught in French, at least one at gr 11/12. Gr 10-12 French-taught courses in booklet: Éducation physique et santé 10 (FPHED10), Français langue seconde-immersion 10 (FFRAL10), FILA 11 Communication orale 11 (FSPLG11), FILA Études du cinéma et de la littérature francophone 11 (FLTST11), FILA Médias et communication numérique 11 (FNMD-11), Français langue seconde-immersion 12 (FFRAL12), Explorations en sciences humaines 11 (FEPSS11), Justice sociale 12 (FSJF-12), Sciences humaines 10 (FSCH-10). No Programme francophone found.",
+          "source": "https://newwestschools.ca/nwss/programs/french-immersion/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy (Gr 9-12)",
+          "details": "In partnership with Pacific Rim Hockey; on-ice, off-ice and classroom; open to male and female students; requires prior skating and some hockey experience. Codes YLRA-0A-1D / YLRA-1AHO-1D / YLRA-2BHO-1D.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Football Program 10-12 (Integrated Football Education Program)",
+          "details": "After school; Hyacks Football team + off-season program; codes YLRA-0AFB, YLRA-1A4FB, YLRA-2BFB. Also new Fitness and Conditioning 11 & 12: Football (MFTCD11FB/MFTCD12FB), open gr 10-12.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Lacrosse Program 10-12",
+          "details": "Codes YLRA-0ALA / YLRA-1ALA / YLRA-2BLA; on-field skills, strength & conditioning, sports psychology, nutrition.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Basketball Skills 10-12 and Volleyball Skills 10-12",
+          "details": "After-school credit courses (YLRA-0ABB/1ABB/2BBB; YLRA-0C/1C/2).",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Musical Theatre Auditioned Program (Gr 9-12)",
+          "details": "Audition-based; not offered every year; next production Feb/Mar 2027 (auditions March 2026). Streams: cast, crew leadership, running crew, hair & makeup, orchestra. Credits via Theatre Company (MT), Musical Theatre, Theatre Production, Hair and Makeup courses.",
+          "source": "https://newwestschools.ca/nwss/departments/visual-and-performing-arts/musical-theatre-drama/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Dance Company 10/11/12 (by audition)",
+          "details": "MDNCM10/11/12; booklet mentions 'NW Hyacks' Jazz/Lyrical Team performing at community events and competing.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Douglas College Healthcare Partnership",
+          "details": "Grade 12; up to six university-transferable courses Jan-Aug: Academic Foundations for Potential Nursing / Psychiatric Nursing / Health Information Management Applicants; Medical Office Administration Certificate (with practicum) full-time Sept-April (MOA listed on web page). District pays tuition.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "SFU SIAT Creative Technology Micro-Certificate",
+          "details": "Grade 12; IAT 102 Graphic Design (Sep-Dec), IAT 165 Game Design and Development (Jan-Apr), IAT 199 Creative Projects (May-Jun) at SFU Surrey, evenings.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "KPU Computer Aided Design and Drafting (CADD Citation)",
+          "details": "CADD 1100, 1150, 1160, 1110; Sept-June, Tue in person / Thu online, 4-7pm at KPU Cloverdale.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Programs being considered for 2027-2028",
+          "details": "WCC Early Childhood Education Certificate; WCC Dental Assisting Certificate; VCC Health Care Assistant Certificate; BCIT Essential Technical Skills summer program (ACED 1200, 1215, 1225); BCIT Diplomas 1st year; BCIT Flexible Learning (NURS 1005, BLDT 1202). Listed as 'being considered', not confirmed.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - on-site: Carpentry Foundation",
+          "details": "Gr 11-12, semester 2, NWSS + 6 weeks at BCIT; 16 gr-12 credits; Level 1 technical training (SkilledTradesBC). Application + interview.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/train-in-trades/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - on-site: Plumbing Level 1",
+          "details": "Gr 11-12, semester 1, NWSS + 4 weeks at UA Piping Industry College; 16 credits.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/train-in-trades/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - on-site: Professional Cook 1",
+          "details": "Gr 11-12, semester 2, NWSS + 4 summer weeks at VCC; 20 credits; requires FoodSafe and a Culinary Arts course.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/train-in-trades/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - off-site (Grade 12)",
+          "details": "District requests seats/pays tuition at partner PSIs, e.g. CNC Machinist, Auto Service Technician, Heavy Mechanical, HVAC, Auto Collision & Refinishing, Aircraft Maintenance Engineer, Baking & Pastry Arts, Electrical, Metal Fabrication, Cabinetmaking, Welding, Security Systems Technician, Marine Technician, Millwright, Motorcycle Technician, Appliance Technician, Horticulture, Hair Design. 4-12 courses of credit.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/train-in-trades/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Explore Trades Skills - Construction 12 (MSTX-2A)",
+          "details": "120 hours hands-on across electrical, piping, framing, carpentry etc.; regular block class, gr 10-12, 4 credits.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/youth-explore-skilled-trades/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Work in Trades 11/12",
+          "details": "Mentioned as an option toward CLC 12's 30 hours of work exploration; WRK $1,000 scholarship info (requires SkilledTradesBC youth apprentice registration). No separate course description found.",
+          "source": "https://newwestschools.ca/nwss/programs/dualcredit/train-in-trades/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Work Experience 12A/12B (MWEX-2A/2B)",
+          "details": "Application + interview; unpaid community placements; coordinator Ms. Gurba.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf ; https://newwestschools.ca/nwss/departments/career-programs/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Leadership courses",
+          "details": "Athletics Leadership, Student Activity Leadership, Performing Arts Leadership 10/11/12 (YCPA codes); application, interview, teacher recommendation.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Honours courses (Gr 10)",
+          "details": "English First Peoples Writing 10 Honours, French 10 Honours, Foundations of Math & Pre-Calculus 10 Honours, Science 10 Honours, Social Studies 10 Honours. ('Academic Enrichment' appears in the booklet TOC but no separate section was found.)",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Indigenous education / English First Peoples courses",
+          "details": "EFP Writing 10, EFP Literary Studies 10, EFP Spoken Language 10, EFP Literary Studies and New Media 11, EFP 12, BC First Peoples 12.",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf ; https://newwestschools.ca/nwss/programs/indigenous-education/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Modern languages",
+          "details": "French (core), Japanese, Korean, Punjabi, Spanish (gr 10-12 levels vary; see booklet).",
+          "source": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "SIGMA Alternate Secondary School (Learning Pathway, Grades 10-12)",
+      "url": "https://newwestschools.ca/nwss/programs/sigma/",
+      "grades": "10-12",
+      "notes": "Type 3 Learning Pathway located within NWSS (820 Sixth Street); smaller classes, continuous enrollment.",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Alternate education (Type 3 Learning Facility)",
+          "details": "Smaller class sizes, continuous enrolment, flexible timetables, on-site counselling, one-on-one teacher support.",
+          "source": "https://newwestschools.ca/our-schools/learning-pathways/ ; https://newwestschools.ca/nwss/programs/sigma/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "POWER Alternate Secondary School (Learning Pathway, Grades 10-12)",
+      "url": "https://newwestschools.ca/our-schools/learning-pathways/",
+      "grades": "10-12",
+      "notes": "200 - 1065 Columbia Street. Program details beyond the Learning Pathways description not found (growth plan PDF not fetched).",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Alternate education (Type 3 Learning Facility)",
+          "details": "Individualized differentiated instruction, specialized program delivery, integrated counselling.",
+          "source": "https://newwestschools.ca/our-schools/learning-pathways/",
+          "status": "offered"
+        }
+      ]
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "IB",
+      "name": "International Baccalaureate",
+      "details": "Offered at NWSS only, grades 11-12.",
+      "schools": [
+        "New Westminster Secondary School"
+      ],
+      "source": "https://newwestschools.ca/programs-services/programs-of-choice/international-baccalaureate/",
+      "status": "offered"
+    },
+    {
+      "type": "French Immersion",
+      "name": "Early (K/1) and Late (Gr 6) French Immersion",
+      "details": "Early FI at École Herbert Spencer and École Lord Tweedsmuir (K-5); Late FI at École Glenbrook Middle; both join in grade 8 and continue to grade 12 (NWSS); Double Dogwood.",
+      "schools": [
+        "New Westminster Secondary School"
+      ],
+      "source": "https://newwestschools.ca/programs-services/programs-of-choice/french-immersion/",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Dual credit (tuition covered by district)",
+      "details": "Pathways in healthcare, science and technology, creative technology, design, skilled trades. Application deadline example: March 31, 2026; career coordinator Tammy McArthur.",
+      "schools": [
+        "New Westminster Secondary School"
+      ],
+      "source": "https://newwestschools.ca/programs-services/programs-of-choice/dualcredit/ ; https://newwestschools.ca/nwss/programs/dualcredit/",
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "New West Online Learning (Provincial Online Learning School)",
+      "details": "Grades 9-12 incl. adults; full-time or individual courses. Gr 10-12 courses listed include English 10, Literary Studies 11, EFP 12, English Studies 12, FMP 10, Workplace Math 10/11, Foundations 11, Pre-Calc 11/12, PHE 10, Fitness & Conditioning 12, Science 10, Chemistry 11/12, Life Sciences 11, Science for Citizens 11, Physics 11/12, Anatomy & Physiology 12, SS 10, 20th Century World History 12, BC First Peoples 12, Law Studies 12, CLE 10, CLC 12, Entrepreneurship 12.",
+      "schools": [],
+      "source": "https://newwestschools.ca/programs-services/adult-and-online-learning/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Adult learning",
+      "details": "Graduation completion, Adult Foundations courses; in-person, self-paced or online.",
+      "schools": [],
+      "source": "https://newwestschools.ca/programs-services/adult-and-online-learning/",
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Summer learning - full credit courses",
+      "details": "Page exists (link seen on district site); contents not fetched.",
+      "schools": [],
+      "source": "https://newwestschools.ca/programs-services/summer-learning/full-credit-courses/",
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Extracurriculars (NWSS)",
+      "details": "Hyacks Athletics (teams, intramurals; site newwestschools.ca/hyacksathletics); Student Leadership Council (annual Food Drive); clubs list (2023-24) includes Badminton, Chess, Debate, Drama, Esports, Engineering, French Peer Tutoring, GSA, Hip Hop, Math, Model UN, Peer Tutoring, Physics, Powerlifting, Reach for the Top, Science Challengers, STEM, Theatre Tech, Creative Writing, Environment, Interact, Japan Club, Rubik's Cube and others.",
+      "schools": [
+        "New Westminster Secondary School"
+      ],
+      "source": "https://newwestschools.ca/nwss/students/student-activities/ ; https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2025/07/NWSS-Clubs-2023-24.pdf ; https://newwestschools.ca/hyacksathletics/",
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "NWSS",
+      "url": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/NWSS-Course-Description-Booklet-2027-2028-FINAL-1.pdf",
+      "verified": true,
+      "title": "2027-2028 Course Description Booklet (105 pp.)"
+    },
+    {
+      "school": "NWSS",
+      "url": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/MWSS-Courses-at-a-Glance.pdf",
+      "verified": true,
+      "title": "NWSS Courses at a Glance 2027-2028"
+    },
+    {
+      "school": "NWSS",
+      "url": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/11/Booklet-M29-Web.pdf",
+      "verified": true,
+      "title": "IB Diploma Programme Handbook"
+    },
+    {
+      "school": "NWSS",
+      "url": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2026/12/ELL-Grade-10-12-Course-Planning-Menus.pdf",
+      "verified": true,
+      "title": "ELL Grade 10-12 Course Planning Menus"
+    },
+    {
+      "school": "NWSS",
+      "url": "https://newwestschools.ca/nwss/wp-content/uploads/sites/7/2025/07/double-dogwood-courses-in-French-SD40.pdf",
+      "verified": true,
+      "title": "Double Dogwood info sheet (dated 1/16/2017)"
+    },
+    {
+      "school": "NWSS",
+      "url": "https://newwestschools.ca/nwss/students/course-selection/",
+      "verified": true,
+      "title": "Course selection page (MyEd entry windows Jan 4-Feb 2 for gr 10-12; Jan 14-Feb 12 incoming gr 9)"
+    }
+  ],
+  "blocked_urls": [
+    "https://nwss.ca/ (blocked; content mirrored at newwestschools.ca/nwss/)",
+    "https://newwestonlinelearning.ca/ (not fetched, other host)",
+    "https://newwestadultlearning.ca/ (not fetched, other host)",
+    "https://nwssgradinfo.weebly.com/ (not fetched, other host)",
+    "SIGMA calendar on sd40bcca-my.sharepoint.com (not fetched)",
+    "Microsoft Forms application links (not fetched)"
+  ],
+  "notes": "NWSS is the only main secondary school in SD40 (grades 9-12); SIGMA and POWER are Type 3 alternate learning pathways for gr 10-12. No AP found anywhere. No Programme francophone (SD93) information on SD40 site. Several NWSS course-planning templates on the course-selection page were placeholders ('Link-live-soon.jpg') as of 2026-12-15. Course fees not yet published in booklet. Dual credit 'new programs being considered' are not confirmed offerings.",
+  "retrieved": "2026-12-15"
+}

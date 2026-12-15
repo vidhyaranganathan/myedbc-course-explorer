@@ -1,0 +1,1156 @@
+{
+  "district": "Surrey",
+  "sd": "SD36",
+  "schools": [
+    {
+      "name": "Clayton Heights Secondary",
+      "url": "https://www.surreyschools.ca/clyhts",
+      "programs": [
+        {
+          "type": "Dual Credit",
+          "name": "Career Centre programs",
+          "details": "Career page promotes Youth Train in Trades (Level 1 training in 'more than 12 recognized trades', tuition paid) plus Community & Public Safety, Intro to Practice for Child & Youth Care Counsellors, Intro to Legal Office Procedures, Intro to Health Science, Explorations in Aviation Careers, Education Assistant Diploma, Drafting/CADD Citation.",
+          "source": "https://www.surreyschools.ca/clyhts/career",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Earl Marriott Secondary",
+      "url": "https://www.surreyschools.ca/earlmarriott",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Advanced Placement (AP) Psychology 12, Advanced Placement (AP) Statistics 12 (offered to grades 11 and 12) - per Course Catalogue 2026-2027. AP Program page: 'Due to limitations in space and exam supervisors we are unable to offer AP exams for non-EMS students.' (Vice Principal - AP Coordinator listed).",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/course-catalogue-2026-27.b5744e198063.pdf",
+          "status": "offered",
+          "also_source": "https://www.surreyschools.ca/earlmarriott/ap-program"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy",
+          "details": "Academies page: 'For information on the Hockey Academy, visit https://www.emshockeyacademy.com/' (external site not verified).",
+          "source": "https://www.surreyschools.ca/earlmarriott/academies",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion",
+          "details": "Listed by district as a Secondary French Immersion (8-12) location (South Surrey/White Rock). School has its own French Immersion page and separate FI course planning sheets for grades 9-11.",
+          "source": "https://www.surreyschools.ca/page/141443/french-immersion-k-12",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Career Centre program options",
+          "details": "Career page lists Skilled Trades Co-op, Youth Train in Trades, Youth Work in Trades, Academic Dual Credit.",
+          "source": "https://www.surreyschools.ca/earlmarriott/career",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Elgin Park Secondary",
+      "url": "https://www.surreyschools.ca/elginpark",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Enhanced French (8-12)",
+          "details": "District lists Elgin Park as one of three Enhanced French secondary locations (follow-up to Intensive French 6-7).",
+          "source": "https://www.surreyschools.ca/page/141447/intensive-french-6-7-and-enhanced-french-secondary",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Gifted (counselling)",
+          "details": "Counselling page lists a counsellor covering 'Lo-Sha + Gifted' (no further program details).",
+          "source": "https://www.surreyschools.ca/elginpark/counselling",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Enver Creek Secondary",
+      "url": "https://www.surreyschools.ca/envercreek",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Senior Punjabi",
+          "details": "District Punjabi page lists Enver Creek as a Secondary Punjabi location.",
+          "source": "https://www.surreyschools.ca/page/141451/punjabi-language-5-8",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Scimatics",
+          "details": "School has a 'Scimatics' department/program page listing 5 teachers; no description on page.",
+          "source": "https://www.surreyschools.ca/envercreek/scimatics",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Career Education programs",
+          "details": "Work Experience inside timetable (8 credits) / outside (4 credits); Youth Work in Trades (16 possible credits); District Partnership Programs (4-32 possible credits); Academic Dual Credit (4 credits). Applications due before spring break.",
+          "source": "https://www.surreyschools.ca/envercreek/career-education",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Studio Arts 12, Biology 12 AP, Chemistry 12 AP (as named in the 2026-2027 course selection booklet's course flowcharts; Biology/Chemistry shown as 'Biology 12 / Biology 12 AP' and 'Chemistry 12 / Chemistry 12 AP').",
+          "source": "https://media.surreyschools.ca/media/Default/frf/course-selection-2026-2027-compressed.315b57197397.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Fleetwood Park Secondary",
+      "url": "https://www.surreyschools.ca/fltsec",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Science & Technology Co-op 12",
+          "details": "Specialized 4-block program for grade 12 students interested in computer science, mathematics or engineering (formerly Computer Science Co-op).",
+          "source": "https://www.surreyschools.ca/fltsec/science-technology-co-op-12",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "District partnership programs (career page)",
+          "details": "Career page lists district partnership programs incl. Automotive Service Technician, Baking and Pastry Arts, Carpentry, Collision and Refinishing, Community and Public Safety (CAPS 140), Construction Craft Worker, Culinary Arts, Drafting/CADD, Electrical, Explorations in Aviation Careers, Graphic Design, Hairdressing, Heavy Mechanical, Horticulture, Intro to Health Science, Intro to Legal Office Procedures, Intro to Practice for Child & Youth Care Counsellor, Metal Fabrication, Millwright, Nursing, Painting, Piping, Welding; marks Education Assistant and Emily Carr Headstart in Art as SUSPENDED.",
+          "source": "https://www.surreyschools.ca/fltsec/career",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Frank Hurt Secondary",
+      "url": "https://www.surreyschools.ca/frankhurt",
+      "programs": [
+        {
+          "type": "Trades",
+          "name": "Carpentry (district partnership, KPU)",
+          "details": "District lists Frank Hurt as one of two host sites (with Guildford Park) for the 21-week KPU Carpentry program.",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Frank Hurt Math Academy (club)",
+          "details": "After-school club: CEMC contest preparation and 'Math Ninjas' homework club (a club, not a course academy).",
+          "source": "https://www.surreyschools.ca/frankhurt/clubs",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Fraser Heights Secondary",
+      "url": "https://www.surreyschools.ca/fraserheights",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Enhanced French (8-12)",
+          "details": "District Enhanced French location.",
+          "source": "https://www.surreyschools.ca/page/141447/intensive-french-6-7-and-enhanced-french-secondary",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Integrated Math & Science Program",
+          "details": "Homepage links 'Integrated Math & Science Program at Fraser Heights Secondary' to fhscienceacademy.ca (blocked, details not verified).",
+          "source": "https://www.surreyschools.ca/fraserheights",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Grandview Heights Secondary",
+      "url": "https://www.surreyschools.ca/grandviewheights",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "Hockey Academy 8-9 and 10-12",
+          "details": "Course selection page: 'Courses by Application' include Hockey Academy 8 & 9 and Hockey Academy 10-12 (application + teacher reference for new applicants).",
+          "source": "https://www.surreyschools.ca/grandviewheights/page/196621/course-selection",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Courses by application",
+          "details": "Dance Company 9-12 (audition), Leadership 9, PHE Leadership 10, Senior Leadership 11/12, Peer Tutoring 11/12, Lab Tech 12, Bio-Chemistry Co-op, Humanities Adventure Co-op, Business Co-op.",
+          "source": "https://www.surreyschools.ca/grandviewheights/page/196621/course-selection",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP English Literature and Composition 12 (grade 12 English option listed in the Grade 11 'Course Selection 2026-2027' presentation). The full Course Description Booklet is not linked on the course-selection page; Grade 10 presentation (2026-2027) has no AP.",
+          "source": "https://media.surreyschools.ca/media/Default/frf/grade-11-course-selection-presentation-2027-2026.31e030200085.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Guildford Park Secondary",
+      "url": "https://www.surreyschools.ca/guildfordpark",
+      "programs": [
+        {
+          "type": "Trades",
+          "name": "Carpentry (district partnership, KPU)",
+          "details": "District lists Guildford Park as a host site for the KPU Carpentry program.",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Bridge Program (Welcome Centre)",
+          "details": "District lists Bridge Program for newcomer ELL high-school students at ELL Welcome Centre & Guildford Park Secondary.",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Course Description Booklet Grades 8-12 2026-2027 read in full: no AP courses listed (Calculus 12 offered as a regular course).",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/course-description-booklet-gr-8-12-2026-2027.119e9a197869.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Johnston Heights Secondary",
+      "url": "https://www.surreyschools.ca/johnht",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "IB Diploma Programme (grades 11-12)",
+          "details": "Authorized IB DP school. District program of choice open to all SD36 students (apply in grade 10, applications available in January; must attend JH for grades 11-12; own transportation). 3 HL + 3 SL courses plus TOK, CAS, EE.",
+          "source": "https://www.surreyschools.ca/johnht/dp-diploma-programme",
+          "status": "offered"
+        },
+        {
+          "type": "IB",
+          "name": "IB Middle Years Programme (grades 8-10)",
+          "details": "District: MYP offered at Johnston Heights. School page: authorized IB MYP school.",
+          "source": "https://www.surreyschools.ca/page/141449/international-baccalaureate-8-12",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Partnership Programs and Dual Credit Courses (school page)",
+          "details": "District Partnership Programs listed: Automotive Service Technician, Business Prep, CADD/Drafting, Carpentry, Collision and Refinishing Common Core, Construction Craft Worker, Culinary Arts, Electrical, Explorations in Aviation Careers, Hairstylist, Heavy Mechanical Trades Foundation, Horticulture, Metal Fabrication, Millwright, Nursing Prep, Piping, Welding (grade 11s apply in February for grade 12). Dual credit courses (KPU, Douglas, SFU, Emily Carr, NVIT): Graphic Design, Head Start in Art - Creative Processes, Integrated Math and Science, Introduction to Health Science, Introduction to the Criminal Justice System. Tuition covered.",
+          "source": "https://www.surreyschools.ca/johnht/partnership-programs-and-dual-credit-courses",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Grade 10/11/12 Course Selection 2026-2027 sheets read: no AP courses listed (senior academic options are IB HL/SL courses). Main course guide (smore.com) not readable.",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/grade-12.fb121b198565.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Kwantlen Park Secondary",
+      "url": "https://www.surreyschools.ca/kwantlenpark",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion",
+          "details": "District FI location. School page: grades 8-10 take FRAL, Sciences humaines, Sciences and Education physique in French; grades 11-12 take FRAL and Histoire 12 (World History 12) in French; graduates receive a 'Double Dogwood'.",
+          "source": "https://www.surreyschools.ca/kwantlenpark/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Introduction to the Criminal Justice System (NVIT)",
+          "details": "District program list gives location as Kwantlen Park Secondary (note: the district course page itself says Tuesday evenings at Queen Elizabeth Secondary - conflicting).",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Career Centre offerings",
+          "details": "District Partnership Programs, Dual Credit Courses, Youth Work in Trades, Work Experience, Science Co-op, Capstone support.",
+          "source": "https://www.surreyschools.ca/kwantlenpark/career",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Biology 12 (ABIO-12--S; students must also register for Anatomy and Physiology 12 Honours), AP Chemistry 12 (ACHE-12--S).",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/course-planning-guide-2026-2027.40c0a3197321.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "L.A. Matheson Secondary",
+      "url": "https://www.surreyschools.ca/lamath",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Matheson Co-op",
+          "details": "One-semester Co-op: a Social Science 12 (Law/Political Studies/Economics 12), Composition 11, Spoken Language, CLC 12, 2 work experiences = 5 courses / 20 credits in Semester 2.",
+          "source": "https://www.surreyschools.ca/lamath/career",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades / Youth Work in Trades",
+          "details": "Career page lists Youth Train in Trades apprenticeships (Electrical, Culinary) and Youth Work in Trades; summer dual credit after grade 11: Intro to Health Sciences (KPU), Practice for Child and Youth Care Counsellors (Douglas), Intro to Legal Office Procedures (KPU) - 3 post-secondary credits + 4 HS credits each.",
+          "source": "https://www.surreyschools.ca/lamath/career",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Next 100 Years mentorship",
+          "details": "District lists L.A. Matheson among sites (with Tamanawis) for the RCMP/SD36 Next 100 Years mentorship program; TEAM after-school mentorship (grades 8-9) at LA Matheson & Queen Elizabeth.",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Afro-Canadian Diaspora (APCS-11--Y; linear, 8 credits combined with another senior Social Studies course). Listed among 2026-2027 Grade 11/12 Social Studies options; not in the handbook's 2027-2028 list.",
+          "source": "https://media.surreyschools.ca/media/Default/frf/2026-2027-graduation-course-handbook.181ff5199438.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Lord Tweedsmuir Secondary",
+      "url": "https://www.surreyschools.ca/tweeds",
+      "programs": [
+        {
+          "type": "Trades",
+          "name": "Automotive Service Technician (district partnership, KPU)",
+          "details": "21-week program held at Lord Tweedsmuir Jan-May plus June at KPU Tech Cloverdale; credit for 5 HS courses, SkilledTradesBC Certificate of Qualification, KPU Certificate.",
+          "source": "https://www.surreyschools.ca/careereducation/page/131070/automotive-service-technician",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Science Co-op",
+          "details": "Career page links a 'sciencecoopbrochure' and co-op application PDF (contents not verified).",
+          "source": "https://www.surreyschools.ca/tweeds/career",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Grade 10-12 Course Planning Guide 2027-2028 read in full: no AP courses listed (Calculus 12 offered as a regular course).",
+          "source": "https://media.surreyschools.ca/media/Default/frf/grade-10-12-course-planning-guide-2027-2028-final.192720214209.pdf",
+          "status": "not_found"
+        },
+        {
+          "type": "Academy",
+          "name": "Lord Tweedsmuir Hockey Academy (PE 10 Hockey Skills Academy)",
+          "details": "Optional semester course delivered through the Hockey Canada Skills Academy model; earns a PE credit in place of regular PE; open to players of all skill levels; 40+ on-ice sessions per semester.",
+          "source": "https://media.surreyschools.ca/media/Default/frf/grade-10-12-course-planning-guide-2027-2028-final.192720214209.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "North Surrey Secondary",
+      "url": "https://www.surreyschools.ca/northsurreysecondary",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Enhanced French (8-12)",
+          "details": "District Enhanced French location.",
+          "source": "https://www.surreyschools.ca/page/141447/intensive-french-6-7-and-enhanced-french-secondary",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Explorations in Aviation Careers (BCIT)",
+          "details": "District lists location North Surrey Secondary & BCIT; school page says 'Information to come'.",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Panorama Ridge Secondary (Ecole)",
+      "url": "https://www.surreyschools.ca/panoramaridge",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion",
+          "details": "District FI location; school has FI course planning sheets (FRIM) for grades 8-12.",
+          "source": "https://www.surreyschools.ca/panoramaridge/course-planning",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Piping Foundations (district partnership, KPU)",
+          "details": "28-week program Feb to third week of August; classes held at Panorama Ridge Secondary.",
+          "source": "https://www.surreyschools.ca/careereducation/page/131097/piping",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Co-op classes",
+          "details": "Careers page references Science and Leadership Co-Op classrooms, Capstone projects.",
+          "source": "https://www.surreyschools.ca/panoramaridge/careers",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Biology 12 (students write the AP exam in May; also earn credit for Anatomy & Physiology 12).",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/course-selection-handbook-2027-2028.9c123d214283.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Princess Margaret Secondary",
+      "url": "https://www.surreyschools.ca/pmarga",
+      "programs": [
+        {
+          "type": "Trades",
+          "name": "Electrical (district partnership, BCIT)",
+          "details": "One-semester program Feb to mid-July; students attend class at Princess Margaret Secondary.",
+          "source": "https://www.surreyschools.ca/careereducation/page/131089/electrical",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Course Selection Booklet 2027-2028 read in full: no AP courses listed (Calculus 12 offered as a regular course).",
+          "source": "https://media.surreyschools.ca/media/Default/frf/course-selection-booklet-2027-2028.2185f4213172.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Queen Elizabeth Secondary",
+      "url": "https://www.surreyschools.ca/queene",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Inter-A (8-12)",
+          "details": "District program of choice: leadership/service 'school within a school' (~160 students); grades 10-12 offer Literature & Composition, Social Studies (History, Geography, Social Justice, Law), Pre-Calculus/Foundations Math, French, Life Science/Chemistry/Physics, PHE, Studio Arts.",
+          "source": "https://www.surreyschools.ca/page/141448/inter-a-8-12",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Co-op Program",
+          "details": "2026-27: Automotive (full day, 24 credits), Science (half day, 12 credits). 2027-28 offered: Automotive, Business, Humanities, Robotics, Science. Grade 10s apply in Jan/Feb.",
+          "source": "https://www.surreyschools.ca/queene/co-op-opportunities",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Intro to Practice for Child and Youth Care Counsellors (Douglas College); Intro to the Criminal Justice System (NVIT CRIM 131)",
+          "details": "District lists CYC course at QE; CRIM 131 course page says Tuesday evenings Sept-Dec at Queen Elizabeth Secondary.",
+          "source": "https://www.surreyschools.ca/careereducation/page/131064/community-and-public-safety",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "YELL (Young Entrepreneurship and Leadership Launchpad)",
+          "details": "Course delivered with YELL Canada; district lists location Queen Elizabeth.",
+          "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "26-27 Gr 11 and 12 Handbook read in full: no AP courses listed (Pre-Calculus & Calculus 12, 8 credits, is offered but not described as AP).",
+          "source": "https://media.surreyschools.ca/media/Default/frf/26-27-gr-11-and-12-handbook.87e5eb198351.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Salish Secondary (Ecole)",
+      "url": "https://www.surreyschools.ca/salish",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion",
+          "details": "District FI location (Cloverdale/Clayton); school publishes Grade 10 FRIMM course selection sheet.",
+          "source": "https://www.surreyschools.ca/salish/2027-2028-course-selection-information",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Career courses",
+          "details": "CLE 10 / CLE 10-LEAD; CLC 12; Work Experience 12; Youth in Trades.",
+          "source": "https://www.surreyschools.ca/salish/career-education",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Pre-Calculus 12/AP Calculus 12, AP Computer Science A (also listed in ENGAGE as 'Computing Science AP (gr 12)'), AP Studio Art 12 - (Drawing, 2D Design or 3D Design) (Grade 12, teacher approval).",
+          "source": "https://media.surreyschools.ca/media/Default/frf/grade-10-12-course-booklet-2027-2028.3bccbb213623.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Semiahmoo Secondary",
+      "url": "https://www.surreyschools.ca/semiahmoo",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "IB Diploma Programme (district program of choice)",
+          "details": "Courses: Group 1 English A Literature HL/SL, Self-Taught Language A SL; Group 2 French B SL, Spanish B SL; Group 3 Geography HL/SL, History HL/SL; Group 4 Biology HL/SL, Chemistry HL, Physics HL; Group 5 Math Analysis & Approaches HL/SL; Group 6 Visual Arts HL. Three pathways: Natural Sciences, Life Sciences, Humanities. Applications for non-SD36 students also posted (2027-2029).",
+          "source": "https://www.surreyschools.ca/semiahmoo/courses",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Courses by application",
+          "details": "Laboratory Technology 12, Directing and Script Development 11/12, Theatre Production 11/12, Peer Tutoring 11/12, Yearbook 10-12, Athletic Leadership 10-12, Intramural Leadership 11/12, Student Leadership 9-12.",
+          "source": "https://www.surreyschools.ca/semiahmoo/course-selection",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "26-27 Course Guide (2026/2027) read in full: no AP courses listed; school offers the IB Diploma Programme.",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/26-27-course-guide.e034b6197875.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Sullivan Heights Secondary",
+      "url": "https://www.surreyschools.ca/sullivanheights",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Draft Gr 11-12 Course Catalogue 2026-2027 read: no AP course listed. Only 'Pre-AP Literary Studies 11 (MLST11 PRE AP)', described as for students who wish to pursue AP English studies in grade 12; no grade 12 AP course appears in the catalogue or the Grade 11s-into-12 presentation.",
+          "source": "https://media.surreyschools.ca/media/Default/frf/draft-gr-11-12-course-catalogue-2026-2027.f96170197941.docx",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Tamanawis Secondary",
+      "url": "https://www.surreyschools.ca/tamanawis",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Senior Punjabi",
+          "details": "District Punjabi page lists Tamanawis as a Secondary Punjabi location.",
+          "source": "https://www.surreyschools.ca/page/141451/punjabi-language-5-8",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Culinary Arts (district partnership, VCC)",
+          "details": "21-week program delivered at Tamanawis in semester 2; credit for 5 HS courses + Progressive Trades Level 1 Technical Training.",
+          "source": "https://www.surreyschools.ca/careereducation/page/131086/culinary-arts",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Pre-Calculus 12 & AP Calculus (PC 12 AP; year-long, prepares for the AP exam in May). Pre-AP courses also listed: Foundations of Mathematics and Pre-Calculus 10 Pre-AP, Pre-Calculus 11 Pre-AP.",
+          "source": "https://media.surreyschools.ca/media/Default/medialib/2026-2027-course-selection-book.82421e197855.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Cloverdale Learning Centre",
+      "url": "",
+      "programs": [],
+      "note": "District school list (DivSeniorHigh); no site fetched"
+    },
+    {
+      "name": "North Surrey Learning Centre",
+      "url": "",
+      "programs": [
+        {
+          "type": "Trades",
+          "name": "Hairstylist (district partnership)",
+          "details": "Two-semester program starting semester 2 with two salon work-experience placements.",
+          "source": "https://www.surreyschools.ca/careereducation/page/131091/hairstylist",
+          "status": "offered"
+        }
+      ],
+      "note": "District school list; hosts Hairstylist district partnership program"
+    },
+    {
+      "name": "Invergarry Adult Education Centre",
+      "url": "",
+      "programs": [],
+      "note": "District school list (adult)"
+    },
+    {
+      "name": "Queen Elizabeth Continuing Education",
+      "url": "",
+      "programs": [],
+      "note": "District school list (adult)"
+    },
+    {
+      "name": "Education Services School",
+      "url": "",
+      "programs": [],
+      "note": "District school list"
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "IB",
+      "name": "IB Diploma Programme / MYP",
+      "details": "IB DP at Semiahmoo and Johnston Heights; IB MYP (8-10) at Johnston Heights. District program of choice.",
+      "source": "https://www.surreyschools.ca/page/141449/international-baccalaureate-8-12",
+      "schools": [
+        "Semiahmoo Secondary",
+        "Johnston Heights Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "French Immersion",
+      "name": "Secondary French Immersion (8-12)",
+      "details": "Min. 50% instruction in French gr 8-10, min. 25% in gr 11, at least one French Language Arts course in gr 12; bilingual graduation certificate.",
+      "source": "https://www.surreyschools.ca/page/141443/french-immersion-k-12",
+      "schools": [
+        "Kwantlen Park Secondary",
+        "Salish Secondary",
+        "Earl Marriott Secondary",
+        "Panorama Ridge Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "French Immersion",
+      "name": "Late French Immersion (6-12)",
+      "details": "Entry in grade 6 (elementary sites K.B. Woodward, Sunrise Ridge, Crescent Park, Jessie Lee); continues to grade 12.",
+      "source": "https://www.surreyschools.ca/page/179080/late-french-immersion-grades-6-12",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Enhanced French (8-12)",
+      "details": "Follow-up to Intensive French 6-7.",
+      "source": "https://www.surreyschools.ca/page/141447/intensive-french-6-7-and-enhanced-french-secondary",
+      "schools": [
+        "Fraser Heights Secondary",
+        "North Surrey Secondary",
+        "Elgin Park Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Punjabi Language",
+      "details": "Secondary Punjabi at Enver Creek and Tamanawis per program page; district program-list summary says 'eight high schools offer senior Punjabi courses' and Punjabi 11 meets some university language requirements (conflicting counts).",
+      "source": "https://www.surreyschools.ca/page/141451/punjabi-language-5-8",
+      "schools": [
+        "Enver Creek Secondary",
+        "Tamanawis Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Inter-A (8-12)",
+      "details": "Leadership/service program at Queen Elizabeth.",
+      "source": "https://www.surreyschools.ca/page/141448/inter-a-8-12",
+      "schools": [
+        "Queen Elizabeth Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Work in Trades",
+      "details": "Joint Ministry/SkilledTradesBC; age 15+; must register as youth apprentice; 16 credits toward graduation; possible $1,000 scholarship. Courses YWIT 11A/B, 12A/B.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131063/youth-work-in-trades",
+      "schools": [
+        "all (via school career centres)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Automotive Service Technician",
+      "details": "KPU; Lord Tweedsmuir + KPU Cloverdale; 21 weeks; 5 HS courses + SkilledTradesBC CoQ + KPU certificate. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131070/automotive-service-technician",
+      "schools": [
+        "Lord Tweedsmuir Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Carpentry",
+      "details": "KPU; Guildford Park or Frank Hurt + 4 weeks KPU Cloverdale; 21 weeks. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131072/carpentry",
+      "schools": [
+        "Guildford Park Secondary",
+        "Frank Hurt Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Culinary Arts",
+      "details": "VCC; Tamanawis, semester 2; 21 weeks; 5 HS courses + Level 1. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131086/culinary-arts",
+      "schools": [
+        "Tamanawis Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Drafting (CADD)",
+      "details": "KPU Cloverdale; two evenings/week all year; up to 4 HS courses + KPU Citation in CADD Technologies. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131087/cadd-drafting",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Electrical",
+      "details": "BCIT; Princess Margaret; Feb to mid-July. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131089/electrical",
+      "schools": [
+        "Princess Margaret Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Hairstylist",
+      "details": "North Surrey Learning Centre; two semesters; salon placements. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131091/hairstylist",
+      "schools": [
+        "North Surrey Learning Centre"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Heavy Mechanical Trades Foundation",
+      "details": "VCC; 36 weeks; 7 HS courses + VCC certificate. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131092/heavy-mechanical-trades",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Horticulture",
+      "details": "KPU Langley; 6 weeks; up to 4 HS courses + Level 1. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131093/horticulture",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Metal Fabrication",
+      "details": "BCIT Burnaby; 5 HS courses + Level 1 + BCIT certificate. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131094/metal-fabrication",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Millwright",
+      "details": "KPU Cloverdale; 24 weeks; 5 HS courses + Level 1. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131095/millwright",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Painter",
+      "details": "Finishing Trades Institute of BC, Surrey. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/painter",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Piping",
+      "details": "KPU; Panorama Ridge; 28 weeks Feb-Aug. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131097/piping",
+      "schools": [
+        "Panorama Ridge Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Welding",
+      "details": "KPU Cloverdale; 28 weeks from Feb; 6 HS courses + Level 1 and 2. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131099/welding",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Collision and Refinishing Common Core",
+      "details": "VCC Broadway; 34 weeks late Jan-Aug. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/page/32140/collision-and-refinishing-common-core",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Construction Craft Worker",
+      "details": "Construction and Specialized Workers Training Society; 4 weeks from late June at LiUNA Local 1611 (South Surrey); must have met grad requirements. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/158926/construction-craft-worker-ccw",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "District Partnership Program: Nursing Prep",
+      "details": "KPU Surrey; Feb-June; 4 HS courses + PS credits; needs B in Chem 11 & Anatomy and Physiology 12, C+ in LA 12. Tuition paid by district.",
+      "source": "https://www.surreyschools.ca/careereducation/page/164602/nursing-prep",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Introduction to Health Science (KPU HSCI 1115)",
+      "details": "Grade 11; July-Oct, mainly KPU Surrey. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131067/introduction-to-health-science",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Graphic Design (SFU IAT 102)",
+      "details": "Sept-Dec, SFU Surrey. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/page/143295/graphic-design-course",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Head Start in Art - Creative Processes (Emily Carr FNDT 108)",
+      "details": "Sept-Dec Saturdays, Emily Carr Vancouver; 67% average, C+ in English 11/12. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/headstart-in-art",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Introduction to the Criminal Justice System (NVIT CRIM 131)",
+      "details": "Grade 12; Sept-Dec Tuesday evenings at Queen Elizabeth. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131064/community-and-public-safety",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "High School on Campus / Indigenous HSOC (KPU)",
+      "details": "Grades 11-12; KPU courses onsite at KPU; applications twice a year. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131066/high-school-on-campus",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Introduction to Legal Office Procedures (KPU)",
+      "details": "KPU Surrey. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131068/introduction-to-legal-office-procedures",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Introduction to Practice for Child and Youth Care Counsellors (Douglas College)",
+      "details": "Queen Elizabeth. Tuition-free.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131069/introduction-to-practice-for-child-and-youth-care-counsellors",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Dual Credit Courses (overview)",
+      "details": "KPU, Douglas College, SFU and NVIT provide tuition-free post-secondary courses with HS credit; apply via school career facilitator.",
+      "source": "https://www.surreyschools.ca/careereducation/dual-credit-courses",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Explorations in Aviation Careers",
+      "details": "BCIT partnership; location North Surrey Secondary & BCIT.",
+      "source": "https://www.surreyschools.ca/careereducation/page/131090/explorations-in-aviation-careers",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "SAIL (Surrey Academy of Innovative Learning)",
+      "details": "SAIL Online, COMPASS 8-12 (blended), STEAM 8-10, STEAM X (accelerated, application), Springboard (spring-summer online courses).",
+      "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Summer Learning 8-12",
+      "details": "Full-credit, academic completion/remedial, and skills & trades courses July-August at various sites.",
+      "source": "https://www.surreyschools.ca/summerlearning/page/144953/secondary-registration",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "REACH",
+      "details": "After-school recreation career prep for grades 10-12; certifications First Aid, SuperHost, High 5, Food Safe.",
+      "source": "https://www.surreyschools.ca/page/130732/after-school-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Adapted Physical Activity / Game On",
+      "details": "District sport & recreation for students with disabilities; Game On after-school sport sampler (grades 5-12) in April.",
+      "source": "https://www.surreyschools.ca/page/817/adapted-physical-activity-program",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Youth4Action (Metro Vancouver)",
+      "details": "Sustainability leadership program for high school students.",
+      "source": "https://www.surreyschools.ca/all-programs?filter=sec",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Surrey Schools Jazz Festival",
+      "details": "District event page exists (daytime school performances, evening showcase, rep bands, scholarships).",
+      "source": "https://www.surreyschools.ca/surrey-schools-jazz-festival",
+      "schools": [],
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "Clayton Heights Secondary",
+      "url": "https://sway.cloud.microsoft/ZAq8Iv1GgknPfu54?ref=Link",
+      "verified": false,
+      "listed_on": "https://www.surreyschools.ca/clyhts/courses",
+      "note": "link seen on fetched school page; document not fetched (host blocked: Sway/Canva/Smore/Adobe)"
+    },
+    {
+      "school": "Earl Marriott Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/course-catalogue-2026-27.b5744e198063.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/earlmarriott/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Enver Creek Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/course-selection-2026-2027-compressed.315b57197397.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/envercreek/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Frank Hurt Secondary",
+      "url": "https://frankhurtcourseguide.my.canva.site/",
+      "verified": false,
+      "listed_on": "https://www.surreyschools.ca/frankhurt/2025-2026-course-selection",
+      "note": "link seen on fetched school page; document not fetched (host blocked: Sway/Canva/Smore/Adobe)"
+    },
+    {
+      "school": "Grandview Heights Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/grade-10-course-selection-presentation-2026-2027.49f3e3200084.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/grandviewheights/page/196621/course-selection",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text); Grade 10 presentation only (no course descriptions)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Guildford Park Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/course-description-booklet-gr-8-12-2026-2027.119e9a197869.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/guildfordpark/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Johnston Heights Secondary",
+      "url": "https://secure.smore.com/n/wh6yf",
+      "verified": false,
+      "listed_on": "https://www.surreyschools.ca/johnht/course-selection",
+      "note": "link seen on fetched school page; document not fetched (host blocked: Sway/Canva/Smore/Adobe)"
+    },
+    {
+      "school": "Kwantlen Park Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/course-planning-guide-2026-2027.40c0a3197321.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/kwantlenpark/course-selection",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "L.A. Matheson Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/2026-2027-graduation-course-handbook.181ff5199438.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/lamath/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Lord Tweedsmuir Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/grade-10-12-course-planning-guide-2027-2028-final.192720214209.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/tweeds/counselling",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2027-2028"
+    },
+    {
+      "school": "North Surrey Secondary",
+      "url": "https://acrobat.adobe.com/id/urn:aaid:sc:US:3ff897a5-5bbc-4f3e-9bb5-31a7d2138432",
+      "verified": false,
+      "listed_on": "https://www.surreyschools.ca/northsurreysecondary/page/38019/courses",
+      "note": "link seen on fetched school page; document not fetched (host blocked: Sway/Canva/Smore/Adobe)"
+    },
+    {
+      "school": "Panorama Ridge Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/course-selection-handbook-2027-2028.9c123d214283.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/panoramaridge/course-planning",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2027-2028"
+    },
+    {
+      "school": "Princess Margaret Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/course-selection-booklet-2027-2028.2185f4213172.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/pmarga/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2027-2028"
+    },
+    {
+      "school": "Queen Elizabeth Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/26-27-gr-11-and-12-handbook.87e5eb198351.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/queene/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Salish Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/grade-10-12-course-booklet-2027-2028.3bccbb213623.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/salish/2027-2028-course-selection-information",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2027/2028"
+    },
+    {
+      "school": "Semiahmoo Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/26-27-course-guide.e034b6197875.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/semiahmoo/course-selection",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026/2027"
+    },
+    {
+      "school": "Sullivan Heights Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/draft-gr-11-12-course-catalogue-2026-2027.f96170197941.docx",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/sullivanheights/course-selection-1",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Tamanawis Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/2026-2027-course-selection-book.82421e197855.pdf",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/tamanawis/courses",
+      "note": "booklet fetched 2026-12-15 and read (pdftotext/docx text)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Fleetwood Park Secondary",
+      "url": "https://www.surreyschools.ca/fltsec/course-selection",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/fltsec/course-selection",
+      "note": "course-planning page fetched; page currently has no guide linked"
+    },
+    {
+      "school": "Fraser Heights Secondary",
+      "url": "https://www.surreyschools.ca/fraserheights/course-selection-books-for-grades-8-12",
+      "verified": true,
+      "listed_on": "https://www.surreyschools.ca/fraserheights/course-selection-books-for-grades-8-12",
+      "note": "page re-fetched 2026-12-15: text says '2026 - 2027 Grade 8 - 12 course selection books' but no document links present in page HTML"
+    },
+    {
+      "school": "Elgin Park Secondary",
+      "url": "not found",
+      "verified": false,
+      "listed_on": "",
+      "note": "no course guide link found on fetched pages"
+    },
+    {
+      "school": "Grandview Heights Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/grade-11-course-selection-presentation-2027-2026.31e030200085.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "listed_on": "https://www.surreyschools.ca/grandviewheights/page/196621/course-selection",
+      "note": "Grade 11 course selection presentation, read 2026-12-15"
+    },
+    {
+      "school": "Johnston Heights Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/medialib/grade-12.fb121b198565.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "listed_on": "https://www.surreyschools.ca/johnht/course-selection",
+      "note": "Grade 12 course selection sheet, read 2026-12-15 (grade-10 and grade-11 sheets also read: https://media.surreyschools.ca/media/Default/medialib/grade-10.55de23198563.pdf , https://media.surreyschools.ca/media/Default/medialib/grade-11.cd3ccd198564.pdf)"
+    },
+    {
+      "school": "Sullivan Heights Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/course-selection-powerpoint-grade-11s-into-12-2026-2027-final.a4678f198102.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "listed_on": "https://www.surreyschools.ca/sullivanheights/course-selection-1",
+      "note": "Grade 11s into 12 course selection presentation, read 2026-12-15"
+    },
+    {
+      "school": "Clayton Heights Secondary",
+      "url": "https://media.surreyschools.ca/media/Default/frf/7795/Welcome%20to%20the%20Clayton%20Heights%20Course%20Planning%20Site%20PDF.pdf",
+      "verified": true,
+      "year": "2024/2025",
+      "listed_on": "https://www.surreyschools.ca/clyhts/courses",
+      "note": "read 2026-12-15: old (2024/2025) welcome page that only links to Sway handbooks (sway.office.com, blocked); no course content"
+    }
+  ],
+  "blocked_urls": [
+    "https://media.surreyschools.ca/* - previously blocked; now allowed and course booklets fetched/read 2026-12-15",
+    "https://cicmsapi.azurewebsites.net/surrey (dynamic school-list API used by find-a-school)",
+    "https://www.emshockeyacademy.com/",
+    "http://www.fhscienceacademy.ca/",
+    "https://frankhurtcourseguide.my.canva.site/",
+    "https://sway.cloud.microsoft/* (Clayton Heights, North Surrey course planning)",
+    "https://acrobat.adobe.com/* (North Surrey / Panorama Ridge docs)",
+    "https://secure.smore.com/n/wh6yf (Johnston Heights course guide)",
+    "https://sailacademy.ca/",
+    "https://www.ibsemiahmoo.com/courses",
+    "https://www.ibo.org/programmes/find-an-ib-school/ (returned 403 Cloudflare challenge)",
+    "School career-centre sites (weebly/wordpress/wix) e.g. claytonheightscareers.wordpress.com, lamcareercentre.weebly.com",
+    "https://sway.office.com/* (Clayton Heights 2024/2025 handbooks linked from welcome PDF)",
+    "https://fhcourses.my.canva.site/ (Frank Hurt, second Canva course site)"
+  ],
+  "notes": "Sources: www.surreyschools.ca district pages (all-programs JSON embedded in /all-programs?filter=sec, programs-of-choice, IB, French Immersion, Enhanced French, Punjabi, Late FI, careereducation pages) and school sub-sites at www.surreyschools.ca/<slug>. Secondary schools per district find-a-school data (DivSeniorHigh): Clayton Heights, Earl Marriott, Elgin Park, Enver Creek, Fleetwood Park, Frank Hurt, Fraser Heights, Grandview Heights, Guildford Park, Johnston Heights, Kwantlen Park, L.A. Matheson, Lord Tweedsmuir, North Surrey, Ecole Panorama Ridge, Princess Margaret, Queen Elizabeth, Ecole Salish, Semiahmoo, Sullivan Heights, Tamanawis (21 regular) plus Cloverdale LC, North Surrey LC, Education Services School, Invergarry Adult Ed, QE Continuing Ed. AP (updated 2026-12-15 from course booklets on media.surreyschools.ca): AP lists found for Earl Marriott, Enver Creek, Grandview Heights (Gr 11 presentation), Kwantlen Park, L.A. Matheson, Panorama Ridge, Salish, Tamanawis. Booklets read with no AP: Guildford Park, Johnston Heights (grade sheets; IB school), Lord Tweedsmuir, Princess Margaret, Queen Elizabeth, Semiahmoo (IB school), Sullivan Heights (Pre-AP Literary Studies 11 only). Earl Marriott AP entry updated: was 'course list not shown', now AP Psychology 12 and AP Statistics 12 from the 2026-27 catalogue (AP page kept as also_source). Salish lead CONFIRMED (AP Computer Science A, AP Studio Art 12, plus Pre-Calculus 12/AP Calculus 12) from the 2027/2028 booklet. Fraser Heights lead (AP Calculus AB/BC, Psychology, Macroeconomics) DROPPED as unverified: the course-selection-books page links no documents. StudyInSurrey brochure lead dropped (not fetched). Lord Tweedsmuir Hockey Academy added from its 2027-2028 guide. Booklets still unreadable: Clayton Heights (Sway), Frank Hurt (Canva), Johnston Heights main guide (Smore), North Surrey (Adobe Acrobat links); no booklet posted for Elgin Park, Fleetwood Park, Fraser Heights. Booklet FI/IB content (Earl Marriott, Kwantlen Park, Panorama Ridge, Salish FI; Semiahmoo IB) is consistent with existing entries. Conflicts: Punjabi page says 2 secondary schools; program-list summary says 8. CRIM 131 location: program list says Kwantlen Park, course page says Queen Elizabeth. Some school pages already reference 2027-2028 course selection. Programme francophone: not found on SD36 pages. Extracurriculars: club lists fetched for Enver Creek, Frank Hurt, Fraser Heights, Guildford Park, QE, Salish, Tamanawis (typical: chess, coding, debate, Bhangra/dance, BSU, Model UN, art); others only link PDF lists.",
+  "retrieved": "2026-12-15"
+}
