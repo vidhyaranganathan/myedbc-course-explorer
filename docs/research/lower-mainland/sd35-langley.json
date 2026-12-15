@@ -68,6 +68,13 @@
           "details": "Listed: Band/Choir, Musical Theatre, Guitar, Dance, Drama & Film TV, Fine Art, Photography.",
           "source": "https://www.sd35.bc.ca/lss/fine-performing-arts",
           "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "No AP courses listed. Checked LSS Course Planning Guide Grades 9-12 (lss-course-guide-2026-2027.pdf); AP/IB appear only under \"External Courses\" (credit for externally completed AP/IB).",
+          "source": "https://media.sd35.bc.ca/media/Default/frf/lss-course-guide-2026-2027.ca45cf21000.pdf",
+          "status": "not_found"
         }
       ]
     },
@@ -116,6 +123,13 @@
           "details": "Anime, AVID, Choir, Committees, Creating Spaces, Curling, Dungeons and Dragons, E-Sports, French Movie Club, Gaming, Philosophy, Scholarship, Social Justice, Student Council, Tea and Puzzles, Tutoring Club, Weight Training.",
           "source": "https://www.sd35.bc.ca/acss/clubs",
           "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Calculus 12 (listed in the Grade 11/12 course list under Mathematics; the course-description section describes \"Calculus 12 (MCALC12)\"). ACSS Course Planning Booklet Grades 11/12, 2026-2027. The Grade 10 booklet 2026-27 (https://media.sd35.bc.ca/media/Default/frf/course-planning-gr-10-booklet-2026-27.e0e96019128.pdf) lists no AP courses.",
+          "source": "https://media.sd35.bc.ca/media/Default/frf/course-planning-gr-11-12-booklet-2026-27.a7ea2d19130.pdf",
+          "status": "offered"
         }
       ]
     },
@@ -125,9 +139,9 @@
       "programs": [
         {
           "type": "AP",
-          "name": "Advanced Placement (AP)",
-          "details": "School has an AP page linking to College Board; specific AP courses offered NOT listed on page (likely in course planning guide PDF, which is blocked).",
-          "source": "https://www.sd35.bc.ca/dwps/advanced-placement-ap",
+          "name": "Advanced Placement",
+          "details": "AP Calculus, AP English Literature 12, AP English Language 11, AP Physics (booklet: \"will grant students 8 credits if successful on the Advanced Placement Exam\"). Course descriptions: Advanced Placement English 11 (AP Language & Composition 12), Advanced Placement English 12 (AP Literature & Composition 12), Advanced Placement Calculus 12 (AP Calculus 12 AB), Advanced Placement Physics 12 (AP Physics C Mechanics; AP Calculus 12 pre/co-requisite). DW Poppy Course Planning Guide Grades 9-12, 2026-2027 (revised Jan 28, 2026). (Earlier entry \"Advanced Placement (AP)\" was sourced from https://www.sd35.bc.ca/dwps/advanced-placement-ap: School has an AP page linking to College Board; specific AP courses offered NOT listed on page (likely in course planning guide PDF, which is blocked).)",
+          "source": "https://media.sd35.bc.ca/media/Default/medialib/2026-2027-course-planning-guide-grade-9-12.3eff1c19098.pdf",
           "status": "offered"
         },
         {
@@ -253,6 +267,13 @@
           "details": "Leadership course; min 75 service hours outside class; application required.",
           "source": "https://www.sd35.bc.ca/remss/rec-leadership",
           "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "No AP courses listed. Checked R.E. Mountain 2027/2028 Course Catalogue (November 2026 final, full catalogue Gr 9-12); school offers IB/Pre-IB instead. remsscourseplanning.ca home and course-planning pages also checked: no AP.",
+          "source": "https://media.sd35.bc.ca/media/Default/medialib/november-2026-final-remss-full-course-catalogue.bc27db29721.pdf",
+          "status": "not_found"
         }
       ]
     },
@@ -263,15 +284,15 @@
         {
           "type": "French Immersion",
           "name": "French Immersion",
-          "details": "Listed as a program in district Find a School data; no detail page on district site.",
+          "details": "Listed as a program in district Find a School data; no detail page on district site. WGSS course-guide FI page (https://wgsscourseguide.ca/programs/french-immersion/) confirms the program: no fee; 4 FI courses in Gr 8, 4 in Gr 9, 3 in Gr 10 (Français Langue 10, Études Cinéma et Littérature Franco 11, Sciences Humaines 10), 2 in Gr 11 (Langue et Culture de la Francophonie 11; L'étude des génocides 12 OR Études autochtones contemporaines 12), 1 in Gr 12 (Français Langue/Littérature 12); completion requires passing a French literacy exit exam in Gr 12.",
           "source": "https://www.sd35.bc.ca/page/3735/find-a-school",
           "status": "offered"
         },
         {
           "type": "AP",
-          "name": "Advanced Placement program",
-          "details": "WGSS site links to 'AP Exams' on wgsscourseguide.ca/programs/advanced-placement-program (blocked); specific AP courses not verified.",
-          "source": "https://www.sd35.bc.ca/wgss",
+          "name": "Advanced Placement",
+          "details": "AP English Language and Composition (Grade 11), AP English Literature and Composition (Grade 12), AP Computer Science Principles (Grade 10-12), AP Computer Science A (Computer Science 12 or AP Computer Science Principles, or permission of instructor), AP Calculus (Grade 12), AP Microeconomics/AP Macroeconomics (two AP courses in one class) (Grade 11 or 12), AP Psychology (Grade 12), AP Statistics (Grade 11 or 12), AP Business and Personal Finance (Grade 10-12), AP Biology (Grade 11 or 12; two-year option with Life Sciences 11 Honours, Grade 10 or 11), AP Chemistry (Grade 11 or 12; two-year option with Chemistry 11 Honours, grade 10 or 11), AP Physics 1 (Grade 11), AP Physics 2 (Grade 12), AP Capstone: AP Seminar (Grade 11), AP Research (Grade 12). Source is the WGSS course-guide website AP page (no PDF booklet). (Earlier entry \"Advanced Placement program\" was sourced from https://www.sd35.bc.ca/wgss: WGSS site links to 'AP Exams' on wgsscourseguide.ca/programs/advanced-placement-program (blocked); specific AP courses not verified.)",
+          "source": "https://wgsscourseguide.ca/programs/advanced-placement-program/",
           "status": "offered"
         },
         {
@@ -321,6 +342,13 @@
           "details": "Page exists on LFMSS site.",
           "source": "https://www.sd35.bc.ca/lfmss/international-student-program",
           "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "No AP courses listed. Checked LFMSS Grade 9-12 Program Planning Guide 2026-2027; only mention is advice in the English Language Arts 11 section for \"students interested in taking Advanced Placement English in grade 12 in future years\" - no AP course is listed in the guide.",
+          "source": "https://media.sd35.bc.ca/media/Default/medialib/grade-9-12-program-planning-guide-2026-27.49065819720.pdf",
+          "status": "not_found"
         }
       ]
     },
@@ -337,9 +365,9 @@
         },
         {
           "type": "AP",
-          "name": "AP visual art (gr 11-12)",
-          "details": "Visual Arts page says students are encouraged to enrol in 'our Advanced Placement programs at the grade 11 and 12 levels' to prepare portfolios. Specific AP course names not stated.",
-          "source": "https://www.sd35.bc.ca/lfas/visual-arts",
+          "name": "Advanced Placement",
+          "details": "Advanced Placement Studio Art 11 - Post Secondary School and Portfolio Preparation, Advanced Placement Studio Art Drawing 12 - Portfolio Preparation (Arts electives; booklet also calls them \"AP Visual Art 11 or AP Visual Art 12\", an additional elective for Visual Art majors). LFAS Course Selection Guide 2026-2027. Gr 11/12 course planning 2026/27 (https://media.sd35.bc.ca/media/Default/medialib/course-planning-2026-27-gr-11-12.f2e26619347.pdf) lists \"AP Studio Art 11 & 12\" and \"AP VISUAL ARTS 12\". (Earlier entry \"AP visual art (gr 11-12)\" was sourced from https://www.sd35.bc.ca/lfas/visual-arts: Visual Arts page says students are encouraged to enrol in 'our Advanced Placement programs at the grade 11 and 12 levels' to prepare portfolios. Specific AP course names not stated.)",
+          "source": "https://media.sd35.bc.ca/media/Default/medialib/course-booklet-2026-2027.dfdcab19171.pdf",
           "status": "offered"
         }
       ]
@@ -529,22 +557,25 @@
     {
       "school": "LSS",
       "url": "https://media.sd35.bc.ca/media/Default/frf/lss-course-guide-2026-2027.ca45cf21000.pdf",
-      "verified": false
+      "verified": true
     },
     {
       "school": "ACSS (Gr 10)",
       "url": "https://media.sd35.bc.ca/media/Default/frf/course-planning-gr-10-booklet-2026-27.e0e96019128.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "ACSS (Gr 11-12)",
       "url": "https://media.sd35.bc.ca/media/Default/frf/course-planning-gr-11-12-booklet-2026-27.a7ea2d19130.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "DWP (Gr 9-12)",
       "url": "https://media.sd35.bc.ca/media/Default/medialib/2026-2027-course-planning-guide-grade-9-12.3eff1c19098.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "BSS (Gr 9-12, SharePoint)",
@@ -554,43 +585,49 @@
     {
       "school": "REMSS (full catalogue Gr 9-12, 2027-28)",
       "url": "https://media.sd35.bc.ca/media/Default/medialib/november-2026-final-remss-full-course-catalogue.bc27db29721.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2027-2028"
     },
     {
       "school": "REMSS (course planning website)",
       "url": "https://www.remsscourseplanning.ca/course-planning.html",
-      "verified": false
+      "verified": true
     },
     {
       "school": "WGSS (course guide website)",
       "url": "https://wgsscourseguide.ca/",
-      "verified": false
+      "verified": true
     },
     {
       "school": "LFMSS (Gr 9-12 2026-27)",
       "url": "https://media.sd35.bc.ca/media/Default/medialib/grade-9-12-program-planning-guide-2026-27.49065819720.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "LFAS (course booklet 2026-27)",
       "url": "https://media.sd35.bc.ca/media/Default/medialib/course-booklet-2026-2027.dfdcab19171.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "LFAS (Gr 11-12)",
       "url": "https://media.sd35.bc.ca/media/Default/medialib/course-planning-2026-27-gr-11-12.f2e26619347.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "LEC (course descriptions, HTML)",
       "url": "https://www.sd35.bc.ca/lec/course-descriptions",
       "verified": true
+    },
+    {
+      "school": "WGSS (AP program page)",
+      "url": "https://wgsscourseguide.ca/programs/advanced-placement-program/",
+      "verified": true
     }
   ],
   "blocked_urls": [
-    "media.sd35.bc.ca (all PDFs incl. course guides, academy fee sheets, program guides)",
-    "https://www.remsscourseplanning.ca/",
-    "https://wgsscourseguide.ca/ (incl. /programs/advanced-placement-program/)",
     "https://careered.sd35.bc.ca/",
     "https://brookswoodbobcats.com/catpack/",
     "http://dwpoppymusic.com/",
@@ -599,6 +636,6 @@
     "https://lec.sd35.bc.ca/programs-initiatives/aviation/",
     "langleyschoolsca-my.sharepoint.com (BSS 9-12 planning book)"
   ],
-  "notes": "All facts from www.sd35.bc.ca pages fetched 2026-12-15. Secondary schools (grades 10-12): LSS, ACSS, DW Poppy, Brookswood, R.E. Mountain, Walnut Grove, plus K-12/multi: LFMSS, LFAS, U-Connect; alternates/adult: LEC, Vanguard (from Find a School data, types SEC/MULTI). AP: DWP has an AP page; WGSS links to an AP program on its blocked course-guide site; LFAS mentions AP visual art at gr 11-12; BSS is an AP exam host. No school-specific AP course lists were verifiable - those live in blocked PDFs / external course-guide sites. IB: only R.E. Mountain (Diploma gr 11-12; Pre-IB gr 9-10). No IB Career Programme found. No Programme francophone (SD93) info found on sd35 site. REMSS news item (Nov 10, 2026) mentions students attending 'REMSS or EDSS' in 2027-28 - EDSS is not described anywhere fetched (possibly a new school); not verified. Course guide URLs were seen as links on school pages but the PDFs themselves could not be fetched (verified=false).",
+  "notes": "All facts from www.sd35.bc.ca pages fetched 2026-12-15. Secondary schools (grades 10-12): LSS, ACSS, DW Poppy, Brookswood, R.E. Mountain, Walnut Grove, plus K-12/multi: LFMSS, LFAS, U-Connect; alternates/adult: LEC, Vanguard (from Find a School data, types SEC/MULTI). AP: DWP has an AP page; WGSS links to an AP program on its blocked course-guide site; LFAS mentions AP visual art at gr 11-12; BSS is an AP exam host. No school-specific AP course lists were verifiable - those live in blocked PDFs / external course-guide sites. IB: only R.E. Mountain (Diploma gr 11-12; Pre-IB gr 9-10). No IB Career Programme found. No Programme francophone (SD93) info found on sd35 site. REMSS news item (Nov 10, 2026) mentions students attending 'REMSS or EDSS' in 2027-28 - EDSS is not described anywhere fetched (possibly a new school); not verified. Course guide URLs were seen as links on school pages but the PDFs themselves could not be fetched (verified=false). UPDATE 2026-12-15 (booklet pass): media.sd35.bc.ca, wgsscourseguide.ca and remsscourseplanning.ca became reachable; course booklets for LSS, ACSS (Gr 10 and 11/12), DWP, REMSS, LFMSS and LFAS (both) were downloaded and read, plus the WGSS AP and French Immersion pages. AP entries now hold booklet-listed AP course names (DWP, WGSS, ACSS, LFAS) or status not_found (LSS, REMSS, LFMSS). Changes to existing entries: DWP AP entry (previously \"courses not listed\") replaced with booklet list; WGSS AP entry (previously \"not verified\") replaced with list from WGSS AP page; LFAS AP entry (previously \"course names not stated\") replaced with booklet names. LSS guide title says Grades 9-12 but states no year (URL says 2026-2027). No IB/French Immersion/academy contradictions found in the booklets read (DWP Rugby, ACSS Hockey and REMSS IB descriptions are consistent). BSS Grade 9-12 Course Planning Book is still only on SharePoint (blocked), so no BSS AP entry was added; however BSS course-planning page attachments on media.sd35.bc.ca mention AP courses: 2024-25 Math Course Promo (https://media.sd35.bc.ca/media/Default/frf/0/2024-25-Math-Course-Promo.ppsx) describes \"AP Calculus 12 (AB)\", and 2025 Grade 12 sciences info (https://media.sd35.bc.ca/media/Default/medialib/2025-course-planning-information-grade-12-sciences-1.0391c06566.docx) and 2022-23 Science Course Promo list AP Chemistry - older promo material, not the current booklet.",
   "retrieved": "2026-12-15"
 }
