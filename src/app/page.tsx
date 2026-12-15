@@ -5,15 +5,21 @@ import Link from "next/link";
 import type { CourseListItem } from "@/lib/types";
 import { filterCourses, getFilterOptions, filtersEqual, emptyFilters, type Filters } from "@/lib/search";
 import type { SavedFilterSet } from "@/lib/user-types";
+import CourseMap from "@/components/CourseMap";
 
 const PAGE_SIZE = 50;
 
 const CATEGORY_GLOSSARY = [
-  { name: "External Credential", color: "text-purple-700", bg: "bg-purple-50 border-purple-200", description: "Approved external courses students can take to earn course credits" },
-  { name: "Ministry", color: "text-blue-700", bg: "bg-blue-50 border-blue-200", description: "Courses developed by the BC Ministry of Education" },
-  { name: "Board Authority Authorized", color: "text-emerald-700", bg: "bg-emerald-50 border-emerald-200", description: "Courses approved by local school boards" },
-  { name: "Locally Developed", color: "text-amber-700", bg: "bg-amber-50 border-amber-200", description: "Courses developed by individual schools" },
+  { name: "Ministry", tone: "tone-blue", description: "Courses developed by the BC Ministry of Education" },
+  { name: "Board Authority Authorized", tone: "tone-green", description: "Courses approved by local school boards" },
+  { name: "Locally Developed", tone: "tone-amber", description: "Courses developed by individual schools" },
+  { name: "External Credential", tone: "tone-red", description: "Approved external courses students can take to earn course credits" },
 ];
+
+const CATEGORY_TONE: Record<string, string> = Object.fromEntries(CATEGORY_GLOSSARY.map((c) => [c.name, c.tone]));
+
+/** Small mono uppercase label, the page's "eyebrow" style. */
+const EYEBROW = "font-mono text-[11px] font-medium tracking-[0.14em] uppercase";
 
 export default function Home() {
   const [courses, setCourses] = useState<CourseListItem[] | null>(null);
@@ -25,6 +31,20 @@ export default function Home() {
   // undefined = loading
   const [isSignedIn, setIsSignedIn] = useState<boolean | undefined>(undefined);
   const [savedSets, setSavedSets] = useState<SavedFilterSet[]>([]);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // Press "/" anywhere (outside a text field) to jump to search.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -137,216 +157,256 @@ export default function Home() {
     filters.credits.length > 0;
   const isLoading = courses === null && !loadError;
   const total = courses?.length ?? 0;
+  const stats = useMemo(() => {
+    const all = courses ?? [];
+    return {
+      subjects: new Set(all.map((c) => c.subject).filter(Boolean)).size,
+      languages: new Set(all.map((c) => c.language)).size,
+      described: all.filter((c) => (c.publishedDescription ?? "").trim().length > 0).length,
+    };
+  }, [courses]);
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      <div className="max-w-[880px] mx-auto px-4 py-8 sm:py-12">
+    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20">
 
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1A1D21]">
-            BC Course Finder
-          </h1>
-          <p className="text-base text-[#6B7075] mt-2">
-            Explore {courses ? total.toLocaleString() : "…"} British Columbia courses
-          </p>
+      {/* Hero */}
+      <header className="animate-rise">
+        <p className={`${EYEBROW} text-accent`}>BC Course Finder</p>
+        <h1 className="mt-5 font-display text-[40px] sm:text-[56px] lg:text-[68px] font-semibold leading-[1.02] tracking-[-0.035em] text-ink max-w-[16ch] text-balance">
+          Every course in BC&rsquo;s graduation program
+        </h1>
+        <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.55] text-ink-soft max-w-[62ch] text-pretty">
+          Explore {courses ? total.toLocaleString() : "…"} British Columbia courses for grades 10–12
+          in the 2023 Graduation Program. Map them, filter them, and save the views you use most.
+        </p>
+
+        <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 border-y border-line divide-x divide-line">
+          {[
+            { k: "Courses", v: total },
+            { k: "Subjects", v: stats.subjects },
+            { k: "Languages", v: stats.languages },
+            { k: "With descriptions", v: stats.described },
+          ].map((s, i) => (
+            <div key={s.k} className={`py-5 px-4 sm:px-6 first:pl-0 ${i === 2 ? "max-sm:pl-0 max-sm:border-l-0" : ""} ${i >= 2 ? "max-sm:border-t max-sm:border-line" : ""}`}>
+              <dt className={`${EYEBROW} text-ink-faint`}>{s.k}</dt>
+              <dd className="mt-2 font-mono text-[26px] sm:text-[30px] tabular-nums text-ink">
+                {courses ? s.v.toLocaleString() : "—"}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      {/* Course map */}
+      {courses && courses.length > 0 && (
+        <div className="mt-16 sm:mt-20">
+          <CourseMap courses={courses} filters={filters} onToggle={toggleFilter} />
         </div>
+      )}
 
-        {/* Glossary accordion */}
-        <div className="mb-5 rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+      {/* Explore panel */}
+      <section
+        aria-label="Search and filter courses"
+        className="mt-16 sm:mt-20 rounded-[10px] border border-line bg-surface p-4 sm:p-7 lg:p-8 animate-rise"
+        style={{ animationDelay: "200ms" }}
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-display text-[26px] sm:text-[30px] tracking-[-0.02em] leading-tight">Explore courses</h2>
           <button
             onClick={() => setShowGlossary((s) => !s)}
-            className="w-full flex items-center justify-between px-4 sm:px-5 py-3.5 text-left hover:bg-[#F8F9FB] transition-colors"
+            className="text-[14px] text-ink-soft hover:text-ink link-ink inline-flex items-center gap-1.5"
             aria-expanded={showGlossary}
           >
-            <span className="text-sm font-semibold text-[#1A1D21] uppercase tracking-wide">
-              Course categories &amp; credits guide
-            </span>
+            Course categories &amp; credits guide
             <svg
-              className={`w-4 h-4 text-[#9AA0A6] transition-transform duration-200 ${showGlossary ? "rotate-180" : ""}`}
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${showGlossary ? "rotate-180" : ""}`}
               fill="none" viewBox="0 0 24 24" stroke="currentColor"
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          {showGlossary && (
-            <div className="px-4 sm:px-5 pb-4 sm:pb-5 border-t border-gray-100">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
-                {CATEGORY_GLOSSARY.map((cat) => (
-                  <div key={cat.name} className={`rounded-lg border px-3 py-2 ${cat.bg}`}>
-                    <span className={`text-sm font-semibold ${cat.color}`}>{cat.name}</span>
-                    <p className="text-xs text-gray-600 mt-0.5">{cat.description}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs text-[#6B7075] mt-3">
-                <strong>Credits</strong> indicate how many credits a course earns toward graduation.
-              </p>
-            </div>
-          )}
         </div>
 
-        {/* Search & Filters */}
-        <div className="bg-white rounded-xl shadow-sm border border-[#E6E8EB] p-4 sm:p-5 mb-5">
-          <div className="relative">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AA0A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              type="text"
-              value={filters.query}
-              onChange={(e) => updateQuery(e.target.value)}
-              placeholder="Search by course title, code, or subject..."
-              disabled={isLoading || !!loadError}
-              className="w-full pl-10 pr-4 py-2.5 border border-[#E6E8EB] rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm bg-[#F6F7F9] placeholder-[#9AA0A6] transition-shadow disabled:opacity-60"
-            />
-          </div>
-
-          <div className="mt-4 flex flex-col gap-3">
-            <ChipGroup
-              label="Grade"
-              options={filterOptions.grades}
-              selected={filters.grades}
-              onToggle={(v) => toggleFilter("grades", v)}
-              formatOption={(v) => `Grade ${v}`}
-            />
-            <ChipGroup
-              label="Language"
-              options={filterOptions.languages}
-              selected={filters.languages}
-              onToggle={(v) => toggleFilter("languages", v)}
-            />
-            <ChipGroup
-              label="Category"
-              options={filterOptions.categories}
-              selected={filters.categories}
-              onToggle={(v) => toggleFilter("categories", v)}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 mt-4">
-            <MultiSelectDropdown
-              label="Subject"
-              selected={filters.subjects}
-              options={filterOptions.subjects}
-              onToggle={(v) => toggleFilter("subjects", v)}
-              onClear={() => setFilters((f) => ({ ...f, subjects: [] }))}
-            />
-            <MultiSelectDropdown
-              label="Credits"
-              selected={filters.credits}
-              options={filterOptions.credits}
-              onToggle={(v) => toggleFilter("credits", v)}
-              onClear={() => setFilters((f) => ({ ...f, credits: [] }))}
-              formatOption={(v) => `${v} credits`}
-            />
-          </div>
-
-          {hasFilters && (
-            <div className="mt-3 flex items-center justify-between">
-              <button onClick={reset} className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors flex items-center gap-1">
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                Clear all filters
-              </button>
-              <div className="flex items-center gap-2">
-                {activeSet && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1">
-                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                    </svg>
-                    <span>Viewing: {activeSet.name}</span>
-                    {activeSet.isDefault && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-500 border-l border-blue-200 pl-1.5 ml-0.5">
-                        Default
-                      </span>
-                    )}
-                  </span>
-                )}
-                {isSignedIn ? (
-                  <SaveFiltersButton filters={filters} existingSets={savedSets} onSaved={upsertSavedSet} />
-                ) : (
-                  <Link
-                    href="/login"
-                    className="text-sm font-medium text-[#1A1D21] border border-[#E6E8EB] rounded-lg px-3 py-1.5 flex items-center gap-1.5 hover:border-[#C8CBD0] hover:bg-[#F8F9FB] transition-colors"
-                  >
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                    </svg>
-                    Save filters
-                  </Link>
-                )}
-              </div>
+        {/* Glossary */}
+        {showGlossary && (
+          <div className="mt-5 animate-slide-down">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {CATEGORY_GLOSSARY.map((cat) => (
+                <div key={cat.name} className={`${cat.tone} rounded-[6px] bg-paper-pure border border-line border-l-[3px] px-4 py-3.5`} style={{ borderLeftColor: "var(--t)" }}>
+                  <span className="text-[14px] font-semibold" style={{ color: "var(--t)" }}>{cat.name}</span>
+                  <p className="text-[13.5px] leading-snug text-ink-soft mt-1">{cat.description}</p>
+                </div>
+              ))}
             </div>
-          )}
-        </div>
-
-        {/* Load error */}
-        {loadError && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {`Couldn't load courses:`} {loadError}. Please refresh to try again.
+            <p className="text-[13.5px] text-ink-soft mt-3">
+              <strong className="text-ink font-semibold">Credits</strong> indicate how many credits a course earns toward graduation.
+            </p>
           </div>
         )}
 
-        {/* Loading */}
-        {isLoading && (
-          <div className="text-center py-16 text-sm text-[#6B7075] font-medium animate-fade-in">
-            Loading courses…
+        {/* Search */}
+        <div className="relative mt-6">
+          <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-ink-faint pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            ref={searchRef}
+            type="text"
+            value={filters.query}
+            onChange={(e) => updateQuery(e.target.value)}
+            placeholder="Search by course title, code, or subject..."
+            disabled={isLoading || !!loadError}
+            aria-label="Search courses"
+            className="w-full pl-11 pr-14 h-[52px] rounded-[8px] border border-line bg-paper-pure text-[16px] text-ink placeholder:text-ink-faint shadow-[0_1px_0_rgba(0,0,0,0.02)] focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/5 transition-[border-color,box-shadow] disabled:opacity-60"
+          />
+          <kbd className="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 h-6 min-w-6 px-1.5 items-center justify-center rounded-[4px] border border-line bg-surface font-mono text-[12px] text-ink-faint">
+            /
+          </kbd>
+        </div>
+
+        {/* Filters */}
+        <div className="mt-6 flex flex-col gap-3.5">
+          <ChipGroup
+            label="Grade"
+            options={filterOptions.grades}
+            selected={filters.grades}
+            onToggle={(v) => toggleFilter("grades", v)}
+            formatOption={(v) => `Grade ${v}`}
+          />
+          <ChipGroup
+            label="Language"
+            options={filterOptions.languages}
+            selected={filters.languages}
+            onToggle={(v) => toggleFilter("languages", v)}
+          />
+          <ChipGroup
+            label="Category"
+            options={filterOptions.categories}
+            selected={filters.categories}
+            onToggle={(v) => toggleFilter("categories", v)}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+          <MultiSelectDropdown
+            label="Subject"
+            selected={filters.subjects}
+            options={filterOptions.subjects}
+            onToggle={(v) => toggleFilter("subjects", v)}
+            onClear={() => setFilters((f) => ({ ...f, subjects: [] }))}
+          />
+          <MultiSelectDropdown
+            label="Credits"
+            selected={filters.credits}
+            options={filterOptions.credits}
+            onToggle={(v) => toggleFilter("credits", v)}
+            onClear={() => setFilters((f) => ({ ...f, credits: [] }))}
+            formatOption={(v) => `${v} credits`}
+          />
+        </div>
+
+        {hasFilters && (
+          <div className="mt-5 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-3 animate-fade-in">
+            <button onClick={reset} className="text-[14px] text-accent hover:text-accent-dark font-medium transition-colors flex items-center gap-1.5">
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Clear all filters
+            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {activeSet && (
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink bg-paper-pure border border-line rounded-[6px] px-3 py-1.5">
+                  <svg className="w-3 h-3 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                  <span>Viewing: {activeSet.name}</span>
+                  {activeSet.isDefault && (
+                    <span className={`${EYEBROW} text-accent border-l border-line pl-1.5 ml-0.5 !text-[10px]`}>
+                      Default
+                    </span>
+                  )}
+                </span>
+              )}
+              {isSignedIn ? (
+                <SaveFiltersButton filters={filters} existingSets={savedSets} onSaved={upsertSavedSet} />
+              ) : (
+                <Link
+                  href="/login"
+                  className="text-[14px] font-medium text-paper bg-ink rounded-[6px] px-3.5 py-2 flex items-center gap-1.5 hover:opacity-85 transition-opacity"
+                >
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                  Save filters
+                </Link>
+              )}
+            </div>
           </div>
         )}
+      </section>
 
-        {/* Results */}
-        {!isLoading && !loadError && (
-          <>
-            <div className="text-sm text-[#6B7075] mb-3 font-medium">
+      {/* Load error */}
+      {loadError && (
+        <div className="mt-8 rounded-[6px] border border-accent-line bg-accent-faint border-l-[3px] border-l-accent px-4 py-3 text-[14px] text-accent-dark">
+          {`Couldn't load courses:`} {loadError}. Please refresh to try again.
+        </div>
+      )}
+
+      {/* Loading */}
+      {isLoading && (
+        <div className="mt-8 flex flex-col gap-2.5" aria-live="polite">
+          <p className={`${EYEBROW} text-ink-faint`}>Loading courses…</p>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-[92px] rounded-[6px] border border-line bg-surface animate-pulse" style={{ animationDelay: `${i * 120}ms` }} />
+          ))}
+        </div>
+      )}
+
+      {/* Results */}
+      {!isLoading && !loadError && (
+        <section aria-label="Results" className="mt-10">
+          <div className="flex items-baseline justify-between gap-4 mb-4 pb-3 border-b border-line">
+            <p className={`${EYEBROW} text-ink-soft`} aria-live="polite">
               {hasFilters
                 ? `${results.length.toLocaleString()} of ${total.toLocaleString()} courses`
                 : `${total.toLocaleString()} courses`}
-            </div>
+            </p>
+          </div>
 
-            <div className="space-y-2">
-              {paged.map((course) => {
-                const courseKey = `${course.code}-${course.grade}`;
-                return (
-                  <CourseCard
-                    key={courseKey}
-                    course={course}
-                    expanded={expanded === courseKey}
-                    onToggle={() => toggleExpand(course)}
-                  />
-                );
-              })}
-            </div>
+          <div className="flex flex-col gap-2.5">
+            {paged.map((course) => {
+              const courseKey = `${course.code}-${course.grade}`;
+              return (
+                <CourseCard
+                  key={courseKey}
+                  course={course}
+                  expanded={expanded === courseKey}
+                  onToggle={() => toggleExpand(course)}
+                />
+              );
+            })}
+          </div>
 
-            {hasMore && (
-              <button
-                onClick={() => setPage((p) => p + 1)}
-                className="mt-5 w-full py-2.5 text-sm font-medium text-blue-600 hover:text-blue-700 bg-white rounded-xl shadow-sm border border-[#E6E8EB] hover:border-gray-300 hover:shadow-md transition-all duration-200"
-              >
-                Show more ({(results.length - paged.length).toLocaleString()} remaining)
+          {hasMore && (
+            <button
+              onClick={() => setPage((p) => p + 1)}
+              className="mt-6 w-full h-12 text-[14px] font-medium text-ink bg-surface rounded-[6px] border border-line hover:bg-surface-strong transition-colors"
+            >
+              Show more ({(results.length - paged.length).toLocaleString()} remaining)
+            </button>
+          )}
+
+          {results.length === 0 && hasFilters && (
+            <div className="text-center py-20 rounded-[10px] border border-dashed border-line">
+              <p className="font-display text-[24px] tracking-[-0.02em] text-ink">No courses match your filters</p>
+              <p className="text-[14px] text-ink-soft mt-2">Try removing a filter or searching a broader term.</p>
+              <button onClick={reset} className="mt-4 text-[14px] text-accent hover:text-accent-dark font-medium link-ink">
+                Clear filters
               </button>
-            )}
-
-            {results.length === 0 && hasFilters && (
-              <div className="text-center py-16">
-                <svg className="w-12 h-12 mx-auto text-[#9AA0A6] mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-                <p className="text-[#6B7075] text-sm font-medium">No courses match your filters</p>
-                <button onClick={reset} className="mt-2 text-sm text-blue-600 hover:text-blue-700 font-medium">
-                  Clear filters
-                </button>
-              </div>
-            )}
-          </>
-        )}
-
-        {/* Footer */}
-        <div className="mt-12 pt-6 border-t border-[#E6E8EB] text-center text-xs text-[#9AA0A6]">
-          Data sourced from the BC Ministry of Education
-        </div>
-      </div>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }
@@ -450,7 +510,7 @@ function SaveFiltersButton({
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="text-sm font-medium text-[#1A1D21] border border-[#E6E8EB] rounded-lg px-3 py-1.5 flex items-center gap-1.5 hover:border-[#C8CBD0] hover:bg-[#F8F9FB] transition-colors"
+        className="text-[14px] font-medium text-paper bg-ink rounded-[6px] px-3.5 py-2 flex items-center gap-1.5 hover:opacity-85 transition-opacity"
       >
         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
@@ -459,14 +519,14 @@ function SaveFiltersButton({
       </button>
 
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-72 bg-white border border-[#E6E8EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.09)] p-4">
+        <div className="absolute right-0 z-30 mt-2 w-80 bg-paper-pure border border-line rounded-[8px] shadow-soft p-4 animate-slide-down">
           {confirmingDuplicate ? (
             <>
-              <p className="text-sm text-[#1A1D21]">
+              <p className="text-sm text-ink">
                 This matches your saved filter <strong>&ldquo;{duplicate.name}&rdquo;</strong> — rename it to
                 &ldquo;{name.trim()}&rdquo;?
               </p>
-              <label className="flex items-center gap-2 mt-3 text-sm text-[#1A1D21]">
+              <label className="flex items-center gap-2 mt-3 text-sm text-ink">
                 <input
                   type="checkbox"
                   checked={makeDefault}
@@ -475,26 +535,26 @@ function SaveFiltersButton({
                 />
                 {duplicate.isDefault ? "Keep this as my default filter set" : "Make this my default"}
               </label>
-              {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
+              {error && <p className="text-xs text-accent mt-2">{error}</p>}
               <div className="flex items-center gap-2 mt-4 flex-wrap">
                 <button
                   onClick={() => renameExisting(duplicate)}
                   disabled={saving}
-                  className="text-sm font-medium text-white bg-[#1A1D21] rounded-lg px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-sm font-medium text-paper bg-ink rounded-[6px] px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {saving ? "Saving…" : "Rename existing"}
                 </button>
                 <button
                   onClick={() => void saveAsNew()}
                   disabled={saving}
-                  className="text-sm font-medium text-[#1A1D21] border border-[#E6E8EB] rounded-lg px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-sm font-medium text-ink border border-line bg-surface rounded-[6px] px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Save as new
                 </button>
                 <button
                   onClick={() => { setState("idle"); setDuplicate(null); }}
                   disabled={saving}
-                  className="text-sm text-[#6B7075] hover:text-[#1A1D21]"
+                  className="text-sm text-ink-soft hover:text-ink"
                 >
                   Cancel
                 </button>
@@ -502,7 +562,7 @@ function SaveFiltersButton({
             </>
           ) : (
             <>
-              <label className="block text-xs font-semibold text-[#9AA0A6] uppercase tracking-wide mb-1.5">
+              <label className={`block ${EYEBROW} text-ink-faint mb-2`}>
                 Name this filter set
               </label>
               <input
@@ -513,9 +573,9 @@ function SaveFiltersButton({
                 onKeyDown={(e) => e.key === "Enter" && handleSaveClick()}
                 disabled={saving}
                 placeholder="e.g. Grade 11 Science French"
-                className="w-full border border-[#E6E8EB] rounded-lg px-3 py-2 text-sm text-[#1A1D21] placeholder-[#C4C9D0] disabled:opacity-60"
+                className="w-full border border-line bg-paper rounded-[6px] px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-ink disabled:opacity-60"
               />
-              <label className="flex items-center gap-2 mt-3 text-sm text-[#1A1D21]">
+              <label className="flex items-center gap-2 mt-3 text-sm text-ink">
                 <input
                   type="checkbox"
                   checked={makeDefault}
@@ -524,16 +584,16 @@ function SaveFiltersButton({
                 />
                 Make this my default
               </label>
-              {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
+              {error && <p className="text-xs text-accent mt-2">{error}</p>}
               <div className="flex items-center gap-2 mt-4">
                 <button
                   onClick={handleSaveClick}
                   disabled={saving || !name.trim()}
-                  className="text-sm font-medium text-white bg-[#1A1D21] rounded-lg px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-sm font-medium text-paper bg-ink rounded-[6px] px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {saving ? "Saving…" : "Save"}
                 </button>
-                <button onClick={() => setOpen(false)} className="text-sm text-[#6B7075] hover:text-[#1A1D21]">
+                <button onClick={() => setOpen(false)} className="text-sm text-ink-soft hover:text-ink">
                   Cancel
                 </button>
               </div>
@@ -559,8 +619,8 @@ function ChipGroup({
   formatOption?: (v: string) => string;
 }) {
   return (
-    <div className="flex items-center gap-2.5 flex-wrap">
-      <span className="text-[11px] font-semibold text-[#9AA0A6] uppercase tracking-[0.07em] w-[62px] shrink-0">
+    <div className="flex items-center gap-2 flex-wrap">
+      <span className={`${EYEBROW} text-ink-faint w-[78px] shrink-0`}>
         {label}
       </span>
       {options.map((o) => {
@@ -569,10 +629,11 @@ function ChipGroup({
           <button
             key={o.value}
             onClick={() => onToggle(o.value)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium border transition-all duration-150 cursor-pointer ${
+            aria-pressed={active}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-[14px] border transition-colors duration-150 cursor-pointer ${
               active
-                ? "bg-[#1A56DB] text-white border-[#1A56DB] shadow-sm"
-                : "bg-white text-[#5F6368] border-[#E2E5EA] hover:border-[#BEC3CA] hover:text-[#1A1D21] hover:bg-[#F8F9FB]"
+                ? "bg-ink text-paper border-ink"
+                : "bg-paper-pure text-ink border-line hover:bg-surface-strong"
             }`}
           >
             {formatOption ? formatOption(o.value) : o.value}
@@ -633,22 +694,22 @@ function MultiSelectDropdown({
 
   return (
     <div ref={ref} className="relative">
-      <div className={`flex items-stretch rounded-lg border overflow-hidden transition-all duration-150 ${
+      <div className={`flex items-stretch rounded-[6px] border overflow-hidden transition-all duration-150 ${
         hasSelection
-          ? "bg-white border-[#1A56DB] shadow-[0_0_0_3px_rgba(26,86,219,0.08)]"
-          : "bg-[#F6F7F9] border-[#E6E8EB] hover:border-[#C8CBD0] hover:bg-white"
+          ? "bg-paper-pure border-ink"
+          : "bg-paper-pure border-line hover:border-ink-faint"
       }`}>
         <button
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-haspopup="listbox"
-          className="flex-1 min-w-0 px-3 py-2 text-sm text-left flex items-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset"
+          className="flex-1 min-w-0 px-3.5 h-11 text-sm text-left flex items-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
         >
-          <span className={`flex-1 truncate text-[13px] ${hasSelection ? "text-[#1A1D21] font-semibold" : "text-[#6B7075]"}`}>
+          <span className={`flex-1 truncate text-[14px] ${hasSelection ? "text-ink font-semibold" : "text-ink-soft"}`}>
             {buttonLabel}
           </span>
           <svg
-            className={`w-4 h-4 flex-shrink-0 transition-transform duration-150 ${open ? "rotate-180" : ""} ${hasSelection ? "text-[#1A56DB]" : "text-[#9AA0A6]"}`}
+            className={`w-4 h-4 flex-shrink-0 transition-transform duration-150 ${open ? "rotate-180" : ""} ${hasSelection ? "text-ink" : "text-ink-faint"}`}
             fill="none" viewBox="0 0 24 24" stroke="currentColor"
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -658,7 +719,7 @@ function MultiSelectDropdown({
           <button
             onClick={onClear}
             aria-label={`Clear ${label} filter`}
-            className="px-2 flex items-center border-l border-[#DBEAFE] text-[#93ADEF] hover:text-[#1A56DB] hover:bg-[#EEF2FF] transition-colors cursor-pointer"
+            className="px-3 flex items-center border-l border-line text-ink-faint hover:text-accent hover:bg-accent-faint transition-colors cursor-pointer"
           >
             <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
               <path d="M1 1L7 7M7 1L1 7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
@@ -672,25 +733,25 @@ function MultiSelectDropdown({
           role="listbox"
           aria-multiselectable="true"
           aria-label={label}
-          className="absolute z-20 mt-1 w-full max-h-64 overflow-y-auto bg-white border border-[#E6E8EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.09)] py-1"
+          className="absolute z-30 mt-2 w-full max-h-72 overflow-y-auto bg-paper-pure border border-line rounded-[8px] shadow-soft py-1 animate-slide-down"
         >
           {options.map((o) => {
             const checked = selected.includes(o.value);
             return (
               <label
                 key={o.value}
-                className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-[#F8F9FB] cursor-pointer group transition-colors"
+                className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-surface cursor-pointer group transition-colors"
               >
                 <span
-                  className={`w-[18px] h-[18px] flex-shrink-0 rounded-[5px] border-[1.5px] flex items-center justify-center transition-all duration-100 ${
+                  className={`w-[18px] h-[18px] flex-shrink-0 rounded-[4px] border-[1.5px] flex items-center justify-center transition-all duration-100 ${
                     checked
-                      ? "bg-[#1A56DB] border-[#1A56DB]"
-                      : "bg-white border-[#D1D5DB] group-hover:border-[#9AA0A6]"
+                      ? "bg-ink border-ink"
+                      : "bg-paper-pure border-line group-hover:border-ink-faint"
                   }`}
                 >
                   {checked && (
                     <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                      <path d="M1.5 3.5L3.75 6L8.5 1.5" stroke="white" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M1.5 3.5L3.75 6L8.5 1.5" stroke="var(--paper)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   )}
                 </span>
@@ -700,10 +761,10 @@ function MultiSelectDropdown({
                   onChange={() => onToggle(o.value)}
                   className="sr-only"
                 />
-                <span className="text-[13.5px] text-[#3C4043] flex-1 leading-snug">
+                <span className="text-[14px] text-ink flex-1 leading-snug">
                   {formatOption ? formatOption(o.value) : o.value}
                 </span>
-                <span className="text-xs text-[#B0B7BF] tabular-nums">{o.count.toLocaleString()}</span>
+                <span className="font-mono text-[12px] text-ink-faint tabular-nums">{o.count.toLocaleString()}</span>
               </label>
             );
           })}
@@ -721,38 +782,40 @@ function CourseCard({
   onToggle: () => void;
 }) {
   const description = (course.publishedDescription ?? "").trim();
+  const tone = CATEGORY_TONE[course.category] ?? "tone-blue";
 
   return (
-    <article className="bg-white border border-[#E6E8EB] rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.04)]">
-      {/* Header */}
-      <div className="flex items-start gap-5 px-[26px] py-[22px]">
-        <div className="flex-1 min-w-0 flex flex-col gap-[14px]">
-          <p className="text-[20px] font-bold tracking-[-0.01em] leading-[1.25] text-[#1A1D21]">
+    <article
+      className={`group/card rounded-[6px] border border-line bg-paper-pure overflow-hidden transition-[box-shadow,border-color] duration-200 ${
+        expanded ? "shadow-soft border-l-[3px] border-l-accent" : "hover:border-ink-faint"
+      }`}
+    >
+      {/* Header — the whole row toggles; the button is the accessible control */}
+      <div
+        onClick={onToggle}
+        className="flex items-start gap-4 sm:gap-6 px-5 sm:px-6 py-5 cursor-pointer"
+      >
+        <div className="flex-1 min-w-0 flex flex-col gap-2.5">
+          <span className="font-mono text-[12.5px] tracking-[0.02em] text-accent">
+            {course.code} · grade {course.grade}{course.credits ? ` · ${course.credits} cr` : ""}
+          </span>
+          <p className="font-display text-[20px] sm:text-[22px] font-semibold tracking-[-0.015em] leading-[1.2] text-ink">
             {course.title}
           </p>
           <div className="flex flex-wrap gap-2 items-center">
-            <span
-              className="font-mono text-[12px] font-medium text-[#5F6368] bg-[#F1F3F4] px-[9px] py-1 rounded-[6px] tracking-[0.02em]"
-            >
-              {course.code}
-            </span>
-            <span className="text-[12.5px] font-semibold text-[#1A56DB] bg-[#E8F0FE] px-[10px] py-1 rounded-full">
-              Grade {course.grade}
-            </span>
-            <span className="text-[12.5px] font-semibold text-[#7C3AED] bg-[#F3EBFE] px-[10px] py-1 rounded-full">
+            <span className={`${tone} chip-tone text-[12.5px] font-medium px-2 py-[3px] rounded-[4px]`}>
               {course.category}
             </span>
-            {course.credits && (
-              <span className="text-[12.5px] font-medium text-[#6B7075] bg-[#F1F3F4] px-[10px] py-1 rounded-full">
-                {course.credits} cr
-              </span>
+            {course.subject && (
+              <span className="text-[13px] text-ink-soft">{course.subject}</span>
             )}
           </div>
         </div>
         <button
-          onClick={onToggle}
+          onClick={(e) => { e.stopPropagation(); onToggle(); }}
           aria-label="Toggle details"
-          className="flex-shrink-0 w-[34px] h-[34px] flex items-center justify-center border border-[#E6E8EB] bg-white rounded-[9px] text-[#6B7075] hover:bg-[#F1F3F4] hover:text-[#1A1D21] transition-[background-color,color] duration-150"
+          aria-expanded={expanded}
+          className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-line bg-surface rounded-[6px] text-ink-soft hover:bg-surface-strong hover:text-ink transition-colors"
         >
           <span className={`inline-flex transition-transform duration-200 ease-in-out ${expanded ? "rotate-0" : "rotate-180"}`}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -764,47 +827,85 @@ function CourseCard({
 
       {/* Detail panel */}
       {expanded && (
-        <div className="border-t border-[#EEF0F2] px-[26px] py-[26px] flex flex-col gap-[26px]">
-          <div className="grid grid-cols-[1.15fr_1fr] gap-[36px]">
-            {/* Left: category, then subject with nested sub-category */}
-            <div className="flex flex-col gap-[22px]">
+        <div className="border-t border-line bg-paper px-5 sm:px-6 py-6 flex flex-col gap-6 animate-fade-in">
+          <div className="grid grid-cols-1 sm:grid-cols-[1.15fr_1fr] gap-6 sm:gap-9">
+            <div className="flex flex-col gap-5">
               <DetailField label="Category" value={course.category} />
-              <div className="flex flex-col gap-[5px]">
-                <span className="text-[11px] font-semibold tracking-[0.07em] uppercase text-[#9AA0A6]">Subject</span>
-                <span className="text-[16px] text-[#3C4043]">{course.subject ?? "—"}</span>
+              <div className="flex flex-col gap-1.5">
+                <span className={`${EYEBROW} text-ink-faint`}>Subject</span>
+                <span className="text-[16px] text-ink">{course.subject ?? "—"}</span>
                 {course.subCategory && (
-                  <div className="mt-[10px] pl-[14px] border-l-2 border-[#E6E8EB] flex flex-col gap-1">
-                    <span className="text-[11px] font-semibold tracking-[0.07em] uppercase text-[#9AA0A6]">Sub-category</span>
-                    <span className="text-[15px] text-[#5F6368]">{course.subCategory}</span>
+                  <div className="mt-2.5 pl-3.5 border-l-2 border-line flex flex-col gap-1">
+                    <span className={`${EYEBROW} text-ink-faint`}>Sub-category</span>
+                    <span className="text-[15px] text-ink-soft">{course.subCategory}</span>
                   </div>
                 )}
               </div>
             </div>
-            {/* Right: language, grad requirement */}
-            <div className="flex flex-col gap-[22px]">
+            <div className="flex flex-col gap-5">
               <DetailField label="Language" value={course.language} />
               <DetailField label="Grad requirement" value={course.gradRequirement} />
             </div>
           </div>
 
           {description.length > 0 && (
-            <div className="border-t border-[#EEF0F2] pt-[22px] flex flex-col gap-2">
-              <span className="text-[11px] font-semibold tracking-[0.07em] uppercase text-[#9AA0A6]">Published description</span>
-              <p className="text-[15px] leading-[1.6] text-[#3C4043] whitespace-pre-line text-pretty">{description}</p>
+            <div className="border-t border-line pt-5 flex flex-col gap-2">
+              <span className={`${EYEBROW} text-ink-faint`}>Published description</span>
+              <p className="text-[15.5px] leading-[1.65] text-ink whitespace-pre-line text-pretty max-w-[75ch]">{description}</p>
             </div>
           )}
+
+          <CopyBar course={course} />
         </div>
       )}
     </article>
   );
 }
 
+/** Mono citation line + Copy button, for pasting a course into notes or email. */
+function CopyBar({ course }: { course: CourseListItem }) {
+  const [copied, setCopied] = useState(false);
+  const text = [
+    course.code,
+    course.title,
+    `Grade ${course.grade}`,
+    course.credits ? `${course.credits} credits` : null,
+    course.category,
+  ].filter(Boolean).join(" · ");
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1400);
+    } catch {
+      // Clipboard can be blocked (insecure context, permissions); fail quietly.
+    }
+  }
+
+  return (
+    <div className="flex items-stretch gap-1.5 rounded-[8px] border border-line bg-paper-pure p-1.5">
+      <code className="flex-1 min-w-0 truncate px-3 py-2 rounded-[5px] bg-paper font-mono text-[13px] text-ink-soft" title={text}>
+        {text}
+      </code>
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); void copy(); }}
+        aria-label={`Copy ${course.code} summary`}
+        className="shrink-0 px-4 rounded-[6px] bg-accent text-paper-pure text-[14px] font-medium hover:bg-accent-dark transition-colors"
+      >
+        {copied ? "Copied" : "Copy"}
+      </button>
+    </div>
+  );
+}
+
 function DetailField({ label, value }: { label: string; value: string | null }) {
   if (!value) return null;
   return (
-    <div className="flex flex-col gap-[5px]">
-      <span className="text-[11px] font-semibold tracking-[0.07em] uppercase text-[#9AA0A6]">{label}</span>
-      <span className="text-[16px] text-[#3C4043]">{value}</span>
+    <div className="flex flex-col gap-1.5">
+      <span className={`${EYEBROW} text-ink-faint`}>{label}</span>
+      <span className="text-[16px] text-ink">{value}</span>
     </div>
   );
 }

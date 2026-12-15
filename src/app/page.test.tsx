@@ -153,7 +153,7 @@ describe("Home page — filtering", () => {
     await renderLoaded();
     fireEvent.click(screen.getByRole("button", { name: "Grade 11" }));
     expect(screen.getByText("1 of 5 courses")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /grade 11/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Grade 11" }));
     expect(screen.getByText("5 courses")).toBeInTheDocument();
   });
 
