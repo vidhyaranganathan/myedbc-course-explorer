@@ -102,6 +102,13 @@
           "details": "Listed in Programs & Services.",
           "source": "https://www.sd43.bc.ca/charlesbest/programs-and-services",
           "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Psychology 12 AP",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/course-catalogue-2026-2027-6.108a7d9074.pdf ; https://media.sd43.bc.ca/media/Default/medialib/course-planning-for-grades-10-12.d5d1e29090.pdf",
+          "status": "offered"
         }
       ]
     },
@@ -146,9 +153,9 @@
         },
         {
           "type": "AP",
-          "name": "AP",
-          "details": "not found on fetched Gleneagle pages (course booklet PDF blocked)",
-          "source": "https://www.sd43.bc.ca/gleneagle",
+          "name": "Advanced Placement",
+          "details": "Gleneagle Course Planning Booklet 2026-2027 School Year was read: no AP / Advanced Placement courses listed (Calculus 12 is a regular course, foundation Pre-Calculus 12).",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-27.cb50f114080.pdf ; https://www.sd43.bc.ca/gleneagle",
           "status": "not_found"
         }
       ]
@@ -159,9 +166,9 @@
       "programs": [
         {
           "type": "AP",
-          "name": "AP Calculus 12; AP Psychology 12",
-          "details": "AP Calculus in semester two of Gr 12 (Accelerated math pathway; recommendation >90% in Pre-Calculus 12). AP Psychology 12 does not meet Social Studies 11/12 grad requirement.",
-          "source": "https://www.sd43.bc.ca/heritagewoods/mathematics ; https://www.sd43.bc.ca/heritagewoods/social-studies",
+          "name": "Advanced Placement",
+          "details": "Calculus 12 AP (ACAL-12, prerequisite Precalculus 12), Psychology 12 AP (APSY-12, teacher recommendation). Per school website department pages: AP Calculus in semester two of Gr 12 (Accelerated math pathway; recommendation >90% in Pre-Calculus 12). AP Psychology 12 does not meet Social Studies 11/12 grad requirement.",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/2026-2027-hwss-course-request-booklet.863f7d18388.pdf ; https://www.sd43.bc.ca/heritagewoods/mathematics ; https://www.sd43.bc.ca/heritagewoods/social-studies",
           "status": "offered"
         },
         {
@@ -193,9 +200,9 @@
       "programs": [
         {
           "type": "AP",
-          "name": "AP Biology 12, AP Chemistry 12, AP Physics 12, AP English Language 11, AP Literature 12, AP European History, AP Economics",
-          "details": "Listed on Programs of Choice page. NOTE: Honours & AP page states senior sciences honours and AP Biology/Chemistry/Physics 12 are 'not running 2026/27'.",
-          "source": "https://www.sd43.bc.ca/pinetree/programs-of-choice ; https://www.sd43.bc.ca/pinetree/learning-centre",
+          "name": "Advanced Placement",
+          "details": "Anatomy & Physiology 12 Honours/AP (formerly Biology 12 H/AP), Chemistry 12 Honours/AP, Physics 12 AP; Life Sciences 11 Honours/AP (formerly Biology 11 H/AP), Chemistry 11 Honours and Physics 11 Honours are described as the first part of the AP courses. Booklet: \"Students may choose to write any of the following: AP Biology, AP Chemistry, AP Physics. No other AP exams are offered at Pinetree Secondary\"; Calculus 12 Honours students may write the UBC/SFU Challenge Exam or the AP Calculus Exam. 2026-2027 Grade 12 planning sheet: \"Students selecting Chem 12 H; Phys 12 H; Anat & Phys 12 H will be automatically placed in corresponding AP course.\" CONFLICT: www.sd43.bc.ca/pinetree/learning-centre marks Senior Sciences honours and AP Biology/Chemistry/Physics 12 \"not running 2026/27\"; the 2026-2027 booklet and Grade 12 planning sheet still list them.",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-2027-grade-10-12.27363d12553.pdf ; https://media.sd43.bc.ca/media/Default/medialib/2026-2027-grade-12-planning-sheet-fillable.71099f12555.pdf ; https://www.sd43.bc.ca/pinetree/programs-of-choice ; https://www.sd43.bc.ca/pinetree/learning-centre",
           "status": "offered"
         },
         {
@@ -245,6 +252,13 @@
           "details": "SSA: 4 credits per 120 hours worked, max 16 credits (page uses older program names).",
           "source": "https://www.sd43.bc.ca/portmoody/cafeteria-1",
           "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Port Moody course planning presentation (Grade 9, 10 & 11, February 2024) was read: no AP / Advanced Placement courses mentioned (IB only). The full course info site http://pmss.sd43.bc.ca/courseinfo/ was not fetched (host not on the allowed list).",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/2024-course-planning-presentation-10-12.8f7fbb9250.pdf",
+          "status": "not_found"
         }
       ]
     },
@@ -261,10 +275,10 @@
         },
         {
           "type": "AP",
-          "name": "Advanced Placement (subjects not listed on fetched pages)",
-          "details": "Riverside lists Advanced Placement and Honours (English 9-12, Math 9-12/Calculus, Science 9-10).",
-          "source": "https://www.sd43.bc.ca/riverside/specialty-programs-1 ; https://www.sd43.bc.ca/riverside/about-us",
-          "status": "offered"
+          "name": "Advanced Placement",
+          "details": "Riverside Course Information 2026-2027 (myriverside.sd43.bc.ca/courseinfo, incl. full Search Courses list and Honours, Mathematics, English, Science, Social Studies pages) was read: no AP / Advanced Placement course is listed (Calculus 12 and Honours courses only). The www.sd43.bc.ca/riverside specialty-programs page still lists \"Advanced Placement\" with no subjects.",
+          "source": "https://myriverside.sd43.bc.ca/courseinfo/ ; https://myriverside.sd43.bc.ca/courseinfo/search-courses/ ; https://www.sd43.bc.ca/riverside/specialty-programs-1 ; https://www.sd43.bc.ca/riverside/about-us",
+          "status": "not_found"
         },
         {
           "type": "Academy",
@@ -309,9 +323,9 @@
       "programs": [
         {
           "type": "AP",
-          "name": "Advanced Placement (subjects not listed on fetched pages)",
-          "details": "Principal page lists Advanced Placement among specialties; course guide on terryfox.sd43.bc.ca blocked.",
-          "source": "https://www.sd43.bc.ca/terryfox/principals-information",
+          "name": "Advanced Placement",
+          "details": "AP Chemistry 12, AP Psychology 12 (APSY-12), AP Seminar STEM (recommended for Gr. 10-12), AP World History 12, Pre-Calculus 12 & AP Calculus 12 (MPREC12H & ACAL-12; combined year-long course). Per TFS AP page: \"Currently, Terry Fox Secondary offers AP Calculus & AP Seminar. We are hoping to offer more AP courses in 2027-28\"; sidebar marks AP Chemistry and AP World History 12 as \"**New 2027\". 2026-27 Grade 11/12 course planning forms list ACAL-12 (Pre Calc 12 Honours + AP Calculus 12) and APSY-12 (AP Psychology 12).",
+          "source": "https://terryfox.sd43.bc.ca/courseguide/advanced-placement/ ; https://terryfox.sd43.bc.ca/ap/ ; https://media.sd43.bc.ca/media/Default/medialib/grade-11-course-planning-form-2026-27.9aa22910023.pdf ; https://media.sd43.bc.ca/media/Default/medialib/grade-12-course-planning-form-2026-27.999ec410024.pdf ; https://www.sd43.bc.ca/terryfox/principals-information",
           "status": "offered"
         },
         {
@@ -573,62 +587,106 @@
     {
       "school": "Dr. Charles Best",
       "url": "https://media.sd43.bc.ca/media/Default/medialib/course-catalogue-2026-2027-6.108a7d9074.pdf",
-      "verified": false,
-      "note": "Course Catalogue 2026-2027, linked from https://www.sd43.bc.ca/charlesbest/counselling"
+      "verified": true,
+      "note": "Course Catalogue 2026-2027, linked from https://www.sd43.bc.ca/charlesbest/counselling",
+      "year": "2026-2027"
     },
     {
       "school": "Dr. Charles Best",
       "url": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-for-grades-10-12.d5d1e29090.pdf",
-      "verified": false
+      "verified": true,
+      "note": "Dr. Charles Best \"Getting Ready for Grade 10, 11 and 12\" presentation (pages dated 2/9/2026)"
     },
     {
       "school": "Gleneagle",
       "url": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-27.cb50f114080.pdf",
-      "verified": false,
-      "note": "linked from https://www.sd43.bc.ca/gleneagle/course-selection"
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/gleneagle/course-selection",
+      "year": "2026-2027"
     },
     {
       "school": "Heritage Woods",
       "url": "https://media.sd43.bc.ca/media/Default/medialib/2026-2027-hwss-course-request-booklet.863f7d18388.pdf",
-      "verified": false,
-      "note": "linked from https://www.sd43.bc.ca/heritagewoods/counselling; department pages on www.sd43.bc.ca/heritagewoods contain full course descriptions (verified)"
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/heritagewoods/counselling; department pages on www.sd43.bc.ca/heritagewoods contain full course descriptions (verified)",
+      "year": "2026-2027"
     },
     {
       "school": "Pinetree",
       "url": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-2027-grade-10-12.27363d12553.pdf",
-      "verified": false,
-      "note": "linked from https://www.sd43.bc.ca/pinetree/course-planning-information"
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/pinetree/course-planning-information",
+      "year": "2026-2027"
     },
     {
       "school": "Port Moody",
       "url": "https://media.sd43.bc.ca/media/Default/medialib/2024-course-planning-presentation-10-12.8f7fbb9250.pdf",
-      "verified": false,
-      "note": "linked from https://www.sd43.bc.ca/portmoody/counselling; IB outlines at https://www.sd43.bc.ca/portmoody/port-moody-ib-course-outlines"
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/portmoody/counselling; IB outlines at https://www.sd43.bc.ca/portmoody/port-moody-ib-course-outlines",
+      "year": "February 2024"
     },
     {
       "school": "Riverside",
       "url": "https://myriverside.sd43.bc.ca/courseinfo/",
-      "verified": false,
-      "note": "linked from https://www.sd43.bc.ca/riverside/specialty-programs"
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/riverside/specialty-programs",
+      "year": "2026-2027"
     },
     {
       "school": "Terry Fox",
       "url": "https://terryfox.sd43.bc.ca/courseguide/",
-      "verified": false,
+      "verified": true,
       "note": "linked from https://www.sd43.bc.ca/terryfox/course-selection; grade planning forms on media.sd43.bc.ca"
+    },
+    {
+      "school": "Centennial",
+      "url": "https://heyzine.com/flip-book/694fabcba2.html",
+      "verified": false,
+      "note": "Second heyzine flip-book linked from https://www.sd43.bc.ca/centennial/course-planning-2026-27 (external host, blocked; not fetched)"
+    },
+    {
+      "school": "Pinetree",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/2026-2027-grade-12-planning-sheet-fillable.71099f12555.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 12 planning sheet, linked from https://www.sd43.bc.ca/pinetree/course-planning-information"
+    },
+    {
+      "school": "Port Moody",
+      "url": "http://pmss.sd43.bc.ca/courseinfo/",
+      "verified": false,
+      "note": "Course info site linked from https://www.sd43.bc.ca/portmoody/counselling; host not on allowed list, not fetched"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://terryfox.sd43.bc.ca/ap/",
+      "verified": true,
+      "note": "TFS AP Program page, linked from the course guide"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/grade-11-course-planning-form-2026-27.9aa22910023.pdf",
+      "verified": true,
+      "year": "2026-27",
+      "note": "Grade 11 course planning form, linked from https://www.sd43.bc.ca/terryfox/course-selection"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/grade-12-course-planning-form-2026-27.999ec410024.pdf",
+      "verified": true,
+      "year": "2026-27",
+      "note": "Grade 12 course planning form, linked from https://www.sd43.bc.ca/terryfox/course-selection"
     }
   ],
   "blocked_urls": [
-    "https://media.sd43.bc.ca/ (all course booklets/PDFs; proxy 403 confirmed)",
-    "https://myriverside.sd43.bc.ca/courseinfo/",
-    "https://terryfox.sd43.bc.ca/courseguide/",
-    "https://terryfox.sd43.bc.ca/steam/",
     "https://heyzine.com/flip-book/4bc7fcd054.html",
     "https://www.inquiryhub.org/",
     "https://cicmsapi.azurewebsites.net/sd43 (program/school list API; data was embedded in page HTML instead)",
     "https://www.rpmhockey.com/",
-    "https://ce43.augusoft.net/ (Coquitlam Open Learning / Summer Learning)"
+    "https://ce43.augusoft.net/ (Coquitlam Open Learning / Summer Learning)",
+    "https://heyzine.com/flip-book/694fabcba2.html (Centennial; heyzine.com blocked)",
+    "http://pmss.sd43.bc.ca/courseinfo/ (Port Moody course info; host not on allowed list, not attempted)"
   ],
-  "notes": "Secondary school list from embedded data on https://www.sd43.bc.ca/school-websites (type SEC): Centennial, Dr. Charles Best, Gleneagle, Heritage Woods, Pinetree, Port Moody, Riverside, Terry Fox, Inquiry Hub, Burke Mountain (opens Sept 2027, Gr 8-10); CABE listed as OTHER (alternate). Secondary schools serve Gr 9-12. All facts fetched 2026-12-15 from www.sd43.bc.ca. AP: Centennial (5 subjects), Pinetree (7 listed, sciences not running 2026/27), Heritage Woods (Calculus, Psychology), Riverside and Terry Fox (AP mentioned, subjects not found). No AP found for Charles Best, Gleneagle, Port Moody (IB school), Inquiry Hub. No district-level AP page found. Douglas College/BCIT dual credit: BCIT trades only via TRAIN in Trades/Trades Discovery; no Douglas College dual-credit program found. Some school pages contain stale info (e.g., Charles Best electrician page mentions Camosun College and 2016-17; PMSS uses old ACE-IT/SSA naming). Course booklets on media.sd43.bc.ca could not be verified (blocked).",
+  "notes": "Secondary school list from embedded data on https://www.sd43.bc.ca/school-websites (type SEC): Centennial, Dr. Charles Best, Gleneagle, Heritage Woods, Pinetree, Port Moody, Riverside, Terry Fox, Inquiry Hub, Burke Mountain (opens Sept 2027, Gr 8-10); CABE listed as OTHER (alternate). Secondary schools serve Gr 9-12. All facts fetched 2026-12-15 from www.sd43.bc.ca. AP: Centennial (5 subjects), Pinetree (7 listed, sciences not running 2026/27), Heritage Woods (Calculus, Psychology), Riverside and Terry Fox (AP mentioned, subjects not found). No AP found for Charles Best, Gleneagle, Port Moody (IB school), Inquiry Hub. No district-level AP page found. Douglas College/BCIT dual credit: BCIT trades only via TRAIN in Trades/Trades Discovery; no Douglas College dual-credit program found. Some school pages contain stale info (e.g., Charles Best electrician page mentions Camosun College and 2016-17; PMSS uses old ACE-IT/SSA naming). Course booklets on media.sd43.bc.ca could not be verified (blocked). UPDATE 2026-12-15 (booklets on media.sd43.bc.ca, myriverside.sd43.bc.ca and terryfox.sd43.bc.ca now fetched and read): AP lists from booklets: Terry Fox (AP Chemistry 12, AP Psychology 12, AP Seminar STEM, AP World History 12, Pre-Calculus 12 & AP Calculus 12; AP page says currently AP Calculus & AP Seminar, Chemistry and World History new 2027), Heritage Woods (Calculus 12 AP, Psychology 12 AP), Pinetree (AP Biology/Chemistry/Physics only). Corrections: Dr. Charles Best DOES offer Psychology 12 AP per its 2026-2027 Course Catalogue (earlier \"no AP found\" was wrong). Pinetree: 2026-2027 booklet says \"No other AP exams are offered at Pinetree Secondary\" beyond Biology/Chemistry/Physics, contradicting the Programs of Choice page list (AP English Language 11, AP Literature 12, AP European History, AP Economics), which were removed from the AP entry; the booklet and 2026-2027 Grade 12 planning sheet still list the AP sciences although the learning-centre page says \"not running 2026/27\" (unresolved conflict). Riverside: 2026-2027 course info site lists no AP courses; AP status changed from \"offered\" to \"not_found\" (website specialty-programs page still mentions Advanced Placement). Gleneagle 2026-2027 booklet: no AP. Port Moody Feb 2024 presentation: no AP (pmss.sd43.bc.ca/courseinfo not fetched). Centennial course planner (heyzine.com) still unreadable; Centennial AP entry unchanged (website source). Dr. Charles Best FI entry is a summary; the 2026-2027 catalogue says FI students take a minimum of four FI classes over Gr 11-12 (Français langue seconde immersion 11 and 12 required) and lists electives incl. Éducation Physique 11, Perspectives Mondiales 11/12, Communication Orale 12, Histoire du Monde 12.",
   "retrieved": "2026-12-15"
 }
