@@ -9,23 +9,31 @@
       "school_website": "https://gss.sd42.ca (blocked, not verified)",
       "programs": [
         {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "not found - Garibaldi course booklet not readable (gss.sd42.ca blocked). gssib.sd42.ca pages (Courses, Apply, IB DP Info Night Jan 2026 slides) list IB courses only and do not mention AP. Absence not confirmed from a full course booklet.",
+          "source": "https://gssib.sd42.ca/courses/",
+          "status": "not_found"
+        },
+        {
           "type": "IB",
           "name": "International Baccalaureate Diploma Programme (Grades 11-12)",
-          "details": "Only IB school in district; open to SD42 and neighbouring-district students. Grade 11-12 students may take individual IB Certificate courses or the full IB Diploma; HL courses may earn advanced first-year university credit. Details at gssib.sd42.ca (blocked).",
+          "details": "Only IB school in district; open to all SD42 Canadian and International Gr 11-12 students (gssib.sd42.ca/apply). Full Diploma (3 core + 3 SL + 3 HL, taken as a cohort from Gr 11) or individual IB DP courses where space allows. Courses per https://gssib.sd42.ca/courses/: Core TOK, EE, CAS; Group 1 English A: Literature HL, Language A: Literature SSST SL; Group 2 French B SL, French Ab Initio SL; Group 3 History HL, Business Management SL/HL, Philosophy HL; Group 4 Biology SL/HL, Chemistry SL, Computer Science SL/HL; Group 5 Mathematics: Analysis and Approaches SL; Group 6 Visual Arts SL/HL, Music SL/HL, Film SL/HL. Online courses via Pamoja Education. Cost: $600/yr full Diploma; $120 per individual course (cap $500). gssib.sd42.ca 'Why IB' page: Garibaldi is one of only 14 public BC IB World Schools. HL courses may earn first-year university credit.",
           "source": "https://www.sd42.ca/program/ib/",
-          "status": "offered"
+          "status": "offered",
+          "also_source": "https://gssib.sd42.ca/courses/"
         },
         {
           "type": "IB",
           "name": "IB Middle Years Programme (Grades 8-10)",
-          "details": "Launched Sept 2017 per district programs page; school page says all Grade 8-10 students enrolled in MYP.",
+          "details": "Launched Sept 2017 per district programs page; school page says all Grade 8-10 students enrolled in MYP. gssib.sd42.ca/apply confirms IB MYP at Garibaldi plus a DP preparation program (MYP Guided Inquiry 9, MYP Enrichment 10).",
           "source": "https://www.sd42.ca/programs/",
           "status": "offered"
         },
         {
           "type": "IB",
           "name": "IB Career-Related Programme",
-          "details": "Mentioned only in 2019 Programs of Choice brochure as offered at Garibaldi; not confirmed on current pages (may be dated).",
+          "details": "Mentioned only in 2019 Programs of Choice brochure as offered at Garibaldi; not confirmed on current pages (may be dated). Not mentioned on gssib.sd42.ca (Courses, Apply, Learn More, Why IB pages or Jan 2026 IB DP Info Night slides) - likely discontinued.",
           "source": "https://www.sd42.ca/assets/media/2019-05-01-Programs-of-Choice-SD42-web.pdf",
           "status": "offered"
         },
@@ -82,16 +90,18 @@
         {
           "type": "AP",
           "name": "Advanced Placement",
-          "details": "School page: 'Programs include advanced placement, honours courses'. Specific AP courses not listed on district site.",
-          "source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
-          "status": "offered"
+          "details": "AP Psychology 12. Booklet (MRSS Course Book 2026-2027): 'At MRSS an AP course may be offered in Psychology'; AP Psychology 12 counts as an elective, not a Social Studies 11/12 credit; AP exam optional (~$100 US). Also listed as APSY-12 in the MRSS Master Course List 2026-2027 (https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Master-Course-List-2026-2027.pdf). Earlier district school page also says 'Programs include advanced placement, honours courses'.",
+          "source": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Gr.-9-12-2026-202727.pdf",
+          "status": "offered",
+          "also_source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/"
         },
         {
           "type": "French Immersion",
           "name": "Early and Late French Immersion (secondary continuation)",
-          "details": "Dual-track English/French Immersion school; Late FI (from Gr 6 at Ecole Eric Langton) continues at MRSS.",
+          "details": "Dual-track English/French Immersion school; Late FI (from Gr 6 at Ecole Eric Langton) continues at MRSS. MRSS Course Book 2026-2027 confirms French Immersion program (Bilingual Dogwood: Francais Langue 10-12, Sciences Humaines 10, Education Physique 10, a Gr 10 FI elective, Communication Orale 12, Histoire 12).",
           "source": "https://www.sd42.ca/program/french-immersion/",
-          "status": "offered"
+          "status": "offered",
+          "also_source": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Gr.-9-12-2026-202727.pdf"
         },
         {
           "type": "Academy",
@@ -137,16 +147,24 @@
       "school_website": "https://pmss.sd42.ca/ (blocked, not verified)",
       "programs": [
         {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "not found - no AP courses or mention of Advanced Placement in the PMSS Course Selection Guide (no year stated on the document; uploaded 2026/01). Calculus 12 offered with optional Calculus Challenge Exam (not AP).",
+          "source": "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
+          "status": "not_found"
+        },
+        {
           "type": "French Immersion",
           "name": "French Immersion (secondary continuation)",
-          "details": "Dual-track English/French Immersion school; Late FI continues at PMSS.",
+          "details": "Dual-track English/French Immersion school; Late FI continues at PMSS. PMSS Course Selection Guide confirms French Immersion (Double Dogwood) course offerings incl. Communication Orale 11.",
           "source": "https://www.sd42.ca/program/french-immersion/",
-          "status": "offered"
+          "status": "offered",
+          "also_source": "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf"
         },
         {
           "type": "Academy",
           "name": "Hockey Academy (Pacific Rim Hockey Academy)",
-          "details": "Grades 8-12, within normal timetable; on/off-ice instruction; earns academic credits. 2026 flyer: https://www.sd42.ca/assets/media/PMSS-Hockey-Academy-2026.pdf (not downloaded).",
+          "details": "Grades 8-12, within normal timetable; on/off-ice instruction; earns academic credits. 2026 flyer: https://www.sd42.ca/assets/media/PMSS-Hockey-Academy-2026.pdf (not downloaded). PMSS guide lists Pacific Rim Hockey Academy 8-12 (MPHE-08-HK, MPHE-09-HK, YLRA-0G-HS, YLRA-1A-AH, YLRA-2A-AH); gives PHE 8-10 credit.",
           "source": "https://www.sd42.ca/academy/hockey-academy/",
           "status": "offered"
         },
@@ -163,6 +181,20 @@
           "details": "Basketball, volleyball, ball hockey, soccer, cross-country, track and field, golf; ski/snowboard, outdoors, yoga clubs; leadership and social justice programs.",
           "source": "https://www.sd42.ca/secondary-school/pitt-meadows-secondary/",
           "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "PHART - Photo and Art Academy 11/12",
+          "details": "8-credit double-block cross-curricular Visual Arts + Photography course (MVAGA11/12); no prior experience required.",
+          "source": "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Microsoft Academy 11/12",
+          "details": "MCINF11/MCINF12; self-directed Microsoft Office certification course (Specialist up to MOS Master).",
+          "source": "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
+          "status": "offered"
         }
       ]
     },
@@ -173,16 +205,23 @@
       "school_website": "https://secondary.sd42.ca/srt/ (blocked, not verified)",
       "programs": [
         {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "not found - no AP courses in SRT Grade 9, 10, 11 and 12 Course Planning 2026-27 request forms (https://secondary.sd42.ca/srt/wp-content/uploads/2026/04/Grade-12-course-planning-2026-2027-1.pdf and Grade 9/10/11 equivalents). These are course-request forms, not a full descriptive booklet.",
+          "source": "https://secondary.sd42.ca/srt/course-planning-2/",
+          "status": "not_found"
+        },
+        {
           "type": "Academy",
           "name": "Hockey Academy (Pacific Rim Hockey Academy)",
-          "details": "Grades 8-12. 2026 flyer: https://www.sd42.ca/assets/media/SRT-Hockey-Academy-2026.pdf (not downloaded).",
+          "details": "Grades 8-12. 2026 flyer: https://www.sd42.ca/assets/media/SRT-Hockey-Academy-2026.pdf (not downloaded). SRT 2026-27 course planning forms list Hockey Academy (Gr 9-12).",
           "source": "https://www.sd42.ca/academy/hockey-academy/",
           "status": "offered"
         },
         {
           "type": "Academy",
           "name": "Microsoft IT Academy",
-          "details": "Microsoft certifications (Specialist to Expert/Master).",
+          "details": "Microsoft certifications (Specialist to Expert/Master). SRT Grade 11/12 Course Planning 2026-27 forms list Microsoft Academy 11/12.",
           "source": "https://www.sd42.ca/academy/microsoft-academy/",
           "status": "offered"
         },
@@ -218,7 +257,7 @@
         {
           "type": "AP",
           "name": "Advanced Placement",
-          "details": "School page lists 'advanced placement' among courses. Specific AP courses not listed.",
+          "details": "School page lists 'advanced placement' among courses. Specific AP courses not listed. THSS Course Booklet 2026/2027 is linked from https://secondary.sd42.ca/thss/course-selection-information/ but hosted on acrobat.adobe.com (not an allowed host) - not read, so AP course list still unknown.",
           "source": "https://www.sd42.ca/secondary-school/thomas-haney/",
           "status": "offered"
         },
@@ -266,23 +305,30 @@
       "school_website": "https://wss.sd42.ca/ (blocked, not verified)",
       "programs": [
         {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "not found - no AP courses or mention of Advanced Placement in the Westview Secondary Course Selection Booklet 2026-2027 or Grade 10/11 Course Selection Forms 26-27.",
+          "source": "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Course-Selection-Booklet-2026-27.pdf",
+          "status": "not_found"
+        },
+        {
           "type": "Academy",
           "name": "Basketball Academy",
-          "details": "Grades 8-12; sessions outside regular timetable (mornings/weekends); earns grad credits.",
+          "details": "Grades 8-12; sessions outside regular timetable (mornings/weekends); earns grad credits. WSS Course Selection Booklet 2026-27: fee $800 full year / $400 half year.",
           "source": "https://www.sd42.ca/academy/basketball/",
           "status": "offered"
         },
         {
           "type": "Academy",
           "name": "Soccer Academy",
-          "details": "Grades 8-12; soccer-specific courses (fitness, nutrition, leadership, laws of the game) plus field work.",
+          "details": "Grades 8-12; soccer-specific courses (fitness, nutrition, leadership, laws of the game) plus field work. WSS Course Selection Booklet 2026-27: fee $850 full year / $425 partial year.",
           "source": "https://www.sd42.ca/academy/soccer-academy/",
           "status": "offered"
         },
         {
           "type": "Academy",
           "name": "Microsoft IT Academy",
-          "details": "Microsoft Showcase School.",
+          "details": "Microsoft Showcase School. WSS 2026-27 booklet lists Microsoft Office Academy 11 & 12 (MCINF-11/12).",
           "source": "https://www.sd42.ca/academy/microsoft-academy/",
           "status": "offered"
         },
@@ -307,7 +353,7 @@
     {
       "type": "AP",
       "name": "Advanced Placement",
-      "details": "College Board AP courses; credit via External Credential program; usable toward district/provincial scholarships. District page lists no schools/courses; school pages mention AP at Maple Ridge Secondary and Thomas Haney.",
+      "details": "College Board AP courses; credit via External Credential program; usable toward district/provincial scholarships. District page lists no schools/courses; school pages mention AP at Maple Ridge Secondary and Thomas Haney. Booklets read Dec 2026: only MRSS lists an AP course (AP Psychology 12); PMSS, SRT, WSS booklets/forms list none; THSS and Garibaldi booklets not readable.",
       "source": "https://www.sd42.ca/program/advanced-placement/",
       "schools": [
         "Maple Ridge Secondary",
@@ -418,89 +464,172 @@
     {
       "school": "Maple Ridge Secondary",
       "url": "https://secondary.sd42.ca/mrss/course-planning/",
-      "verified": false
+      "verified": true,
+      "note": "Course planning page; links to the PDFs below"
     },
     {
       "school": "Maple Ridge Secondary",
       "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Gr.-9-12-2026-202727.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027",
+      "note": "MRSS Course Book Gr 9-12 (full booklet with descriptions)"
     },
     {
       "school": "Maple Ridge Secondary",
       "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Grade-10.pdf",
-      "verified": false
+      "verified": false,
+      "note": "HTTP 404; current file is at /2026/02/Grade-10.pdf"
     },
     {
       "school": "Maple Ridge Secondary",
       "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-11.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 11 course selection form"
     },
     {
       "school": "Maple Ridge Secondary",
       "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-12.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 12 course selection form"
     },
     {
       "school": "Pitt Meadows Secondary",
       "url": "https://secondary.sd42.ca/pmss/course-selection-guide/",
-      "verified": false
+      "verified": true
     },
     {
       "school": "Pitt Meadows Secondary",
       "url": "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
-      "verified": false
+      "verified": true,
+      "note": "PMSS Course Selection Guide; no year stated (uploaded 2026/01; contains a stale 'March 31, 2021' trades deadline)"
     },
     {
       "school": "Samuel Robertson Technical",
       "url": "https://secondary.sd42.ca/srt/course-planning-2/",
-      "verified": false
+      "verified": true,
+      "note": "Links to Grade 9-12 course planning forms 2026-27"
     },
     {
       "school": "Westview Secondary",
       "url": "https://secondary.sd42.ca/wss/course-selection-process",
-      "verified": false
+      "verified": true
     },
     {
       "school": "Westview Secondary",
       "url": "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-10-Course-Selection-Form.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "Westview Secondary",
       "url": "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-11-Course-Selection-Form.pdf",
-      "verified": false
+      "verified": true,
+      "year": "2026-2027"
     },
     {
       "school": "Garibaldi Secondary (IB)",
       "url": "https://gssib.sd42.ca/",
-      "verified": false
+      "verified": true,
+      "note": "IB DP site; Courses/Apply/Learn More/Why IB pages read"
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-10.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 10 course selection form"
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Master-Course-List-2026-2027.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Master Course List"
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-11-12-Parent-Presentation-2026-2027.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 11-12 parent presentation"
+    },
+    {
+      "school": "Samuel Robertson Technical",
+      "url": "https://secondary.sd42.ca/srt/wp-content/uploads/2026/04/Grade-9-course-planning-2026-2027-1.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 9 course planning form"
+    },
+    {
+      "school": "Samuel Robertson Technical",
+      "url": "https://secondary.sd42.ca/srt/wp-content/uploads/2026/04/Grade-10-course-planning-2026-2027-1.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 10 course planning form"
+    },
+    {
+      "school": "Samuel Robertson Technical",
+      "url": "https://secondary.sd42.ca/srt/wp-content/uploads/2026/04/Grade-11-course-planning-2026-2027-1.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 11 course planning form"
+    },
+    {
+      "school": "Samuel Robertson Technical",
+      "url": "https://secondary.sd42.ca/srt/wp-content/uploads/2026/04/Grade-12-course-planning-2026-2027-1.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 12 course planning form"
+    },
+    {
+      "school": "Westview Secondary",
+      "url": "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Course-Selection-Booklet-2026-27.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Course Selection Booklet (full)"
+    },
+    {
+      "school": "Garibaldi Secondary (IB)",
+      "url": "https://gssib.sd42.ca/courses/",
+      "verified": true,
+      "note": "IB DP course list"
+    },
+    {
+      "school": "Garibaldi Secondary (IB)",
+      "url": "https://gssib.sd42.ca/wp-content/uploads/2026/01/IB-DP-Info-Night.pdf",
+      "verified": true,
+      "year": "2026",
+      "note": "IB DP Info Night slides, Jan 28 2026"
+    },
+    {
+      "school": "Thomas Haney Secondary",
+      "url": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:ce27b850-ee72-4a9f-97c2-6fe064aa3253",
+      "verified": false,
+      "year": "2026-2027",
+      "note": "THSS Course Booklet 2026/2027, linked from https://secondary.sd42.ca/thss/course-selection-information/; host not allowed, not read. Gr 9-12 selection forms are on schooldistrict42-my.sharepoint.com (not read)."
+    },
+    {
+      "school": "Thomas Haney Secondary",
+      "url": "https://wordpress1.blob.core.windows.net/thss/2026/12/THS-Master-Timetable-2026-27.pdf",
+      "verified": false,
+      "year": "2026-2027",
+      "note": "Master timetable; host not allowed, not read"
     }
   ],
   "blocked_urls": [
-    "https://gssib.sd42.ca/",
     "https://gss.sd42.ca",
     "https://secondary.sd42.ca/gss/softball-academy/",
-    "https://secondary.sd42.ca/mrss",
     "https://pmss.sd42.ca/",
-    "https://secondary.sd42.ca/srt/",
-    "https://thss.sd42.ca/",
-    "https://wss.sd42.ca/",
     "https://apprenticeship.sd42.ca",
     "https://ce.sd42.ca/",
     "https://www.ibo.org/school/003312/ (HTTP 403)",
-    "https://secondary.sd42.ca/mrss/course-planning/",
-    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Gr.-9-12-2026-202727.pdf",
-    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Grade-10.pdf",
-    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-11.pdf",
-    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-12.pdf",
-    "https://secondary.sd42.ca/pmss/course-selection-guide/",
-    "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
-    "https://secondary.sd42.ca/srt/course-planning-2/",
-    "https://secondary.sd42.ca/wss/course-selection-process",
-    "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-10-Course-Selection-Form.pdf",
-    "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-11-Course-Selection-Form.pdf",
-    "https://gssib.sd42.ca/"
+    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Grade-10.pdf (HTTP 404; moved to /2026/02/Grade-10.pdf)",
+    "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:ce27b850-ee72-4a9f-97c2-6fe064aa3253 (THSS Course Booklet 2026/2027; host not allowed)",
+    "https://schooldistrict42-my.sharepoint.com (THSS Gr 9-12 course selection forms; host not allowed)",
+    "https://wordpress1.blob.core.windows.net/thss/2026/12/THS-Master-Timetable-2026-27.pdf (host not allowed)"
   ],
-  "notes": "6 secondary schools (all Gr 8-12). Data from www.sd42.ca pages fetched 2026-12-15. School-page 'About' text includes dated items (2021 enrolment, 2015-2018 references). AP: district page gives no school or course list; MRSS and THSS school pages mention AP; no AP course list found. IB: Garibaldi only (DP + MYP); IB Career-Related Programme only in 2019 brochure. ibo.org lookup returned 403. A web search summary said Garibaldi is IB school code 003312, DP since 2007 - not verified by fetch. No Programme francophone (SD93) info at district level. No college academic dual credit (non-trades) found. School-specific course catalogues are on secondary.sd42.ca / school subdomains, all blocked - URLs from web search only, unverified. 2019 brochure also lists Dance Academy (THSS), Masonry and Refrigeration Mechanic trades - absent from current pages, likely discontinued.",
+  "notes": "6 secondary schools (all Gr 8-12). Data from www.sd42.ca pages fetched 2026-12-15. School-page 'About' text includes dated items (2021 enrolment, 2015-2018 references). AP: district page gives no school or course list; MRSS and THSS school pages mention AP; no AP course list found. IB: Garibaldi only (DP + MYP); IB Career-Related Programme only in 2019 brochure. ibo.org lookup returned 403. A web search summary said Garibaldi is IB school code 003312, DP since 2007 - not verified by fetch. No Programme francophone (SD93) info at district level. No college academic dual credit (non-trades) found. School-specific course catalogues are on secondary.sd42.ca / school subdomains, all blocked - URLs from web search only, unverified. 2019 brochure also lists Dance Academy (THSS), Masonry and Refrigeration Mechanic trades - absent from current pages, likely discontinued. UPDATE 2026-12-15 (booklet pass): secondary.sd42.ca, gssib.sd42.ca, thss.sd42.ca, wss.sd42.ca became readable. AP: MRSS Course Book 2026-2027 lists AP Psychology 12 (only AP course found in district); PMSS guide, SRT 2026-27 planning forms and WSS 2026-27 booklet list no AP; THSS booklet (acrobat.adobe.com) and Garibaldi booklet (gss.sd42.ca) still unreadable. IB: Garibaldi DP course list confirmed from gssib.sd42.ca/courses; 'Why IB' page says one of 14 public BC IB World Schools; IB Career-Related Programme not mentioned on gssib.sd42.ca (only in 2019 brochure). Correction: earlier note said the 2019 brochure's THSS Dance Academy was 'absent from current pages, likely discontinued' - the PMSS Course Selection Guide (uploaded 2026/01) still lists 'Dance Academy - Thomas Haney Secondary' in its District Academies list, so its status is uncertain rather than likely discontinued (PMSS guide also contains a stale 2021 date). PMSS guide adds PHART Photo and Art Academy 11/12 and Microsoft Academy 11/12 at PMSS. MRSS Grade-10.pdf moved from /2026/01/ (404) to /2026/02/.",
   "retrieved": "2026-12-15"
 }
