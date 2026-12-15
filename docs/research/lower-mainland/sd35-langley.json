@@ -1,0 +1,604 @@
+{
+  "district": "Langley",
+  "sd": "SD35",
+  "schools": [
+    {
+      "name": "Langley Secondary School (LSS)",
+      "url": "https://www.sd35.bc.ca/lss",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "Hockey Academy (Hockey Canada Skills Academy)",
+          "details": "Within timetable; ages 13-18; multi-year; Hockey (YHKAC 9-12) - 4 credits; sanctioned by Hockey Canada and BCAHA; fees apply (hardship policy).",
+          "source": "https://www.sd35.bc.ca/page/7535/hockey-academy-lss",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Baseball Academy",
+          "details": "Open to all skill levels; two academy blocks daily in semester 2; ages 14-18; 8 credits (4 PE + 4 locally developed Baseball Academy course); run jointly with Softball Academy.",
+          "source": "https://www.sd35.bc.ca/page/7457/baseball-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Softball Academy",
+          "details": "Two academy blocks daily in semester 1; ages 14-18; 8 credits (4 PE + 4 Strength & Conditioning and/or locally developed Softball Academy course).",
+          "source": "https://www.sd35.bc.ca/page/7458/softball-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Soccer Academy",
+          "details": "Within timetable, semester 2, multi-year; ages 14-18; max 30 students, priority to LSS students. Gr10: Soccer Academy 10 + PHE 10; Gr11/12: Fitness and Conditioning 11 + Active Living 11 (as listed on page).",
+          "source": "https://www.sd35.bc.ca/page/7459/soccer-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - Piping/Plumbing",
+          "details": "Full-time, partnership with BCIT; SkilledTradesBC Foundation Technical Training (incl. Level 1). Prereqs: Grade 10, English 11, any Math 11, any Science 11.",
+          "source": "https://www.sd35.bc.ca/page/7469/piping-and-plumbing",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Trades I & II Intensive",
+          "details": "Application-based intensive trades programs for grades 9 and 10.",
+          "source": "https://www.sd35.bc.ca/lss/trades-i-ii-intensive",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "AVID Program",
+          "details": "Listed as an application-required program on LSS course planning page (no further detail).",
+          "source": "https://www.sd35.bc.ca/lss/course-planning",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Athletic Leadership",
+          "details": "Course for leadership in school/community athletics; volunteer hours count toward grad requirements (30 hours) per page.",
+          "source": "https://www.sd35.bc.ca/lss/athletic-leadership",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Fine & Performing Arts",
+          "details": "Listed: Band/Choir, Musical Theatre, Guitar, Dance, Drama & Film TV, Fine Art, Photography.",
+          "source": "https://www.sd35.bc.ca/lss/fine-performing-arts",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Aldergrove Community Secondary (ACSS)",
+      "url": "https://www.sd35.bc.ca/acss",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "Hockey Canada Skills Academy",
+          "details": "Est. 2001; grades 9-12, any gender/ability; ages 13-18; multi-year; PE at grade level - 4 credits; fees apply.",
+          "source": "https://www.sd35.bc.ca/page/7456/hockey-academy-acss",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - Automotive Service Technician",
+          "details": "Full-time, with KPU; SkilledTradesBC Level 1. Prereqs: Grade 10, English 11, any Math 11, Auto 11 or equiv.; Physics 11 strongly recommended. Second-semester stream only (per ACSS page).",
+          "source": "https://www.sd35.bc.ca/page/7464/automotive-service-technician",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - Carpentry",
+          "details": "Full-time, with KPU; Foundation Technical Training (incl. Level 1). Second-semester stream only (per ACSS page).",
+          "source": "https://www.sd35.bc.ca/page/7465/carpentry",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - Hairstylist",
+          "details": "Full-time; SkilledTradesBC Foundation Technical Training (incl. Level 1) in a full-service training salon.",
+          "source": "https://www.sd35.bc.ca/page/7467/hairstylist",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "International Student Program",
+          "details": "Page exists on ACSS site.",
+          "source": "https://www.sd35.bc.ca/acss/international-student-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Clubs",
+          "details": "Anime, AVID, Choir, Committees, Creating Spaces, Curling, Dungeons and Dragons, E-Sports, French Movie Club, Gaming, Philosophy, Scholarship, Social Justice, Student Council, Tea and Puzzles, Tutoring Club, Weight Training.",
+          "source": "https://www.sd35.bc.ca/acss/clubs",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "D.W. Poppy Secondary (DWP)",
+      "url": "https://www.sd35.bc.ca/dwps",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement (AP)",
+          "details": "School has an AP page linking to College Board; specific AP courses offered NOT listed on page (likely in course planning guide PDF, which is blocked).",
+          "source": "https://www.sd35.bc.ca/dwps/advanced-placement-ap",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Rugby Academy / Rugby Excellence Program",
+          "details": "Gr10: PHE10, Rugby Academy 10, Rugby Foundations 10 (4 cr each); Gr11/12: Active Living, Fitness & Conditioning, Rugby Foundations (4 cr each). Two streams: Rugby Academy (catchment) and High-Performance Rugby PE (open to all). Junior (9-10) and Senior (11-12) cohorts, max 32 each.",
+          "source": "https://www.sd35.bc.ca/page/7460/rugby-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - Electrical Foundation",
+          "details": "Full-time, with BCIT; Foundation Technical Training (incl. Level 1). Prereqs: Grade 11, English 12, Physics 11, Math 11 and 12 (Foundations or Pre-Calc; Pre-Calc strongly recommended).",
+          "source": "https://www.sd35.bc.ca/page/7466/electrical-foundation",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Work in Trades",
+          "details": "Students start apprenticeship in high school; earn grad credit and log apprenticeship hours; sign up any time.",
+          "source": "https://www.sd35.bc.ca/dwps/youth-work-in-trades-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Outside-the-timetable courses",
+          "details": "Jr/Sr Jazz Band, Jr/Sr Choir, Vocal Jazz 10-12, Sr Wind Ensemble 11-12, Musical Theatre 8-12, Leadership 9-12.",
+          "source": "https://www.sd35.bc.ca/dwps/outside-of-the-timetable-courses",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "International Student Program",
+          "details": "Page exists on DWP site.",
+          "source": "https://www.sd35.bc.ca/dwps/international-student-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Clubs",
+          "details": "Dance Club, Equestrian Club, Games Club, Grad Council, Gender and Sexuality Alliance, Intramurals, Literacy Drive Book Community, Redhawk Drummers.",
+          "source": "https://www.sd35.bc.ca/dwps/clubs",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Brookswood Secondary School | École Secondaire (BSS)",
+      "url": "https://www.sd35.bc.ca/bss",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (secondary)",
+          "details": "First FI grad class 1986; ~250 students/year; students write DELF exam; named one of 19 BC programs with 'A' category from SFU Office of Francophone Affairs.",
+          "source": "https://www.sd35.bc.ca/bss/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Langley Equestrian Academy",
+          "details": "Operating since 2016; 8 credits in Equestrian Leadership and Equestrian Academy + 4 credits PHE; covers CLE 10 and CLC 12 requirements; grades 8+; projected 45 students; fees apply.",
+          "source": "https://www.sd35.bc.ca/page/7455/langley-equestrian-academy",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "AP exam centre",
+          "details": "BSS hosts in-person AP exams for students from other schools/districts; 2027 schedule lists exams incl. Physics C: Mechanics, Biology, US Gov & Politics, Microeconomics, English Lit, Physics 1/2, Chemistry, US History, Macroeconomics, Calculus AB/BC, Precalculus, Statistics, English Language, Computer Science A, Environmental Science, Comparative Gov, Psychology. NOTE: this is an exam-hosting schedule, NOT a list of AP courses taught at BSS. Fee $225/exam before Nov 1, 2026.",
+          "source": "https://www.sd35.bc.ca/bss/ap-exam-registration",
+          "status": "exam_centre_only"
+        },
+        {
+          "type": "Other",
+          "name": "CatPack Program",
+          "details": "Listed on course planning page (links to brookswoodbobcats.com, blocked).",
+          "source": "https://www.sd35.bc.ca/bss/2025-26-course-planning",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Boys Leadership",
+          "details": "Listed on course planning page.",
+          "source": "https://www.sd35.bc.ca/bss/2025-26-course-planning",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Clubs",
+          "details": "#NotaFilmClub, Art Club, Bobcat Book Club, Cats Crew Ambassadors, Debate, D&D, French Club, French Drop-In Support, Games, Grad Council, GSA, Kitchen Brigades, Math Homework Help, Newspaper, Nintenday, Paws for a Cause, Ski/Snowboard, Tennis, Weight room, Wellness Happy Hive, Writer's Society.",
+          "source": "https://www.sd35.bc.ca/bss/clubs",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "R.E. Mountain Secondary (REMSS)",
+      "url": "https://www.sd35.bc.ca/remss",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "International Baccalaureate Diploma Programme",
+          "details": "Two-year program, grades 11-12; District Choice Program at REMSS open to all Langley residents; fees apply.",
+          "source": "https://www.sd35.bc.ca/page/6013/international-baccalaureate-programme",
+          "status": "offered"
+        },
+        {
+          "type": "IB",
+          "name": "Pre-IB Programme (grades 9-10)",
+          "details": "BC curriculum with additional IB-prep focus; open to students in REMSS catchment. Applications Jan 6-31, 2027.",
+          "source": "https://www.sd35.bc.ca/page/7462/pre-international-baccalaureate-programme",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Indigenous-focused courses",
+          "details": "EFP Literary Studies + Writing 10, EFP Literary Studies + New Media 10, EFP Literary Studies + Writing 11, English First Peoples 12, BC First Peoples 12 (gr 11 or 12) - meet Indigenous grad requirement.",
+          "source": "https://www.sd35.bc.ca/remss/indigenous-courses",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Rec Leadership 11/12",
+          "details": "Leadership course; min 75 service hours outside class; application required.",
+          "source": "https://www.sd35.bc.ca/remss/rec-leadership",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Walnut Grove Secondary (WGSS)",
+      "url": "https://www.sd35.bc.ca/wgss",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "French Immersion",
+          "details": "Listed as a program in district Find a School data; no detail page on district site.",
+          "source": "https://www.sd35.bc.ca/page/3735/find-a-school",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement program",
+          "details": "WGSS site links to 'AP Exams' on wgsscourseguide.ca/programs/advanced-placement-program (blocked); specific AP courses not verified.",
+          "source": "https://www.sd35.bc.ca/wgss",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "EDGE Academy",
+          "details": "Integrated environmental/outdoor program, semester 2; age 16; ~71 students; courses: EFP Literature 11 EDGE, Human Geography 12 EDGE, Outdoor Education 11 EDGE, Life Connections 11/Capstone 12 EDGE; meets English 11, SS 11/12, PHE 11, Capstone 12 and Indigenous grad requirement.",
+          "source": "https://www.sd35.bc.ca/page/7461/edge-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Train in Trades - Professional Cook 1",
+          "details": "Full-time, with Vancouver Community College. Prereqs: Grade 10, English 11, FOODSAFE Level 1.",
+          "source": "https://www.sd35.bc.ca/page/7470/professional-cook-1",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Langley Fundamental Middle & Secondary (LFMSS)",
+      "url": "https://www.sd35.bc.ca/lfmss",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Fundamental Middle/Secondary District program",
+          "details": "Structured, traditional-values academic program (district choice).",
+          "source": "https://www.sd35.bc.ca/page/7451/fundamental",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Alpine Sports Program",
+          "details": "Ski/snowboard program at Cypress; limited to 250 students (2027).",
+          "source": "https://www.sd35.bc.ca/lfmss/alpine-sports-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Electives listed",
+          "details": "Game Theory & Design 11, Leadership 11, Peer Mentoring 11/12, Psychology 12, Core French 9-12, Art Studio, Studio Arts 3D, Digital Photography, Yearbook/Media Design, Drama: Film & TV 11/12, Concert/Jazz Band, Concert Choir, WAVE 12A/B.",
+          "source": "https://www.sd35.bc.ca/lfmss/other-courses",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "International Student Program",
+          "details": "Page exists on LFMSS site.",
+          "source": "https://www.sd35.bc.ca/lfmss/international-student-program",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Langley Fine Arts School (LFAS, K-12)",
+      "url": "https://www.sd35.bc.ca/lfas",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "Fine Arts majors",
+          "details": "Majors: Dance, Drama (incl. film, technical theatre, musical theatre), Music (small and large ensembles), Visual Arts, Photography, Creative Writing (senior major gr 11-12). Audition + interview; main secondary intake grades 8, 9, 10; nominal program fees.",
+          "source": "https://www.sd35.bc.ca/lfas/arts",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "AP visual art (gr 11-12)",
+          "details": "Visual Arts page says students are encouraged to enrol in 'our Advanced Placement programs at the grade 11 and 12 levels' to prepare portfolios. Specific AP course names not stated.",
+          "source": "https://www.sd35.bc.ca/lfas/visual-arts",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Langley Education Centre (LEC)",
+      "url": "https://www.sd35.bc.ca/lec",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Flexible/self-paced courses and Dogwood completion",
+          "details": "Structured, blended, on-site self-paced and online courses for grades 10-12 and adults; trimester model; Aviation Explorations 12 among offerings.",
+          "source": "https://www.sd35.bc.ca/lec/course-descriptions",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Choices alternate program (gr 10-12)",
+          "details": "Alternate program; entry via District Based Team.",
+          "source": "https://www.sd35.bc.ca/page/12329/choices-alternate-program",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Vanguard Secondary School",
+      "url": "https://www.sd35.bc.ca/vanguard",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Alternate program (gr 8-12)",
+          "details": "Alternate program; entry via District Based Team.",
+          "source": "https://www.sd35.bc.ca/page/12330/vanguard-secondary-school-alternate-program",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "U-Connect (Simonds Elementary and U-Connect)",
+      "url": "https://www.sd35.bc.ca/simonds-uconnect",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "U-Connect blended learning K-12",
+          "details": "Grades 10-12: Blended Program, Blended Morning Only program, and online-only courses.",
+          "source": "https://www.sd35.bc.ca/page/7453/u-connect",
+          "status": "offered"
+        }
+      ]
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "Trades",
+      "name": "Youth Train in Trades (district)",
+      "details": "Grades 11-12; SkilledTradesBC technical training; dual credit; tuition-free for eligible SD35 students; most programs begin February; 16-40 HS elective credits. Programs: Automotive Service Technician, Carpentry, Electrical, Hairstylist, Landscape Horticulture, Piping/Plumbing, Professional Cook 1, Welding.",
+      "source": "https://www.sd35.bc.ca/careered/youth-train-in-trades",
+      "schools": [
+        "Aldergrove Community Secondary",
+        "D.W. Poppy Secondary",
+        "Langley Secondary School",
+        "Walnut Grove Secondary",
+        "KPU Langley",
+        "KPU Cloverdale"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Train in Trades - Landscape Horticulture",
+      "details": "At KPU Langley campus; Level 1. Prereqs: Grade 10, English 11, any Math 11.",
+      "source": "https://www.sd35.bc.ca/page/7468/landscape-horticulture",
+      "schools": [
+        "KPU Langley campus"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Train in Trades - Welding",
+      "details": "At KPU Cloverdale campus; Level 1 and 2.",
+      "source": "https://www.sd35.bc.ca/page/7471/welding",
+      "schools": [
+        "KPU Cloverdale campus"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Work in Trades",
+      "details": "Paid apprentices earn grad credits (up to four elective courses) for work-based hours; ages 15-19; $1000 scholarship criteria incl. 900 hours.",
+      "source": "https://www.sd35.bc.ca/careered/youth-work-in-trades",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Biomedical & Health Science (KPU)",
+      "details": "Full-time four-course dual credit at KPU Surrey. Prereqs: Grade 11, C+ English 12, B Biology 11, B Chemistry 11.",
+      "source": "https://www.sd35.bc.ca/page/7474/biomedical-health-science-courses",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Business (KPU)",
+      "details": "Full-time four-course dual credit at KPU Surrey (Marketing, Business, Accounting, Communication). Prereqs: Grade 11, C+ English 12, C+ any Math 11.",
+      "source": "https://www.sd35.bc.ca/careered/business",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Introduction to Health Science HSCI 1115 (KPU)",
+      "details": "Summer course at KPU Langley campus.",
+      "source": "https://www.sd35.bc.ca/page/7473/introduction-to-health-science-course",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Early Childhood Education (UFV)",
+      "details": "Four courses (12 credits) toward UFV ECE Certificate.",
+      "source": "https://www.sd35.bc.ca/page/7472/early-childhood-education",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Work and Volunteer Experience (WAVE)",
+      "details": "Grades 10-12; elective done outside school hours; 80-170 hours; up to two courses.",
+      "source": "https://www.sd35.bc.ca/page/7463/work-and-volunteer-experience",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Microcredentials",
+      "details": "Emergency First Aid/CPR ($100), SuperHost ($55), FOODSAFE Level 1 ($30) for grades 10-12.",
+      "source": "https://www.sd35.bc.ca/careered/microcredentials",
+      "schools": [
+        "All SD35 secondary schools (via Career Advisors)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Career Discoveries",
+      "details": "Grades 10-12 workplace placement for diverse learners (Ministry designation + IEP).",
+      "source": "https://www.sd35.bc.ca/page/6016/career-discoveries",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "French Immersion",
+      "name": "Early & Late French Immersion",
+      "details": "District FI offered in 4 elementary and 2 secondary schools (Early: Belmont, James Kennedy; Late: Alex Hope, Noel Booth). Secondary FI schools per Find a School data: Brookswood and Walnut Grove.",
+      "source": "https://www.sd35.bc.ca/page/7448/early-french-immersion",
+      "schools": [
+        "Brookswood Secondary",
+        "Walnut Grove Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "International Student Program",
+      "details": "District program for international students.",
+      "source": "https://www.sd35.bc.ca/page/6014/international-student-program",
+      "schools": [],
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "LSS",
+      "url": "https://media.sd35.bc.ca/media/Default/frf/lss-course-guide-2026-2027.ca45cf21000.pdf",
+      "verified": false
+    },
+    {
+      "school": "ACSS (Gr 10)",
+      "url": "https://media.sd35.bc.ca/media/Default/frf/course-planning-gr-10-booklet-2026-27.e0e96019128.pdf",
+      "verified": false
+    },
+    {
+      "school": "ACSS (Gr 11-12)",
+      "url": "https://media.sd35.bc.ca/media/Default/frf/course-planning-gr-11-12-booklet-2026-27.a7ea2d19130.pdf",
+      "verified": false
+    },
+    {
+      "school": "DWP (Gr 9-12)",
+      "url": "https://media.sd35.bc.ca/media/Default/medialib/2026-2027-course-planning-guide-grade-9-12.3eff1c19098.pdf",
+      "verified": false
+    },
+    {
+      "school": "BSS (Gr 9-12, SharePoint)",
+      "url": "https://langleyschoolsca-my.sharepoint.com/:w:/g/personal/jhowlett_sd35_bc_ca/IQCZ0MQuw2teRKj9DduvhFEkAY1BdFmRe3D0ZEFw_ThE9_Y?e=sTQICh",
+      "verified": false
+    },
+    {
+      "school": "REMSS (full catalogue Gr 9-12, 2027-28)",
+      "url": "https://media.sd35.bc.ca/media/Default/medialib/november-2026-final-remss-full-course-catalogue.bc27db29721.pdf",
+      "verified": false
+    },
+    {
+      "school": "REMSS (course planning website)",
+      "url": "https://www.remsscourseplanning.ca/course-planning.html",
+      "verified": false
+    },
+    {
+      "school": "WGSS (course guide website)",
+      "url": "https://wgsscourseguide.ca/",
+      "verified": false
+    },
+    {
+      "school": "LFMSS (Gr 9-12 2026-27)",
+      "url": "https://media.sd35.bc.ca/media/Default/medialib/grade-9-12-program-planning-guide-2026-27.49065819720.pdf",
+      "verified": false
+    },
+    {
+      "school": "LFAS (course booklet 2026-27)",
+      "url": "https://media.sd35.bc.ca/media/Default/medialib/course-booklet-2026-2027.dfdcab19171.pdf",
+      "verified": false
+    },
+    {
+      "school": "LFAS (Gr 11-12)",
+      "url": "https://media.sd35.bc.ca/media/Default/medialib/course-planning-2026-27-gr-11-12.f2e26619347.pdf",
+      "verified": false
+    },
+    {
+      "school": "LEC (course descriptions, HTML)",
+      "url": "https://www.sd35.bc.ca/lec/course-descriptions",
+      "verified": true
+    }
+  ],
+  "blocked_urls": [
+    "media.sd35.bc.ca (all PDFs incl. course guides, academy fee sheets, program guides)",
+    "https://www.remsscourseplanning.ca/",
+    "https://wgsscourseguide.ca/ (incl. /programs/advanced-placement-program/)",
+    "https://careered.sd35.bc.ca/",
+    "https://brookswoodbobcats.com/catpack/",
+    "http://dwpoppymusic.com/",
+    "https://www.wgssathletics.ca/",
+    "https://wgssgnn.com/club-directory/",
+    "https://lec.sd35.bc.ca/programs-initiatives/aviation/",
+    "langleyschoolsca-my.sharepoint.com (BSS 9-12 planning book)"
+  ],
+  "notes": "All facts from www.sd35.bc.ca pages fetched 2026-12-15. Secondary schools (grades 10-12): LSS, ACSS, DW Poppy, Brookswood, R.E. Mountain, Walnut Grove, plus K-12/multi: LFMSS, LFAS, U-Connect; alternates/adult: LEC, Vanguard (from Find a School data, types SEC/MULTI). AP: DWP has an AP page; WGSS links to an AP program on its blocked course-guide site; LFAS mentions AP visual art at gr 11-12; BSS is an AP exam host. No school-specific AP course lists were verifiable - those live in blocked PDFs / external course-guide sites. IB: only R.E. Mountain (Diploma gr 11-12; Pre-IB gr 9-10). No IB Career Programme found. No Programme francophone (SD93) info found on sd35 site. REMSS news item (Nov 10, 2026) mentions students attending 'REMSS or EDSS' in 2027-28 - EDSS is not described anywhere fetched (possibly a new school); not verified. Course guide URLs were seen as links on school pages but the PDFs themselves could not be fetched (verified=false).",
+  "retrieved": "2026-12-15"
+}

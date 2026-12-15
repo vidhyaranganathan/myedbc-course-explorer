@@ -1,0 +1,528 @@
+{
+  "district": "Burnaby",
+  "sd": "SD41",
+  "schools": [
+    {
+      "name": "École Alpha Secondary",
+      "url": "http://alpha.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (secondary, dual-track)",
+          "details": "School is one of three secondary French Immersion sites (Alpha, Cariboo Hill, Moscrop). Graduates receive a bilingual designation on diploma. Instruction in French: Gr 8-10 50%, Gr 11 25%, Gr 12 15-25%.",
+          "source": "https://burnabyschools.ca/french-immersion/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Robotics (Mechatronics) - Industry Connect",
+          "details": "District program for Gr 10-12, any Burnaby secondary student; travel to Alpha Secondary required; academics at home school.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Hairstylist - Youth Train in Trades (Level 1, with VCC)",
+          "details": "One-year program starting in February incl. 2 volunteer work placements; travel to Alpha Secondary required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Burnaby Central Secondary",
+      "url": "http://central.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy at Burnaby Winter Club",
+          "details": "Elite Hockey Canada program with Burnaby Winter Club, Gr 8-12, academics at Burnaby Central; teams U18 Prep (Gr 10-12), U16 Prep (Gr 10), U15 Prep and U15 (Gr 8-9). Credit for PE and a sport-specific course. Acceptance contingent on qualifying for the team.",
+          "source": "https://burnabyschools.ca/hockey-academies/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Vancouver Rise Soccer Academy",
+          "details": "Elite soccer training with Vancouver Rise FC for girls in Gr 9-12; academics at Burnaby Central; contingent on qualifying for the Vancouver Rise FC Academy.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "AVPA - Athletic and Visual & Performing Arts Program",
+          "details": "Student athletes and performers balance practice/performance schedules with academics met at Burnaby Central; Gr 8-12.",
+          "source": "https://burnabyschools.ca/sports-programs/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Professional Cook - Youth Train in Trades (Level 1)",
+          "details": "SkilledTradesBC accredited Level 1 Certificate of Qualification; travel to Burnaby Central Secondary required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Burnaby Mountain Secondary",
+      "url": "http://mountain.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Construction Electrician - Youth Train in Trades (Level 1, with Camosun College)",
+          "details": "Semester version held at Burnaby Mountain Secondary (linear version at Byrne Creek).",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Burnaby Festival of Dance (host venue)",
+          "details": "District non-competitive K-12 dance festival, ~45 dances over 3 nights, held at Burnaby Mountain Secondary.",
+          "source": "https://burnabyschools.ca/arts-education/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Burnaby North Secondary",
+      "url": "http://north.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "AP Capstone Diploma (AP Seminar Gr 11, AP Research Gr 12)",
+          "details": "Offered at Burnaby North and Burnaby South only. Gr 10 students elsewhere apply to transfer, then choose AP Seminar for Gr 11. Diploma requires 3+ on Seminar and Research plus 3+ on four other AP exams.",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy at Burnaby North (Hockey Canada Skills Academy)",
+          "details": "Run by Burnaby North; power skating, shooting, team systems, goaltending, conditioning; bus to 8 Rinks afternoons. Gr 8-12; credit for PE and a sport-specific course. Note: hockey page says academics at home school, sports page says academics at Burnaby North.",
+          "source": "https://burnabyschools.ca/hockey-academies/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Film & Broadcast - Industry Connect",
+          "details": "Gr 11-12, any Burnaby student; travel to Burnaby North required; portfolio + industry connections.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Music Production & Technology - Industry Connect",
+          "details": "Gr 11-12; compose, perform and produce recordings; travel to Burnaby North required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Early Childhood Education Assistant (dual credit)",
+          "details": "Gr 11-12; hands-on in licensed child care; credits apply to ECE Certificate/Diploma with Burnaby Community & Continuing Education; ECE Assistant credential. Travel to Burnaby North required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Bridge North",
+          "details": "Gr 8-9 transition support program (not grades 10-12).",
+          "source": "https://burnabyschools.ca/learning-pathways/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Burnaby South Secondary / BC School for the Deaf",
+      "url": "http://south.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "AP Capstone Diploma (AP Seminar Gr 11, AP Research Gr 12)",
+          "details": "Offered at Burnaby North and Burnaby South only.",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Cisco Networking Academy - Industry Certification",
+          "details": "Gr 11-12; industry certification, computer hardware/software; travel to Burnaby South required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Kinesiology & Fitness Instructor",
+          "details": "Gr 11-12; CFES certification options and/or transition to Douglas College diploma/degree programs; travel to Burnaby South required. Listed under 'Dual Credit Programs' on Career Education site.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Bridge South",
+          "details": "Gr 8-9 transition support program (not grades 10-12).",
+          "source": "https://burnabyschools.ca/learning-pathways/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Burnaby Youth Hub (behind Burnaby South)",
+          "details": "With Purpose Society; supports students who have disengaged/withdrawn from school.",
+          "source": "https://burnabyschools.ca/learning-pathways/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Byrne Creek Community School (secondary)",
+      "url": "http://byrnecreek.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Construction Electrician - Youth Train in Trades (Level 1, with Camosun College)",
+          "details": "Linear version held at Byrne Creek Community School.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "École Cariboo Hill Secondary",
+      "url": "https://cariboohill.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (secondary, dual-track)",
+          "details": "School is one of three secondary French Immersion sites (Alpha, Cariboo Hill, Moscrop). Graduates receive a bilingual designation on diploma. Instruction in French: Gr 8-10 50%, Gr 11 25%, Gr 12 15-25%.",
+          "source": "https://burnabyschools.ca/french-immersion/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Volleyball Academy (Volleyball Canada REP partnership)",
+          "details": "Academy Stream and Elite Stream (assessed), Gr 8-12, Tue/Thu 7:00-8:30am, $1680/year; credit for PE and sport-specific course; academics at home school.",
+          "source": "https://burnabyschools.ca/sports-programs/volleyball/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "DigiPen Game Development Academy",
+          "details": "With DigiPen Institute of Technology, Gr 8-12, attend Cariboo Hill; can be taken sequential years; no work experience.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Palo Alto Cyber Security Academy - Industry Certification",
+          "details": "Gr 10-12, any Burnaby student; travel to Cariboo Hill required; no work experience.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Auto Service Technician - Youth Train in Trades (Level 1, with VCC)",
+          "details": "Travel to Cariboo Hill required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Carpenter - Youth Train in Trades (Level 1)",
+          "details": "Travel to Cariboo Hill required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "École Moscrop Secondary",
+      "url": "http://moscrop.burnabyschools.ca/",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement courses",
+          "details": "District page says 'There are a variety of courses offered at all Burnaby Secondary Schools. Contact the schools directly for more information about courses offered.' No fee for AP courses; fee for AP exam; exams only for students enrolled in the corresponding AP class at a Burnaby secondary. Specific AP course list per school: not found (school sites blocked).",
+          "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (secondary, dual-track)",
+          "details": "School is one of three secondary French Immersion sites (Alpha, Cariboo Hill, Moscrop). Graduates receive a bilingual designation on diploma. Instruction in French: Gr 8-10 50%, Gr 11 25%, Gr 12 15-25%.",
+          "source": "https://burnabyschools.ca/french-immersion/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Health Sciences - Industry Connect",
+          "details": "Gr 11-12; guest speakers, labs, diagnostics, community work experience; travel to Moscrop required.",
+          "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+          "status": "offered"
+        }
+      ]
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "AP",
+      "name": "Advanced Placement (district overview)",
+      "details": "District claims 'one of the largest Advanced Placement Programs in Canada'; courses for Gr 10-12; at all secondary schools.",
+      "source": "https://burnabyschools.ca/ap-coursesap-capstone-diploma-program/",
+      "schools": [
+        "All 8 secondaries"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "IB",
+      "name": "International Baccalaureate",
+      "details": "Not found on burnabyschools.ca (site search for 'International Baccalaureate' returned nothing; not listed in Secondary Programs of Choice). IBO school directory returned a bot challenge, so not verified there.",
+      "source": "https://burnabyschools.ca/wp-json/wp/v2/search?search=International%20Baccalaureate",
+      "schools": [],
+      "status": "not_found"
+    },
+    {
+      "type": "Other",
+      "name": "Independent Directed Studies (IDS)",
+      "details": "Gr 10-12, 1-4 credits, mentor-supported extension of an existing course's learning outcomes; may be outside timetable; any secondary.",
+      "source": "https://burnabyschools.ca/independent-directed-studies/",
+      "schools": [
+        "All 8 secondaries"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Burnaby Online",
+      "details": "Online core and elective courses at all grade levels; attend any secondary or exclusively online.",
+      "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+      "schools": [
+        "All (online)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Work in Trades (Youth Apprenticeship)",
+      "details": "Gr 10-12 (age 15+, as early as summer between Gr 10-11); up to 4 courses / 16 grad credits while working as paid apprentice; 480 hrs paid work; eligible for $1,000 scholarship; needs suitable employer.",
+      "source": "https://burnabyschools.ca/careereducation/youth-work-in-trades/",
+      "schools": [
+        "All 8 secondaries"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Train in Trades (Level 1 technical training)",
+      "details": "Gr 11-12; tuition covered by district; 16 grad credits; 120 hrs work experience; $1,000 scholarship eligibility; one trades program max in high school. Programs: Auto Collision & Refinishing (VCC Broadway), Auto Service Tech (VCC, at Cariboo Hill), Baker/Pastry Arts (VCC, starts Aug, 6 mo), Carpenter (Cariboo Hill), Construction Electrician (Camosun; Burnaby Mountain/Byrne Creek), Hairstylist (VCC, Alpha), Heavy Mechanical Trades Foundation (VCC Broadway or BCIT Annacis Island, 36 wk), Landscape Horticulturist (Burnaby CCE), Metal Fabricator (BCIT, Feb, 6 mo), Motorcycle Mechanic (BCIT, Feb, 5 mo), Painter & Decorator (Finishing Trades Institute Surrey, mid-June-July), Plumber (Piping Industry College Annacis Island), Professional Cook (Burnaby Central), Welder (Piping Industry College, 7 mo).",
+      "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+      "schools": [
+        "All 8 secondaries (apply via home school)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Explore Skilled Trades / Skills Exploration",
+      "details": "Gr 10; 3 skill modules + core module; 4 grad credits; options incl. Culinary Arts, Baking & Tourism, Building Trades; select on course request form; modules vary by school.",
+      "source": "https://burnabyschools.ca/careereducation/skills-exploration/",
+      "schools": [
+        "Various secondaries"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Headstart-in-Art (Emily Carr University)",
+      "details": "Dual credit for eligible Gr 12 students, Saturdays Sept-Dec at Emily Carr University of Art + Design.",
+      "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+      "schools": [
+        "All 8 secondaries"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Work Experience (WEX 12A)",
+      "details": "80 hours school-arranged work experience, Gr 11-12, age 15+, WorkSafeBC certification; formal application.",
+      "source": "https://burnabyschools.ca/careereducation/work-experience-program/",
+      "schools": [
+        "All"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Academy",
+      "name": "SFU Soccer Clinic",
+      "details": "With Simon Fraser University at SFU; Gr 8-12, academics at home school; credit for PE and sport-specific course; ~$2,400/yr ($400 deposit).",
+      "source": "https://burnabyschools.ca/sfu-soccer-academy/",
+      "schools": [
+        "Any (training at SFU)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Academy",
+      "name": "SFU Basketball Clinic",
+      "details": "With SFU, year-round at SFU; Gr 8-12; academics at home school; credit for PE and sport-specific course; ~$2,400/yr.",
+      "source": "https://burnabyschools.ca/sfu-basketball-clinic/",
+      "schools": [
+        "Any (training at SFU)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Athletics or Visual & Performing Arts flexibility",
+      "details": "Artistic performers and athletes can balance schedules with academics at any secondary; talk to Career Advisor.",
+      "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+      "schools": [
+        "All"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Alternate programs (Gr 10-12)",
+      "details": "Royal Oak Alternate Program and Take a Hike Program (both Canada Way Education Centre); Outlook Program (near Gilmore SkyTrain, with Leo Street).",
+      "source": "https://burnabyschools.ca/learning-pathways/",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Summer Session",
+      "details": "District summer school for elementary and secondary; Gr 12 and non-Burnaby students need pre-approval; 2027 dates 'coming soon'.",
+      "source": "https://burnabyschools.ca/summersession/",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Application timing",
+      "details": "Most Programs of Choice: apply in February for priority placement; attending a program outside home school may need Cross-District Transfer. Career programs: apply in spring via school Career Education Advisor; interviews Apr-May; acceptance May-June; international students not eligible for trades programs.",
+      "source": "https://burnabyschools.ca/secondary-programs-of-choice/",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Extracurricular: Arts Alive & Burnaby Festival of Dance",
+      "details": "Arts Alive with Burnaby Art Gallery (secondary artwork shown in even years); Festival of Dance K-12 at Burnaby Mountain.",
+      "source": "https://burnabyschools.ca/arts-education/",
+      "schools": [],
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "District (no course guide; course-planning info session schedule only)",
+      "url": "https://burnabyschools.ca/student-planning-virtual-information-sessions-and-videos/",
+      "verified": true
+    },
+    {
+      "school": "École Alpha Secondary",
+      "url": "http://alpha.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "Burnaby Central Secondary",
+      "url": "http://central.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "Burnaby Mountain Secondary",
+      "url": "http://mountain.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "Burnaby North Secondary",
+      "url": "http://north.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "Burnaby South Secondary / BC School for the Deaf",
+      "url": "http://south.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "Byrne Creek Community School (secondary)",
+      "url": "http://byrnecreek.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "École Cariboo Hill Secondary",
+      "url": "https://cariboohill.burnabyschools.ca/",
+      "verified": false
+    },
+    {
+      "school": "École Moscrop Secondary",
+      "url": "http://moscrop.burnabyschools.ca/",
+      "verified": false
+    }
+  ],
+  "blocked_urls": [
+    "http://alpha.burnabyschools.ca/",
+    "http://central.burnabyschools.ca/",
+    "http://mountain.burnabyschools.ca/",
+    "http://north.burnabyschools.ca/",
+    "http://south.burnabyschools.ca/",
+    "http://byrnecreek.burnabyschools.ca/",
+    "https://cariboohill.burnabyschools.ca/",
+    "http://moscrop.burnabyschools.ca/",
+    "https://www.ibo.org/programmes/find-an-ib-school/ (bot challenge, not verified)",
+    "http://online.burnabyschools.ca/",
+    "https://bcplsoccer.ca/club/vancouver-rise-fc-academy/",
+    "https://www.burnabywinterclub.com/academy"
+  ],
+  "notes": "All 8 SD41 secondaries are Gr 8-12 (source: https://burnabyschools.ca/secondary-schools/). Per-school course planning guides and AP course lists live on school subdomains (*.burnabyschools.ca), which are blocked; school-specific AP course lists not found. No IB programme found on district site. No Programme francophone (SD93) info on district site. Mandarin Language Arts is elementary only (Forest Grove, being phased out). Program 'school' attributions reflect where the district says a program is held; most career/academy programs are open to students from any Burnaby secondary. Site snapshot as of Dec 2026.",
+  "retrieved": "2026-12-15"
+}

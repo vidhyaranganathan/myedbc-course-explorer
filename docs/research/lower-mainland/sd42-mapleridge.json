@@ -1,0 +1,506 @@
+{
+  "district": "Maple Ridge-Pitt Meadows",
+  "sd": "SD42",
+  "schools": [
+    {
+      "name": "Garibaldi Secondary",
+      "url": "https://www.sd42.ca/secondary-school/garibaldi-secondary/",
+      "address": "24789 Dewdney Trunk Road, Maple Ridge, BC V4R 1X2",
+      "school_website": "https://gss.sd42.ca (blocked, not verified)",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "International Baccalaureate Diploma Programme (Grades 11-12)",
+          "details": "Only IB school in district; open to SD42 and neighbouring-district students. Grade 11-12 students may take individual IB Certificate courses or the full IB Diploma; HL courses may earn advanced first-year university credit. Details at gssib.sd42.ca (blocked).",
+          "source": "https://www.sd42.ca/program/ib/",
+          "status": "offered"
+        },
+        {
+          "type": "IB",
+          "name": "IB Middle Years Programme (Grades 8-10)",
+          "details": "Launched Sept 2017 per district programs page; school page says all Grade 8-10 students enrolled in MYP.",
+          "source": "https://www.sd42.ca/programs/",
+          "status": "offered"
+        },
+        {
+          "type": "IB",
+          "name": "IB Career-Related Programme",
+          "details": "Mentioned only in 2019 Programs of Choice brochure as offered at Garibaldi; not confirmed on current pages (may be dated).",
+          "source": "https://www.sd42.ca/assets/media/2019-05-01-Programs-of-Choice-SD42-web.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Interdisciplinary Arts (IA) Academy",
+          "details": "Theatre production incl. full-scale Broadway musical; audition (cast) / application (crew). Credits for Musical Theatre, Theatre Company, Theatre Production, Directing and Scriptwriting, Dance Choreography, Contemporary Music.",
+          "source": "https://www.sd42.ca/academy/interdisciplinary-arts/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Softball Academy",
+          "details": "Run in partnership with Ridge Meadows Minor Softball Association; earns credits towards graduation.",
+          "source": "https://www.sd42.ca/academy/softball-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Electrician Level 1 Apprenticeship (BCIT partnership)",
+          "details": "24-week program Sept-Feb at Garibaldi; 24 grad credits (six courses); min 70% per course.",
+          "source": "https://www.sd42.ca/trades-program/electrician/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Post-secondary apprenticeship programs (electrician, carpentry, plumbing)",
+          "details": "School page states the school has these three apprenticeship programs.",
+          "source": "https://www.sd42.ca/secondary-school/garibaldi-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Fine arts / applied skills",
+          "details": "Theatre, dance studio, video production; music (choir, jazz band, junior/senior band, concert choir, guitar); automotive, construction, electronics, metal art, drafting, culinary arts.",
+          "source": "https://www.sd42.ca/secondary-school/garibaldi-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Athletics and clubs",
+          "details": "Rugby, basketball, soccer, volleyball, cross-country, swimming, water polo; clubs incl. Rebels with a Cause.",
+          "source": "https://www.sd42.ca/secondary-school/garibaldi-secondary/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Maple Ridge Secondary",
+      "url": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
+      "address": "21911 - 122 Avenue, Maple Ridge, BC V2X 3X2",
+      "school_website": "https://secondary.sd42.ca/mrss (blocked, not verified)",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "School page: 'Programs include advanced placement, honours courses'. Specific AP courses not listed on district site.",
+          "source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "Early and Late French Immersion (secondary continuation)",
+          "details": "Dual-track English/French Immersion school; Late FI (from Gr 6 at Ecole Eric Langton) continues at MRSS.",
+          "source": "https://www.sd42.ca/program/french-immersion/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Digital Arts Academy",
+          "details": "Certificates in seven areas: Photoshop, 3D modelling/animation, special effects for film, desktop publishing, web design, multimedia/game programming, contemporary music/composition, sound engineering.",
+          "source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Languages",
+          "details": "Spanish, Japanese, German, French.",
+          "source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Gifted program, Outreach Alternate Secondary (on site)",
+          "details": "Outreach (16-19 yr olds, Gr 10-12, trimester) located at MRSS.",
+          "source": "https://www.sd42.ca/program/outreach/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Applied skills",
+          "details": "Cabinet construction, automotive technology, digital video/animation, cook training, cafeteria training, culinary arts, textiles.",
+          "source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Extracurriculars",
+          "details": "Science Fair, HOPE, Model United Nations, Outdoor, Fly Fishing, Strategic Games, Improv, Cabaret Nights; Link Crew, leadership, peer tutoring; music: concert/jazz bands, choirs, vocal jazz, Motown choir.",
+          "source": "https://www.sd42.ca/secondary-school/maple-ridge-secondary/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Pitt Meadows Secondary",
+      "url": "https://www.sd42.ca/secondary-school/pitt-meadows-secondary/",
+      "address": "19438 - 116B Avenue, Pitt Meadows, BC V3Y 1G1",
+      "school_website": "https://pmss.sd42.ca/ (blocked, not verified)",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (secondary continuation)",
+          "details": "Dual-track English/French Immersion school; Late FI continues at PMSS.",
+          "source": "https://www.sd42.ca/program/french-immersion/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy (Pacific Rim Hockey Academy)",
+          "details": "Grades 8-12, within normal timetable; on/off-ice instruction; earns academic credits. 2026 flyer: https://www.sd42.ca/assets/media/PMSS-Hockey-Academy-2026.pdf (not downloaded).",
+          "source": "https://www.sd42.ca/academy/hockey-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Applied skills / arts",
+          "details": "Automotive, woodwork, metal tech, welding, cooking, power mechanics, robotics, desktop publishing, digital media, photography; concert/jazz band, guitar, drama.",
+          "source": "https://www.sd42.ca/secondary-school/pitt-meadows-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Athletics, leadership, clubs",
+          "details": "Basketball, volleyball, ball hockey, soccer, cross-country, track and field, golf; ski/snowboard, outdoors, yoga clubs; leadership and social justice programs.",
+          "source": "https://www.sd42.ca/secondary-school/pitt-meadows-secondary/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Samuel Robertson Technical",
+      "url": "https://www.sd42.ca/secondary-school/samuel-robertson-technical/",
+      "address": "10445 - 245th Street, Maple Ridge, BC V2W 2G4",
+      "school_website": "https://secondary.sd42.ca/srt/ (blocked, not verified)",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "Hockey Academy (Pacific Rim Hockey Academy)",
+          "details": "Grades 8-12. 2026 flyer: https://www.sd42.ca/assets/media/SRT-Hockey-Academy-2026.pdf (not downloaded).",
+          "source": "https://www.sd42.ca/academy/hockey-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Microsoft IT Academy",
+          "details": "Microsoft certifications (Specialist to Expert/Master).",
+          "source": "https://www.sd42.ca/academy/microsoft-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Culinary Arts (VCC partnership)",
+          "details": "Located at SRT; VCC Certificate in Professional Cooking; 32 grad credits (eight courses).",
+          "source": "https://www.sd42.ca/trades-program/culinary-arts/",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Post-secondary partnership programs (Gr 11-12)",
+          "details": "School page lists carpentry, metal fabrication, hairstyling, culinary arts, welding.",
+          "source": "https://www.sd42.ca/secondary-school/samuel-robertson-technical/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Academics/tech",
+          "details": "Junior honours, engineering, gifted programs, French and Spanish; digital media and design, SRT-TV broadcasting; 'School of Rock'.",
+          "source": "https://www.sd42.ca/secondary-school/samuel-robertson-technical/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Thomas Haney Secondary",
+      "url": "https://www.sd42.ca/secondary-school/thomas-haney/",
+      "address": "23000 - 116th Avenue, Maple Ridge, BC V2X 0T8",
+      "school_website": "https://thss.sd42.ca/ (blocked, not verified)",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "School page lists 'advanced placement' among courses. Specific AP courses not listed.",
+          "source": "https://www.sd42.ca/secondary-school/thomas-haney/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Equestrian Academy",
+          "details": "Grades 10-12; earn 16 credits for equine academic studies plus practical component; Gr 12 may take concurrent University of Guelph distance diploma studies.",
+          "source": "https://www.sd42.ca/academy/equestrian-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Microsoft IT Academy; Adobe Certification Academy",
+          "details": "Listed on school page and Microsoft IT Academy page.",
+          "source": "https://www.sd42.ca/secondary-school/thomas-haney/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Self-Directed Learning (SDL)",
+          "details": "Flexible, individualized scheduling; Gr 11-12 may apply for work-at-home one day/week; teacher advisor system.",
+          "source": "https://www.sd42.ca/secondary-school/thomas-haney/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Languages, arts, applied skills, athletics",
+          "details": "French, Spanish, Japanese; bands, orchestra, choirs, drama, film; woodwork, carpentry/joinery, auto, metal, business, photography, cooking; curling, mountain biking, E-Sports team, etc.",
+          "source": "https://www.sd42.ca/secondary-school/thomas-haney/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "District summer school host (Gr 10-12 credit courses, 2026)",
+          "details": "See district_programs.",
+          "source": "https://www.sd42.ca/program/summer-learning/",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Westview Secondary",
+      "url": "https://www.sd42.ca/secondary-school/westview-secondary/",
+      "address": "20905 Wicklund Avenue, Maple Ridge, BC V2X 8E8",
+      "school_website": "https://wss.sd42.ca/ (blocked, not verified)",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "Basketball Academy",
+          "details": "Grades 8-12; sessions outside regular timetable (mornings/weekends); earns grad credits.",
+          "source": "https://www.sd42.ca/academy/basketball/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Soccer Academy",
+          "details": "Grades 8-12; soccer-specific courses (fitness, nutrition, leadership, laws of the game) plus field work.",
+          "source": "https://www.sd42.ca/academy/soccer-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Microsoft IT Academy",
+          "details": "Microsoft Showcase School.",
+          "source": "https://www.sd42.ca/academy/microsoft-academy/",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "BCIT Automotive Service Technician partnership",
+          "details": "School page says Westview offers it. 30-week program; 24 grad credits; ITA Level 1 credit + 450 hours.",
+          "source": "https://www.sd42.ca/secondary-school/westview-secondary/",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Electives",
+          "details": "Honours courses; French, Spanish; criminology, psychology, peer leadership/tutoring, global education/social justice; industrial design (laser engineering, robotics), digital animation, special effects, game design; film & TV, marketing, accounting, dance.",
+          "source": "https://www.sd42.ca/secondary-school/westview-secondary/",
+          "status": "offered"
+        }
+      ]
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "AP",
+      "name": "Advanced Placement",
+      "details": "College Board AP courses; credit via External Credential program; usable toward district/provincial scholarships. District page lists no schools/courses; school pages mention AP at Maple Ridge Secondary and Thomas Haney.",
+      "source": "https://www.sd42.ca/program/advanced-placement/",
+      "schools": [
+        "Maple Ridge Secondary",
+        "Thomas Haney Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Train in Trades programs",
+      "details": "District partnerships for Gr 10-12; Gr 12 students can earn first-year post-secondary certification/apprenticeship training with no tuition. Programs: Auto Service Technician (BCIT, 24 credits), Carpentry Level 1 (KPU, 28 credits, 4 weeks at KPU Cloverdale), Culinary Arts (VCC, at SRT, 32 credits), Electrician Level 1 (BCIT, at Garibaldi, 24 credits), Hairstylist (VCC, 10-month, 32 credits), Horticulture (KPU Langley, 6 weeks Feb-Mar), Metal Fabricator (BCIT, 28 credits, part at BCIT Burnaby), Plumbing (KPU, 21 weeks). Students may cross-enrol at another school; no district bus.",
+      "source": "https://www.sd42.ca/programs/trades-programs/",
+      "schools": [
+        "Garibaldi Secondary",
+        "Samuel Robertson Technical",
+        "Westview Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth Work in Trades",
+      "details": "Ages 15-18 start an apprenticeship in school; up to 16 senior credits (two Gr 11 + two Gr 12 courses). Source booklet dated Feb 2020.",
+      "source": "https://www.sd42.ca/assets/media/2020-02-10-Trades-Programs-Booklet-WEB.pdf",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Work Experience 12 / Community Service 12",
+      "details": "100 hours + 20 hours workbook each; community placements e.g. Youth Fire Academies, Volun-teen at Ridge Meadows Hospital, Science World. Source dated Feb 2020.",
+      "source": "https://www.sd42.ca/assets/media/2020-02-10-Trades-Programs-Booklet-WEB.pdf",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Connected Learning Community (CLC) online school",
+      "details": "Online DL school; cross-enrolment, marks go on home school transcript; free for non-graduated students.",
+      "source": "https://www.sd42.ca/online-learning/",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Summer Learning 2026 - Gr 10-12 credit courses",
+      "details": "At Thomas Haney, July 7-28 2026, one course per student. Math (Workplace 10/11, FPC 10, Foundations 11/12, Pre-Calc 11/12), Science (Sci 10, Life Sci 11, Chem 11, Earth Sci 11, Physics 11/12, Anatomy & Physiology 12), Socials (SS 10, Explorations 11, BC First Peoples 12, 20th Century World History 12), English (Comp & Lit Studies 10, Comp & Creative Writing 10, ELD 10/11, EFP Lit Studies & Spoken Language 11, Creative Writing 11, EFP 12, English Studies 12), French 10/11/12.",
+      "source": "https://www.sd42.ca/program/summer-learning/",
+      "schools": [
+        "Thomas Haney Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Outreach Alternate Secondary",
+      "details": "Ages 16-19, Gr 10-12, located at Maple Ridge Secondary, trimester system, supports Dogwood and Adult Dogwood.",
+      "source": "https://www.sd42.ca/program/outreach/",
+      "schools": [
+        "Maple Ridge Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Connex / Reconnex (alternate)",
+      "details": "Connex: part-time transitional program, ages 12-19.",
+      "source": "https://www.sd42.ca/programs/",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Continuing Education",
+      "details": "Adult Graduation, High School Graduation, English Language Foundations.",
+      "source": "https://www.sd42.ca/continuing-education/",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Ridge Meadows College",
+      "details": "District-run college; certificate programs (education assistant, ECE, etc.); not grade 10-12 credit specific.",
+      "source": "https://www.sd42.ca/ridge-meadows-college/",
+      "schools": [],
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "District",
+      "url": "https://www.sd42.ca/assets/media/SD42-Secondary-Schools.pdf",
+      "verified": true,
+      "note": "Secondary Schools overview booklet (not a course catalogue)"
+    },
+    {
+      "school": "District",
+      "url": "https://www.sd42.ca/assets/media/2019-05-01-Programs-of-Choice-SD42-web.pdf",
+      "verified": true,
+      "note": "Programs of Choice brochure, 2019 (dated)"
+    },
+    {
+      "school": "District",
+      "url": "https://www.sd42.ca/assets/media/2020-02-10-Trades-Programs-Booklet-WEB.pdf",
+      "verified": true,
+      "note": "Youth Train/Work in Trades booklet, Feb 2020"
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/course-planning/",
+      "verified": false
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Gr.-9-12-2026-202727.pdf",
+      "verified": false
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Grade-10.pdf",
+      "verified": false
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-11.pdf",
+      "verified": false
+    },
+    {
+      "school": "Maple Ridge Secondary",
+      "url": "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-12.pdf",
+      "verified": false
+    },
+    {
+      "school": "Pitt Meadows Secondary",
+      "url": "https://secondary.sd42.ca/pmss/course-selection-guide/",
+      "verified": false
+    },
+    {
+      "school": "Pitt Meadows Secondary",
+      "url": "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
+      "verified": false
+    },
+    {
+      "school": "Samuel Robertson Technical",
+      "url": "https://secondary.sd42.ca/srt/course-planning-2/",
+      "verified": false
+    },
+    {
+      "school": "Westview Secondary",
+      "url": "https://secondary.sd42.ca/wss/course-selection-process",
+      "verified": false
+    },
+    {
+      "school": "Westview Secondary",
+      "url": "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-10-Course-Selection-Form.pdf",
+      "verified": false
+    },
+    {
+      "school": "Westview Secondary",
+      "url": "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-11-Course-Selection-Form.pdf",
+      "verified": false
+    },
+    {
+      "school": "Garibaldi Secondary (IB)",
+      "url": "https://gssib.sd42.ca/",
+      "verified": false
+    }
+  ],
+  "blocked_urls": [
+    "https://gssib.sd42.ca/",
+    "https://gss.sd42.ca",
+    "https://secondary.sd42.ca/gss/softball-academy/",
+    "https://secondary.sd42.ca/mrss",
+    "https://pmss.sd42.ca/",
+    "https://secondary.sd42.ca/srt/",
+    "https://thss.sd42.ca/",
+    "https://wss.sd42.ca/",
+    "https://apprenticeship.sd42.ca",
+    "https://ce.sd42.ca/",
+    "https://www.ibo.org/school/003312/ (HTTP 403)",
+    "https://secondary.sd42.ca/mrss/course-planning/",
+    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Gr.-9-12-2026-202727.pdf",
+    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/01/Grade-10.pdf",
+    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-11.pdf",
+    "https://secondary.sd42.ca/mrss/wp-content/uploads/2026/02/Grade-12.pdf",
+    "https://secondary.sd42.ca/pmss/course-selection-guide/",
+    "https://secondary.sd42.ca/pmss/wp-content/uploads/2026/01/PMSS-Course-Selection-Guide.docx-2.pdf",
+    "https://secondary.sd42.ca/srt/course-planning-2/",
+    "https://secondary.sd42.ca/wss/course-selection-process",
+    "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-10-Course-Selection-Form.pdf",
+    "https://secondary.sd42.ca/wss/wp-content/uploads/2026/01/Grade-11-Course-Selection-Form.pdf",
+    "https://gssib.sd42.ca/"
+  ],
+  "notes": "6 secondary schools (all Gr 8-12). Data from www.sd42.ca pages fetched 2026-12-15. School-page 'About' text includes dated items (2021 enrolment, 2015-2018 references). AP: district page gives no school or course list; MRSS and THSS school pages mention AP; no AP course list found. IB: Garibaldi only (DP + MYP); IB Career-Related Programme only in 2019 brochure. ibo.org lookup returned 403. A web search summary said Garibaldi is IB school code 003312, DP since 2007 - not verified by fetch. No Programme francophone (SD93) info at district level. No college academic dual credit (non-trades) found. School-specific course catalogues are on secondary.sd42.ca / school subdomains, all blocked - URLs from web search only, unverified. 2019 brochure also lists Dance Academy (THSS), Masonry and Refrigeration Mechanic trades - absent from current pages, likely discontinued.",
+  "retrieved": "2026-12-15"
+}
