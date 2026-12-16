@@ -17,13 +17,16 @@ myedbc-course-explorer/
 ├── scripts/
 │   ├── load_supabase.ts              # Reads a JSON payload and POSTs it to /api/courses
 │   ├── migrate.sql                   # Supabase schema DDL (run once in SQL Editor)
+│   ├── migrate-schools.sql           # districts/schools/programs tables (ADR-011)
+│   ├── build-schools-payload.ts      # Research JSON → /api/schools payload
 │   └── scrape-course-details.py     # Scrapes published_description from BC Course Registry → writes to DB
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx     # Root layout (Inter font)
 │   │   ├── page.tsx       # Search page (single page app)
 │   │   ├── globals.css    # Tailwind + base styles + animations
-│   │   └── api/courses/   # DB gateway: GET (list), POST (gated upsert)
+│   │   ├── api/courses/   # DB gateway: GET (list), POST (gated upsert)
+│   │   └── api/schools/   # DB gateway: GET (districts/schools/programs), POST (gated upsert)
 │   └── lib/
 │       ├── search.ts          # In-memory filtering logic (generic)
 │       ├── supabase-server.ts # Server-only Supabase client (service_role key)
@@ -51,7 +54,8 @@ npm run build    # Production build
 npm run lint     # Run ESLint
 npm run test     # Run tests (Vitest)
 npm run test:coverage  # Run tests with coverage report
-npm run db:load -- ./payload.json  # POST a JSON payload to /api/courses (gated upsert)
+npm run db:load -- ./payload.json  # POST a JSON payload to /api/courses or /api/schools (picked by payload keys)
+npm run db:build-schools -- ./schools-payload.json  # Build the schools payload from docs/research/lower-mainland
 python3 scripts/scrape-course-details.py           # Scrape published_description → write to DB
 python3 scripts/scrape-course-details.py --test    # Dry-run for 3-4 courses, no DB writes
 ```
@@ -62,7 +66,11 @@ All DB access goes through Next.js Route Handlers under `src/app/api/courses/`:
 
 - `GET /api/courses` — all courses (list) as JSON; feeds the client grid + in-memory filtering.
 - `GET /api/courses/[code]` — one course from the `courses` table (REST get-by-id, no `course_details` — ADR-009); `404` if not found. Not used by the current UI (the grid filters the list client-side), but available for API consumers.
-- `POST /api/courses` — secret-gated bulk upsert of courses only; header `X-Api-Key` must equal env `API_WRITE_SECRET`. This is the only write path.
+- `POST /api/courses` — secret-gated bulk upsert of courses only; header `X-Api-Key` must equal env `API_WRITE_SECRET`.
+- `GET /api/schools` — all Lower Mainland districts nested with their schools and programs (AP, IB, French Immersion, academies, dual credit, trades). See ADR-011.
+- `POST /api/schools` — secret-gated bulk upsert of `{ districts, schools, programs }`; same `X-Api-Key` gate.
+
+The two `POST` routes are the only write paths.
 
 The browser never queries Supabase directly. The `service_role` key (`SUPABASE_SECRET_KEY`) lives only in the server-side route handlers via `src/lib/supabase-server.ts`, and RLS is enabled on the DB.
 
@@ -91,6 +99,7 @@ The `course_details` table exists in the DB but is not surfaced by any app code 
 - **course_details not used by the app**: the table and its data remain in the DB but no app code references them; the API is courses-only (ADR-009).
 - **In-memory search**: `GET /api/courses` loads all courses once into the client, then filtering is instant (<10ms).
 - **No runtime deduplication**: The DB stores one row per course; the old `gradPrograms`/`DeduplicatedCourse` machinery is gone.
+- **Schools & programs (ADR-011)**: `districts`, `schools`, `programs` tables hold Lower Mainland program data from `docs/research/lower-mainland/`; each program keeps its source URL and a `status` (`offered` / `not_found` / `exam_centre_only`).
 - **2023 Graduation Program, grades 10-12 only**: ~3,951 courses; grade 9 and non-2023 programs do not appear (ADR-008, supersedes ADR-005).
 
 ## Documentation

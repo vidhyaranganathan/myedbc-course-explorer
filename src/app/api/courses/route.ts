@@ -1,45 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { timingSafeEqual } from "crypto";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerClient } from "@/lib/supabase-server";
+import { secretMatches, upsertBatches } from "@/lib/api-write";
 import { COURSE_COLUMNS, toCourseListItem } from "@/lib/courses-mapper";
 import type { CourseUpsertBody } from "@/lib/types";
 
-const BATCH_SIZE = 200; // upsert batch size for writes
 const READ_PAGE_SIZE = 1000; // PostgREST caps a select at ~1000 rows; page through for reads
 
 /** Generic 500 — log the real error server-side, never leak DB internals to the client. */
 function serverError(context: string, err: unknown): NextResponse {
   console.error(`[api/courses] ${context}:`, err);
   return NextResponse.json({ error: "internal server error" }, { status: 500 });
-}
-
-/** Constant-time secret comparison to avoid a timing side-channel on API_WRITE_SECRET. */
-function secretMatches(provided: string | null, expected: string | undefined): boolean {
-  if (!expected || !provided) return false;
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
-
-/** Upsert rows in batches; returns the affected-row count, or throws on DB error. */
-async function upsertBatches(
-  supabase: SupabaseClient,
-  table: string,
-  rows: object[],
-  onConflict: string
-): Promise<number> {
-  let count = 0;
-  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
-    const batch = rows.slice(i, i + BATCH_SIZE);
-    const { error, count: affected } = await supabase
-      .from(table)
-      .upsert(batch, { onConflict, count: "exact" });
-    if (error) throw error;
-    count += affected ?? batch.length;
-  }
-  return count;
 }
 
 /**

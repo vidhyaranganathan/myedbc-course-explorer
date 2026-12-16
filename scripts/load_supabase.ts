@@ -1,18 +1,19 @@
 /**
- * Push course data to the DB **through the write API** (ADR-007).
+ * Push course or school data to the DB **through the write API** (ADR-007).
  *
  * Nothing writes to Supabase directly anymore — this script reads a JSON payload
- * file and POSTs it to /api/courses, which performs the secret-gated bulk upsert.
+ * file and POSTs it to /api/courses or /api/schools, which perform the secret-gated bulk upsert.
  * There is no Excel download and no committed JSON source: the DB is the single
  * source of truth, and re-syncs supply a transient payload file produced by
  * whatever upstream process generated it.
  *
- * Payload file shape (snake_case rows matching the DB columns):
- *   {
- *     "courses": [ { code, grade, title, credits, category, language,
+ * Payload file shape (snake_case rows matching the DB columns). The endpoint is
+ * picked from the payload's keys:
+ *   { "courses": [ { code, grade, title, credits, category, language,
  *                    subject, sub_category, myedb_code, trax_code,
- *                    developer, grad_requirement }, ... ]
- *   }
+ *                    developer, grad_requirement }, ... ] }       → /api/courses
+ *   { "districts": [...], "schools": [...], "programs": [...] }  → /api/schools
+ *     (built by `npm run db:build-schools`; see ADR-011)
  *
  * (course_details is not written via the API — see ADR-009.)
  *
@@ -50,10 +51,15 @@ async function main() {
   }
 
   const payload = JSON.parse(fs.readFileSync(payloadPath, "utf-8"));
-  const courseCount = Array.isArray(payload.courses) ? payload.courses.length : 0;
-  console.log(`Posting ${courseCount} courses to ${API_BASE_URL}/api/courses ...`);
+  const isSchools = ["districts", "schools", "programs"].some((k) => Array.isArray(payload[k]));
+  const endpoint = isSchools ? "/api/schools" : "/api/courses";
+  const keys = isSchools ? ["districts", "schools", "programs"] : ["courses"];
+  const summary = keys
+    .map((k) => `${Array.isArray(payload[k]) ? payload[k].length : 0} ${k}`)
+    .join(", ");
+  console.log(`Posting ${summary} to ${API_BASE_URL}${endpoint} ...`);
 
-  const res = await fetch(`${API_BASE_URL}/api/courses`, {
+  const res = await fetch(`${API_BASE_URL}${endpoint}`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
