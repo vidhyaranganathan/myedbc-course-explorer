@@ -29,6 +29,10 @@ export default async function Header() {
         </a>
 
         <div className="flex items-center gap-2.5 text-sm">
+          {/* On phones this link lives under the home page heading and in the footer. */}
+          <Link href="/guide" className="hidden sm:block mr-2 px-2 py-2 text-[15px] font-medium text-ink link-ink">
+            How credits work
+          </Link>
           {user ? (
             <>
               <a

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { CourseListItem } from "@/lib/types";
 import { highlightParts } from "@/lib/search";
-import { categoryTone } from "./categories";
+import { categoryInfo, categoryTone } from "./categories";
 
 export default function CourseCard({
   course, query, expanded, onToggle,
@@ -14,6 +15,7 @@ export default function CourseCard({
   onToggle: () => void;
 }) {
   const description = (course.publishedDescription ?? "").trim();
+  const info = categoryInfo(course.category);
 
   return (
     <article
@@ -81,6 +83,15 @@ export default function CourseCard({
             <DetailField label="Language" value={course.language} />
             <DetailField label="Grad requirement" value={course.gradRequirement} />
           </dl>
+
+          {info && (
+            <p className={`${info.tone} chip-tone rounded-[6px] px-3.5 py-2.5 text-[14.5px] leading-[1.5]`}>
+              <strong className="font-semibold">{info.name}:</strong> {info.counts}{" "}
+              <Link href={info.name === "External Credential" ? "/guide#external" : "/guide"} className="underline underline-offset-4">
+                How credits work
+              </Link>
+            </p>
+          )}
 
           <CopyBar course={course} />
         </div>

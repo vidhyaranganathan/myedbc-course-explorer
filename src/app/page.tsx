@@ -199,7 +199,8 @@ export default function Home() {
           Find your BC high school courses
         </h1>
         <p className="mt-3 text-[16px] sm:text-[18px] leading-[1.5] text-ink-soft max-w-[62ch] text-pretty">
-          {courses ? `Search ${total.toLocaleString()} courses` : "Search courses"} for grades 10 to 12 in the 2023 Graduation Program.
+          {courses ? `Search ${total.toLocaleString()} courses` : "Search courses"} for grades 10 to 12 in the 2023 Graduation Program.{" "}
+          <Link href="/guide" className="link-ink whitespace-nowrap font-medium text-ink">See how credits work</Link>
         </p>
       </header>
 

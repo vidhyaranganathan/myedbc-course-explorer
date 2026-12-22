@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import type { Filters } from "@/lib/search";
 import { CATEGORY_GLOSSARY, categoryTone } from "./categories";
 
@@ -76,14 +77,17 @@ export default function FilterPanel({
           What do these mean?
         </button>
         {showGuide && (
-          <dl className="mt-2 flex flex-col gap-3 rounded-[8px] bg-surface p-3.5 text-[13.5px] leading-snug animate-slide-down">
-            {[...CATEGORY_GLOSSARY, { name: "Credits", tone: "", description: "How much a course counts toward graduation" }].map((c) => (
+          <div className="mt-2 rounded-[8px] bg-surface p-3.5 text-[13.5px] leading-snug animate-slide-down">
+          <dl className="flex flex-col gap-3">
+            {[...CATEGORY_GLOSSARY, { name: "Credits", tone: "", description: "How much a course is worth. You need at least 80 to graduate", counts: "" }].map((c) => (
               <div key={c.name}>
                 <dt className="font-semibold text-ink">{c.name}</dt>
-                <dd className="mt-0.5 text-ink-soft">{c.description}</dd>
+                <dd className="mt-0.5 text-ink-soft">{c.description}. {c.counts}</dd>
               </div>
             ))}
           </dl>
+          <Link href="/guide" className="link-ink mt-3 inline-block font-medium text-ink">Read the full credits guide</Link>
+          </div>
         )}
       </FilterGroup>
 

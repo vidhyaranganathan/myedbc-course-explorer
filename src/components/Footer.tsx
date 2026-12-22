@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="mt-16 sm:mt-24 border-t border-line bg-surface">
@@ -8,6 +10,7 @@ export default function Footer() {
           Program, grades 10–12. This site is not an official Ministry publication. Confirm course
           availability with your school.
         </p>
+        <Link href="/guide" className="link-ink self-start py-1 text-[15px] font-medium text-ink">How credits work</Link>
       </div>
     </footer>
   );

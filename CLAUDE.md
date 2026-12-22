@@ -22,6 +22,7 @@ myedbc-course-explorer/
 │   ├── app/
 │   │   ├── layout.tsx     # Root layout (Inter font)
 │   │   ├── page.tsx       # Search page (single page app)
+│   │   ├── guide/page.tsx # Credits guide for students and parents (claims cite gov.bc.ca)
 │   │   ├── globals.css    # Tailwind + base styles + animations
 │   │   └── api/courses/   # DB gateway: GET (list), POST (gated upsert)
 │   ├── components/courses/ # Search page parts: CourseCard, FilterPanel, SaveFiltersButton

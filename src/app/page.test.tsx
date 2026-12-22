@@ -395,6 +395,14 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
     expect(detailCalls).toHaveLength(0);
   });
 
+  it("says what the category means for graduation, and links to the guide", async () => {
+    await renderLoaded();
+    const card = screen.getByText("Business Education 12").closest("article")!;
+    fireEvent.click(within(card).getByRole("button", { name: /toggle details/i }));
+    expect(within(card).getByText(/Count as electives/)).toBeInTheDocument();
+    expect(within(card).getByRole("link", { name: "How credits work" })).toHaveAttribute("href", "/guide");
+  });
+
   it("collapses on a second click", async () => {
     await renderLoaded();
     const card = screen.getByText("Mathematics 10").closest("article")!;
