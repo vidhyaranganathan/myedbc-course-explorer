@@ -76,40 +76,83 @@ export interface PlanProgress {
   complete: boolean;
 }
 
+/**
+ * Decides which requirement each course's credits go to, so that as many as possible are used.
+ * Returns, for each entry, the credits it gives to each requirement id (overlapping ones aside).
+ *
+ * A course that fits two requirements may have to move to its other one to make room for a later
+ * course, so this looks for a chain of such moves (the augmenting path method for maximum flow).
+ * A move never takes credits away from an earlier entry, only shifts them.
+ */
+function matchCredits(entries: PlanEntry[]): Map<string, number>[] {
+  const matched = entries.map(() => new Map<string, number>());
+  const options = entries.map((e) => requirementsFor(e.gradRequirement).filter((r) => !r.overlaps));
+
+  /** Places up to `amount` of entry `i`'s credits, and returns how many it placed. */
+  function place(i: number, amount: number, tried: Set<string>): number {
+    for (const { id, credits } of options[i]) {
+      if (tried.has(id)) continue;
+      tried.add(id);
+      let room = credits - matched.reduce((sum, m) => sum + (m.get(id) ?? 0), 0);
+      for (let other = 0; room <= 0 && other < entries.length; other++) {
+        const held = matched[other].get(id) ?? 0;
+        if (other === i || held <= 0) continue;
+        room = place(other, Math.min(amount, held), tried);
+        if (room > 0) matched[other].set(id, held - room);
+      }
+      if (room > 0) {
+        const placed = Math.min(amount, room);
+        matched[i].set(id, (matched[i].get(id) ?? 0) + placed);
+        return placed;
+      }
+    }
+    return 0;
+  }
+
+  entries.forEach((entry, i) => {
+    let left = entry.credits;
+    while (left > 0) {
+      const placed = place(i, left, new Set());
+      if (placed <= 0) break;
+      left -= placed;
+    }
+  });
+  return matched;
+}
+
 export function evaluatePlan(plan: Plan): PlanProgress {
   const requirements: RequirementProgress[] = REQUIREMENTS.map((requirement) => ({ requirement, done: 0, planned: 0, entries: [] }));
   const total: Progress = { done: 0, planned: 0 };
   const grade12: Progress = { done: 0, planned: 0 };
   const electives: Progress = { done: 0, planned: 0 };
 
-  // Finished courses claim a requirement before planned ones, and courses with a single use go
-  // before flexible ones, so a flexible course is left to fill whatever is still open.
-  const order = (e: PlanEntry) => (e.status === "done" ? 0 : 100) + requirementsFor(e.gradRequirement).length;
-  const entries = [...plan.entries].sort((a, b) => order(a) - order(b));
+  // Finished courses claim a requirement before planned ones. Sorting by id as well keeps the answer
+  // the same whatever order courses were added in.
+  const entries = [...plan.entries].sort(
+    (a, b) => Number(a.status === "planned") - Number(b.status === "planned") || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+  );
+  const matched = matchCredits(entries);
 
-  for (const entry of entries) {
+  entries.forEach((entry, i) => {
     const { status, credits } = entry;
     total[status] += credits;
     if (entry.grade === "12") grade12[status] += credits;
 
-    const matches = requirementsFor(entry.gradRequirement);
-    const fill = (id: string, available: number) => {
-      const row = requirements.find((r) => r.requirement.id === id)!;
-      const used = Math.min(available, row.requirement.credits - row.done - row.planned);
-      if (used <= 0) return 0;
+    let left = credits;
+    for (const row of requirements) {
+      const { requirement } = row;
+      let used = matched[i].get(requirement.id) ?? 0;
+      if (requirement.overlaps && requirementsFor(entry.gradRequirement).includes(requirement)) {
+        used = Math.min(credits, requirement.credits - row.done - row.planned);
+      }
+      if (used <= 0) continue;
       row[status] += used;
       row.entries.push(entry);
-      return used;
-    };
-
-    let left = credits;
-    for (const r of matches) {
-      if (r.overlaps) fill(r.id, credits);
-      else left -= fill(r.id, left);
+      if (!requirement.overlaps) left -= used;
     }
     // Once a requirement is met, extra courses in that area count as electives.
     electives[status] += left;
-  }
+  });
 
   const assessmentsDone = ASSESSMENTS.filter((a) => plan.assessments.includes(a.id)).length;
   return {

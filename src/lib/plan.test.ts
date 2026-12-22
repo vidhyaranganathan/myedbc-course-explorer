@@ -59,6 +59,16 @@ describe("evaluatePlan", () => {
     expect(row(p, "career-life-connections").done).toBe(4);
   });
 
+  it("moves a finished flexible course to make room for a planned one", () => {
+    // "Train in Trades 12L" is tagged for both, and can be done before the arts course is.
+    const p = evaluate(
+      entry("Arts Educ/Applied Design, Skills, and Technologies,Career Life Connections,Elective"),
+      entry("Arts Educ/Applied Design, Skills, and Technologies,Elective", { status: "planned" })
+    );
+    expect(row(p, "arts-adst")).toMatchObject({ done: 0, planned: 4 });
+    expect(row(p, "career-life-connections")).toMatchObject({ done: 4, planned: 0 });
+  });
+
   it("is complete only when every rule is met", () => {
     const required = REQUIRED.map(([req, grade]) => entry(req, { grade }));
     const electives = Array.from({ length: 7 }, (_, i) => entry("Elective", { grade: i < 2 ? "12" : "11" }));
