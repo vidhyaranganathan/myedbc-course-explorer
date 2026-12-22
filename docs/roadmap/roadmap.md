@@ -10,11 +10,11 @@ BC Course Finder is a functional single-page app with search and filtering acros
 
 | ID | Feature | Description | Assigned | Status |
 |----|---------|-------------|----------|--------|
-| R-001 | URL-based search state | Encode filters in URL query params so searches are shareable and bookmarkable | Unassigned | Planned |
+| R-001 | URL-based search state | Done (2026-12-22): search text, filters and sort are mirrored to the URL query string, so searches survive refresh and can be shared. A shared link takes priority over a default saved filter set | Unassigned | Done |
 | R-002 | Course comparison | Select multiple courses to compare side-by-side | Unassigned | Planned |
-| R-003 | Improved search | Fuzzy matching, search highlighting, relevance ranking | Unassigned | Planned |
+| R-003 | Improved search | Partly done (2026-12-22): words match separately ("math 11"), accents are ignored, matches are highlighted and ranked. Remaining: typo-tolerant (fuzzy) matching | Unassigned | In progress |
 | R-011 | Fill missing course descriptions | ~951 of 5,569 courses have no `publishedDescription` (mostly French-language and newer courses). Scrape from BC curriculum website or use browser-based search to retrieve descriptions for the remaining courses | Unassigned | Planned |
-| R-004 | Graduation planning | For each grad requirement (e.g. Language Arts 12, Career-Life Connections), list the courses that satisfy it, using the existing `gradRequirement` field. Answers "what do I need to graduate?" — the question the removed course map didn't | Unassigned | Planned |
+| R-004 | Graduation planning | Done (2026-12-22): "My credits" page (`/credits`) tracks done and planned courses against every 2023 requirement, and the finder has a "Counts toward" filter by requirement. The list is stored in the browser only (ADR-011). Remaining idea: sync it to signed-in accounts | Unassigned | Done |
 
 ## Medium-Term
 

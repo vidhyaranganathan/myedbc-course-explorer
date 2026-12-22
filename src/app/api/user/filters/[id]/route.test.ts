@@ -63,7 +63,7 @@ function ctx(id = "abc") {
   return { params: Promise.resolve({ id }) };
 }
 
-const validFilters = { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [] };
+const validFilters = { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [], requirements: [] };
 
 afterEach(() => vi.clearAllMocks());
 

@@ -59,7 +59,7 @@ function postReq(body: unknown) {
   });
 }
 
-const validFilters = { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [] };
+const validFilters = { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [], requirements: [] };
 
 afterEach(() => vi.clearAllMocks());
 
