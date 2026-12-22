@@ -1,0 +1,1115 @@
+{
+  "district": "Vancouver",
+  "sd": "SD39",
+  "schools": [
+    {
+      "name": "Britannia Secondary",
+      "url": "https://www.vsb.bc.ca/britannia-secondary",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "IB Diploma Programme",
+          "details": "Two-year DP (Gr 11-12); apply in Gr 10. Six subject groups + TOK, EE, CAS; 3-4 HL, 2-3 SL. Partial IB option (HL courses from up to 3 subject groups). 2026 dates: info night Nov 25, applications due Dec 17, 2026; acceptance letters Feb 11, 2027.",
+          "source": "https://www.vsb.bc.ca/britannia-secondary/ib",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Britannia Hockey Academy",
+          "details": "Licensed Hockey Canada Skills Academy; one-semester PHE course with on-ice training about four times per week; other courses on regular timetable. Info night Nov 5, 2026. Listed among district Mini School Programs.",
+          "source": "https://www.vsb.bc.ca/britannia-secondary/hockey-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Britannia Venture Program",
+          "details": "Listed as a VSB Mini School Program (details on school page, not fetched).",
+          "source": "https://www.vsb.bc.ca/mini-school-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Auto Service Technician (Youth TRAIN in Trades, with VCC)",
+          "details": "Taught at Britannia Secondary in Semester 2, with additional classes at VCC Broadway campus; Gr 10-11 apply.",
+          "source": "https://www.vsb.bc.ca/career-programs/auto-service-technician",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Britannia Course Calendar 2026-2027 checked: general AP description in student-services section only; no AP courses listed (school offers IB).",
+          "source": "https://media.vsb.bc.ca/media/Default/fgg/britannia-course-calendar-2026-2027.59cee086658.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Byng Secondary (Lord Byng)",
+      "url": "https://www.vsb.bc.ca/lord-byng",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Literary Studies 11: AP Preparation (MLTST11SC1), English Studies 12: AP Preparation (MENST12SC1; prepares for AP English Literature and Composition exam), AP Computer Science A 12 (ACSC-2A; Gr 11-12), AP French (AFRL--12), Advanced Placement Calculus (ACAL-12; Gr 12); Honours Art 11/12 (Byng Arts) students may create an Advanced Placement Drawing and/or Design portfolio",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/byng-course-planning-guide-2026-2027-january-13.91bd9586452.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Byng Arts Mini School",
+          "details": "Est. 1999; specialize in Band, Choir, Drama, Media Arts, Strings or Visual Arts; Literary Arts available Gr 11-12; cohort junior English/Social Studies.",
+          "source": "https://www.vsb.bc.ca/lord-byng/byng-arts-mini-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Career Exploration / Work Experience",
+          "details": "Listed under school Programs.",
+          "source": "https://www.vsb.bc.ca/lord-byng/programs",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Churchill Secondary (Sir Winston Churchill)",
+      "url": "https://www.vsb.bc.ca/sir-winston-churchill",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "IB Diploma Programme (since 1983)",
+          "details": "Subjects listed: Gr1 English A Literature, French A Lang & Lit (FI students); Gr2 French B, Japanese ab initio; Gr3 Geography, History, Psychology; Gr4 Biology, Chemistry, Physics; Gr5 Math AA (SL/HL), AI SL (Year 2); Gr6 Film, Theatre (alternate years), Visual Arts. Contemporary Indigenous Studies required on timetable. IB fees $475 x3 instalments (Grad 2027). Sept 2027 intake: info night Nov 26, applications due Dec 17.",
+          "source": "https://www.vsb.bc.ca/sir-winston-churchill/international-baccalaureate",
+          "status": "offered"
+        },
+        {
+          "type": "IB",
+          "name": "Bilingual (French Immersion) IB Diploma",
+          "details": "FI students in IB take French A Literature (SL/HL) plus a Year 1 French course; leads to Bilingual IB and Bilingual Dogwood.",
+          "source": "https://www.vsb.bc.ca/sir-winston-churchill/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion (Gr 8-12)",
+          "details": "District secondary FI site; Bilingual Dogwood courseload FRAL 8-12, Sciences humaines 8-11, FICO 8-10, Sciences 8-10. FI students can do TREK in Gr 10 via Prince of Wales with make-up requirements.",
+          "source": "https://www.vsb.bc.ca/sir-winston-churchill/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Prelude Program (Gr 10)",
+          "details": "School-based Gr 10 program for Churchill-catchment students; recommended preparatory year for IB. 2027-28 applications due Jan 5, 2027.",
+          "source": "https://www.vsb.bc.ca/sir-winston-churchill/prelude-program",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Ideal Mini Program",
+          "details": "Cohort-based mini school in its own wing; accepting applications at all grade levels; Gr 8 via District Registry.",
+          "source": "https://www.vsb.bc.ca/sir-winston-churchill/ideal-mini-program",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Churchill 2026-2027 Course Selection Guide checked: no AP courses listed; Calculus 12 (MCALC12) says successful candidates will be recommended to sit the AP Calculus AB exam in May (school offers IB).",
+          "source": "https://media.vsb.bc.ca/media/Default/frf/swc-2026-2027-course-selection-guide-final.15963486122.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "David Thompson Secondary",
+      "url": "https://www.vsb.bc.ca/david-thompson",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Odyssey Mini School",
+          "details": "Listed as a VSB Mini School Program; details on external blog (not verified).",
+          "source": "https://www.vsb.bc.ca/david-thompson/odyssey-mini-school",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "GOLD program (twice-exceptional, Gr 8-12)",
+          "details": "District program for twice-exceptional (2E) students; GOLD Tutorial support course in Gr 10-12.",
+          "source": "https://www.vsb.bc.ca/david-thompson/exec",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Work Experience 11 (0 credits) / 12 (4 credits)",
+          "details": "Off-timetable; 90 hours over two years.",
+          "source": "https://www.vsb.bc.ca/david-thompson/career-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Japan Exchange Program",
+          "details": "Virtual exchanges (Social-Cultural and Science) with sister school Yokohama Science Frontier High School.",
+          "source": "https://www.vsb.bc.ca/david-thompson/japan-exchange-program",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Calculus AB 12 (ACAL-12), AP Calculus BC 12A (ACAL-2A), AP Biology 12 (ABIO-12), AP Chemistry 12 (ACHE-12), AP Physics 1 (APHH-11), AP Psychology 12 (APSY-12), AP Human Geography 12 (AHG--12), AP English Literature and Composition (AELC-12). Booklet: AP courses offered vary year to year by enrollment/staffing; AP Physics 2 not offered at David Thompson.",
+          "source": "https://media.vsb.bc.ca/media/Default/fgg/dt-course-planning-guide-2027-2028.70b1cf94765.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Gladstone Secondary",
+      "url": "https://www.vsb.bc.ca/gladstone",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Gladstone Mini School (Academic Acceleration)",
+          "details": "District program; Gr 8-10 academics completed in two years; option to finish graduation in four years. Info night Oct 19, 2026; registry + school application by Dec 17, 2026.",
+          "source": "https://www.vsb.bc.ca/gladstone/mini-school-enrichment-program",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Literary Studies 11: Pre AP (MLTST11ENR), AP English Studies12 (AELC-12), AP Calculus 12 (ACAL-12)",
+          "source": "https://media.vsb.bc.ca/media/Default/fgg/course-planning-guide-2026-2027.ee9ca086555.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Gr 10-12 Pre-Employment Program (PREP)",
+          "details": "District program at Gladstone: 45 students (15/grade), adapted/modified academics with work experience in Gr 11-12; referral via District Case Manager.",
+          "source": "https://www.vsb.bc.ca/gr-10-11-12-pre-employment-program-prep",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Hamber Secondary (Eric Hamber)",
+      "url": "https://www.vsb.bc.ca/eric-hamber",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Hamber Challenge Studio Program",
+          "details": "Listed as VSB Mini School Program; details on external site (not verified).",
+          "source": "https://www.vsb.bc.ca/eric-hamber/challenge-studio-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Mandarin Bilingual Program",
+          "details": "One of two VSB secondary Mandarin programs; open to students with grade-level Mandarin.",
+          "source": "https://www.vsb.bc.ca/mandarin-bilingual-1",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Hamber Fashion Design and Technology",
+          "details": "Two-year program in Semester 2 of Gr 11-12 at Hamber; page states NOT accepting applications at this time (page dated May 2024).",
+          "source": "https://www.vsb.bc.ca/career-programs/page/11428/hamber-fashion-design-and-technology",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Advanced Placement Psychology 12 (APSY-12), AP English Literature & Composition 12 (AELC-12), AP Precalculus 12 (MPREC12DCO1; booklet says students will NOT write the AP exam), AP Calculus AB (ACAL12), AP Statistics (ASTAT12), AP Biology 12 (ABIO-12), AP Chemistry 12 (ACHE-12), AP Physics 1 (APHH-11), AP Physics 2 (APHH-12; appears only in Senior Science links list, no course description), AP Physics C (APHEM12; Mechanics and Electricity & Magnetism exams). Challenge Studio students take AP English Literature 12.",
+          "source": "https://media.vsb.bc.ca/media/Default/fgg/hambercoursebooklet2026-2027.d79dc786687.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "John Oliver Secondary",
+      "url": "https://www.vsb.bc.ca/john-oliver",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "JO Digital Immersion Mini School",
+          "details": "Listed as VSB Mini School Program; details on blogs.vsb.bc.ca (not verified).",
+          "source": "https://www.vsb.bc.ca/mini-school-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Youth Explore Trades Sampler",
+          "details": "District trades sampler at John Oliver in Semester 2 for Gr 12; apply in Gr 11.",
+          "source": "https://www.vsb.bc.ca/career-programs/youth-explore-trades-sampler",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Engaged Immigrant Youth Program (EIYP)",
+          "details": "Settlement-worker-led after-school program for immigrant youth.",
+          "source": "https://www.vsb.bc.ca/john-oliver/programs",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "John Oliver course planning guide (administration/counsellors listed for 2026-2027) checked: no AP courses listed.",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/2027-2028-jo-course-planning-guide.020b9a94766.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Killarney Secondary",
+      "url": "https://www.vsb.bc.ca/killarney",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Killarney Computer Science Mini School",
+          "details": "Enriched math/science/IT Gr 8-10, then specialty Gr 10-12: CS (ML/AI), System Admin, Network Admin, Cyber Security, Robotics. 30 seats; Vancouver residents only; assessment Jan 8, 2027.",
+          "source": "https://www.vsb.bc.ca/killarney/mini-school",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "District IT and Networking (Cisco) Program",
+          "details": "Semester 2 at Killarney; 16 graduation credits; prepares for industry certification; only VSB school offering Cisco CCNA (per school page); A+ prep.",
+          "source": "https://www.vsb.bc.ca/career-programs/cisco-and-it-networking",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Music Program",
+          "details": "School page states one of the strongest music programs in the district.",
+          "source": "https://www.vsb.bc.ca/killarney/programs",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Killarney Course Planning Guide 2026-2027 checked: no AP courses listed.",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/cp-guide-2026-27.3b306c86232.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "King George Secondary",
+      "url": "https://www.vsb.bc.ca/king-george",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Catalyst Mini Program (KG Mini)",
+          "details": "Applications Nov 16 - Dec 17, 2026 for 2027-28.",
+          "source": "https://www.vsb.bc.ca/king-george/kg-mini-school",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "King George 2026-2027 Course Planning Guide checked: no AP courses listed.",
+          "source": "https://media.vsb.bc.ca/media/Default/fgg/course-planning-guide-2026-2027.15241a86260.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Kitsilano Secondary",
+      "url": "https://www.vsb.bc.ca/kitsilano",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion (Gr 8-12)",
+          "details": "District secondary FI site; Bilingual Graduation Certificate plus Dogwood.",
+          "source": "https://www.vsb.bc.ca/kitsilano/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Psychology 12 (APSY-12), AP European History 12 (AHI--12)",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/2026-2027-course-planning-guide-final.7d22b786214.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Magee Secondary",
+      "url": "https://www.vsb.bc.ca/magee",
+      "programs": [
+        {
+          "type": "Academy",
+          "name": "SPARTS (Sports and Arts part-time program)",
+          "details": "Since 1985; for high-performance athletes/artists (25+ hrs/week training). Min 4 courses; earn SPARTS credits Gr 10 (1), 11 (2), 12 (2) in PE or Fine Arts. 2027-28 applications due Dec 17, 2026.",
+          "source": "https://www.vsb.bc.ca/magee/sparts",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Calculus 12 (ACAL-12), AP Psychology 12 (APSY-12; intended for Gr 11-12)",
+          "source": "https://media.vsb.bc.ca/media/Default/fgg/28-jan-2026-magee-course-planning-guide-2026-2027.7f73f086910.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Point Grey Secondary (stəywəte:n̓ Point Grey)",
+      "url": "https://www.vsb.bc.ca/point-grey",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Point Grey Mini School",
+          "details": "Listed as VSB Mini School Program; external site not verified.",
+          "source": "https://www.vsb.bc.ca/mini-school-programs",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Calculus 12 (entering Gr 12), AP Psychology 12, AP Computer Science 12, AP Studio Art (portfolio; option to complete AP Studio Art 12)",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/2026-2027-course-planning-guide.02664d86330.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Prince of Wales Secondary",
+      "url": "https://www.vsb.bc.ca/prince-wales",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Prince of Wales Mini School",
+          "details": "Listed as VSB Mini School Program; external site not verified.",
+          "source": "https://www.vsb.bc.ca/mini-school-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "TREK outdoor education (Gr 10)",
+          "details": "Referenced on Churchill and Van Tech FI pages: TREK offered in Grade 10 through Prince of Wales Secondary.",
+          "source": "https://www.vsb.bc.ca/sir-winston-churchill/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "GOLD",
+          "details": "GOLD page links to external blog (not verified).",
+          "source": "https://www.vsb.bc.ca/prince-wales/gold",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Calculus 12 (AP Calculus AB curriculum; students may write AB or BC exam)",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/pw-course-planning-guide-2026-2027.4d472a86676.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Templeton Secondary",
+      "url": "https://www.vsb.bc.ca/templeton",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Advanced Placement Calculus 12 AB (ACAL-12)",
+          "source": "https://media.vsb.bc.ca/media/Default/frf/templeton-course-planning-guide-2026-27.45857c87244.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Templeton Mini School",
+          "details": "Listed as VSB Mini School Program; external site not verified.",
+          "source": "https://www.vsb.bc.ca/templeton/mini-school",
+          "status": "offered"
+        },
+        {
+          "type": "Dual Credit",
+          "name": "Templeton Film Immersion (Dream Big Productions)",
+          "details": "Semester 2 of Gr 11-12; includes Work Experience courses and may include a BCIT dual credit course in media and design.",
+          "source": "https://www.vsb.bc.ca/career-programs/templeton-film-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Secondary Strategies",
+          "details": "District learning-support program (Gr 8-12) located at Templeton and University Hill.",
+          "source": "https://www.vsb.bc.ca/secondary-strategies",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Tupper Secondary (Sir Charles Tupper)",
+      "url": "https://www.vsb.bc.ca/sir-charles-tupper",
+      "programs": [
+        {
+          "type": "Mini School",
+          "name": "Tupper Mini School",
+          "details": "Listed as VSB Mini School Program; external site not verified.",
+          "source": "https://www.vsb.bc.ca/sir-charles-tupper/mini-school",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Tupper Tech",
+          "details": "Trades transition course for Gr 12 students pursuing a trade apprenticeship; application deadline March 1.",
+          "source": "https://www.vsb.bc.ca/sir-charles-tupper/tupper-tech",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Tupper Alternate Program (TAP), Learning Support Program, LifeSkills, Youth Train in Trades",
+          "details": "Listed as district programs at Tupper.",
+          "source": "https://www.vsb.bc.ca/sir-charles-tupper/programs",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Tupper Course Planning Book 2027-2028 checked: no AP courses listed.",
+          "source": "https://media.vsb.bc.ca/media/Default/frf/course-planning-book-2027-2028.cf1f3894817.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "University Hill Secondary",
+      "url": "https://www.vsb.bc.ca/university-hill",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Microeconomics 12 (AMI--12), AP English Literature and Composition 12 (AELC-12), AP Calculus 12 AB (ACAL-12), AP Statistics 12 (ASTA-12), Lifesciences 11 Pre AP (MLFSC11ENR), AP Biology 12 (ABIO-12), Pre-AP Chemistry 11 (MCH--11ENR), AP Chemistry 12 (ACHE-12), AP Physics 1 Honours 11 (APHH-11), AP Physics 2 Honours 12 (APHH-12), AP European History (AHI--12; offered in 2026-2027), AP Human Geography 12 (AHG--12; not offered in 2026-2027). Supplemental AP application form required.",
+          "source": "https://media.vsb.bc.ca/media/Default/frf/2026-2027-uhill-course-book-final-copy-web-version.c4193486601.pdf",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Whitecaps FC Academy students",
+          "details": "Course planning page has separate course selection forms for Whitecaps FC students (Jr and Sr).",
+          "source": "https://www.vsb.bc.ca/university-hill/course-planning",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Secondary Strategies",
+          "details": "Learning-support program; courses lead to School Leaving Certificate (not Dogwood).",
+          "source": "https://www.vsb.bc.ca/university-hill/programs",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Vancouver Technical Secondary",
+      "url": "https://www.vsb.bc.ca/vancouver-technical",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "Secondary French Immersion (Gr 8-12)",
+          "details": "District secondary FI site; DELF info and TREK make-up assignments on school FI page.",
+          "source": "https://www.vsb.bc.ca/vancouver-technical/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Flex Humanities",
+          "details": "VSB Mini School Program (external site not verified).",
+          "source": "https://www.vsb.bc.ca/vancouver-technical/programs",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Summit Mini School",
+          "details": "VSB Mini School Program (external site not verified).",
+          "source": "https://www.vsb.bc.ca/vancouver-technical/summit-mini-school",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "District AP exam-only site",
+          "details": "Vancouver Technical (small gym) is the location where all VSB exam-only students write AP exams.",
+          "source": "https://www.vsb.bc.ca/advanced-placement-exams",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP English Literature & Composition 12 (AELC-12), AP Calculus 12 (ACAL-12), AP Statistics 12 (ASTA-12), AP Biology 12 (ABIO-12), AP Drawing (ASAD-12), AP 2D Design Portfolio: Photography 12 (A2DP-12)",
+          "source": "https://media.vsb.bc.ca/media/Default/frf/2026-2027-van-tech-course-planning-guide.cdba9887297.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Windermere Secondary",
+      "url": "https://www.vsb.bc.ca/windermere",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Early Mandarin Bilingual (continuation)",
+          "details": "Norquay Early Mandarin Bilingual students can continue at Windermere; others with program-level Mandarin may apply.",
+          "source": "https://www.vsb.bc.ca/windermere/page/4755",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Windermere PREP (Pre-employment Program)",
+          "details": "Two-year Gr 10-11 program leading to Gr 11 equivalency; 15 students; referral-based.",
+          "source": "https://www.vsb.bc.ca/windermere-prep-program",
+          "status": "offered"
+        },
+        {
+          "type": "Mini School",
+          "name": "Windermere Leadership",
+          "details": "Listed in VSB Mini School Programs list (external site not verified).",
+          "source": "https://www.vsb.bc.ca/mini-school-programs",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Windermere Grade 8-12 Course & Program Guide 2026-2027 checked: no AP courses listed; Calculus 12 (MCALC12) covers Advanced Placement Calculus AB exam material and students may take the AP exam.",
+          "source": "https://media.vsb.bc.ca/media/Default/medialib/windermere-grade-8-12-course-planning-guide-2025-2026.2ab16577974.pdf",
+          "status": "not_found"
+        }
+      ]
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "AP",
+      "name": "VSB District AP exams",
+      "details": "Exam registration for VSB-enrolled students only; exams digital (Bluebook); $210/exam (Sept 23-Nov 2, 2026), $285 after; exam-only site at Vancouver Technical. May 2027 schedule lists: Physics C Mechanics, Biology, Microeconomics, English Lit, Physics 1, Physics C E&M, Physics 2, Chemistry, World History: Modern, Macroeconomics, Calculus AB/BC, Precalculus, Statistics, English Language, Computer Science A, Psychology.",
+      "source": "https://www.vsb.bc.ca/advanced-placement-exams",
+      "schools": [
+        "Vancouver Technical Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "AP",
+      "name": "Vancouver Learning Network (VLN) AP courses",
+      "details": "District AP page says students can enrol in AP courses through VLN. VLN course list includes AP Music Theory 12, AP Psychology 12, AP Chinese Language and Culture 12, AP Calculus 12, AP Statistics 12.",
+      "source": "https://www.vsb.bc.ca/vln/page/11158/course-list",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "IB",
+      "name": "International Baccalaureate Diploma (Gr 11-12)",
+      "details": "Offered at Britannia and Sir Winston Churchill; extra graduation credits granted for most IB courses.",
+      "source": "https://www.vsb.bc.ca/international-baccalaureate-ib",
+      "schools": [
+        "Britannia Secondary",
+        "Churchill Secondary (Sir Winston Churchill)"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "French Immersion",
+      "name": "Secondary French Immersion Gr 8-12",
+      "details": "Offered at Churchill, Kitsilano, Van Tech; Bilingual Graduation Certificate. Admission requires completion of elementary FI.",
+      "source": "https://www.vsb.bc.ca/french-immersion",
+      "schools": [
+        "Churchill Secondary (Sir Winston Churchill)",
+        "Kitsilano Secondary",
+        "Vancouver Technical Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Mandarin Bilingual Gr 8-12",
+      "details": "Two secondary programs: Eric Hamber and Windermere.",
+      "source": "https://www.vsb.bc.ca/mandarin-bilingual-1",
+      "schools": [
+        "Hamber Secondary (Eric Hamber)",
+        "Windermere Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Mini School",
+      "name": "VSB Mini School Programs",
+      "details": "Begin at Grade 8; District Registry Nov 16 - Dec 17, 2026 then apply to each program. Programs: Britannia Venture, Britannia Hockey Academy, Byng Arts, DT Odyssey, Gladstone, Hamber Challenge Studio, Ideal (Churchill), JO Digital Immersion, Killarney Computer Science, King George Catalyst, Magee SPARTS, Point Grey, Prince of Wales, Templeton, Tupper, Van Tech Flex Humanities, Van Tech Summit, Windermere Leadership.",
+      "source": "https://www.vsb.bc.ca/mini-school-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth WORK in Trades",
+      "details": "Paid youth apprenticeship while in Gr 10-12; up to 16 high school credits; Youth WORK in Trades certificate on graduation.",
+      "source": "https://www.vsb.bc.ca/career-programs/youth-work-in-trades",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Youth EXPLORE Trades Sampler",
+      "details": "At John Oliver, Semester 2, Gr 12 (apply in Gr 11).",
+      "source": "https://www.vsb.bc.ca/career-programs/youth-explore-trades-sampler",
+      "schools": [
+        "John Oliver Secondary"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Work Experience",
+      "details": "For Gr 11-12 VSB students; minimum hours at placements.",
+      "source": "https://www.vsb.bc.ca/career-programs/work-experience",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "South Hill Education Centre partnership",
+      "details": "Career Programs students can complete Language Arts 12 and a specialized CLC 12 at South Hill.",
+      "source": "https://www.vsb.bc.ca/career-programs/south-hill-partnership",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Vancouver Learning Network (distributed learning)",
+      "details": "Full- and part-time secondary students; 530 East 41st Ave.",
+      "source": "https://www.vsb.bc.ca/vancouver-learning-network",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Transition Program for Gifted Students",
+      "details": "Provincial resource program hosted at UBC; max 20 new students/yr aged 13-15.",
+      "source": "https://www.vsb.bc.ca/transition-program-for-gifted-students",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Athletics: VSSAA",
+      "details": "Vancouver Secondary Schools Athletic Association governs extra-curricular sports for the 18 secondary schools; zone qualification for BC School Sports.",
+      "source": "https://www.vsb.bc.ca/district-athletics",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Adult Education (South Hill, Gathering Place)",
+      "details": "Self-paced and structured Gr 10-12 courses; Adult Graduation Program (18+).",
+      "source": "https://www.vsb.bc.ca/graduation",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Aircraft Maintenance Engineer (Youth TRAIN in Trades)",
+      "details": "BCIT Aerospace campus, Richmond; district covers 2 of 4 terms. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/aircraft-maintenance-engineer",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Architectural CADD and Graphics Technician (Dual Credit)",
+      "details": "BCIT Burnaby, Sept-June; Dual Credit; Structural CADD option. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/architectural-cadd-and-graphics-technician",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Automotive Collision and Refinishing (Youth TRAIN in Trades)",
+      "details": "VCC Broadway, Sept-May; apply by March 1. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/automotive-collision-and-refinishing",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Auto Service Technician (Youth TRAIN in Trades)",
+      "details": "Britannia Secondary Sem 2 + VCC Broadway. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [
+        "Britannia Secondary"
+      ],
+      "source": "https://www.vsb.bc.ca/career-programs/auto-service-technician",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Baking and Pastry Arts (Youth TRAIN in Trades)",
+      "details": "VCC Pender campus, July-Dec. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/baking-pastry-arts",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Bricklayer (Youth TRAIN in Trades)",
+      "details": "Trowel Trades Training Association, Surrey. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/bricklayer",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Carpentry (Youth TRAIN in Trades)",
+      "details": "BCIT Burnaby; several intakes/year. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/carpentry",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Electrical (Youth TRAIN in Trades)",
+      "details": "BCIT Burnaby, 24 weeks. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/electrical",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Hairstylist (Youth TRAIN in Trades)",
+      "details": "VCC Pender, Sept-June, 3 days/week; Level 1 tuition covered. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/hairstylist",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Heavy Mechanical Trades (Youth TRAIN in Trades)",
+      "details": "VCC, 36 weeks Sept-May. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/heavy-mechanical-trades",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Industrial Mechanic (Millwright) (Youth TRAIN in Trades)",
+      "details": "BCIT Burnaby, Sept-March. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/industrial-mechanic-millwright",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Metal Fabricator (Youth TRAIN in Trades)",
+      "details": "BCIT Burnaby, 23 weeks Feb-July. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/metal-fabricator",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Motorcycle Technician (Youth TRAIN in Trades)",
+      "details": "BCIT Burnaby, 20 weeks; Sept/Feb starts. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/motorcycle-technician",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Painting and Decorating (Youth TRAIN in Trades)",
+      "details": "Finishing Trades Institute, Surrey, June-July. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/painting-and-decorating",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Plumbing and Sprinklerfitting (Youth TRAIN in Trades)",
+      "details": "Piping Industry College of BC, Annacis Island, June-Aug. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/plumbing",
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "Professional Cook 1 (Youth TRAIN in Trades)",
+      "details": "VCC Downtown campus. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/professional-cook-1",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Early Childhood Educator (Dual Credit)",
+      "details": "Langara College, Sept-May; Term 1 courses; ECE Assistant certification eligibility. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/early-childhood-educator",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Emergency Medical Responder (Dual Credit)",
+      "details": "JIBC New Westminster, 5 weeks in Sem 2. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/emergency-medical-responder",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Health Care Assistant (Dual Credit)",
+      "details": "VCC Broadway, Sept-April. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/health-care-assistant",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Health Explorations (Healthcare Horizons; Preparation for Nursing Education) (Dual Credit)",
+      "details": "BCIT Burnaby; Gr 11-12; apply by Dec 1. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/page/83391/health-explorations",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Headstart-in-Art (Dual Credit)",
+      "details": "Emily Carr University, Saturdays Sept-Dec. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/headstart-in-art",
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "BCIT ACE Summer Intensive (Dual Credit)",
+      "details": "BCIT Burnaby, 6 weeks July-Aug between Gr 11-12; 3 BCIT courses (ACED 1200/1215/1225); English 11 >= 70%. Gr 10-11 apply (Gr 12 only if completed before graduation); district covers tuition.",
+      "schools": [],
+      "source": "https://www.vsb.bc.ca/career-programs/bcit-ace-program",
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "Britannia Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/fgg/britannia-course-calendar-2026-2027.59cee086658.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Byng Secondary (Lord Byng)",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/byng-course-planning-guide-2026-2027-january-13.91bd9586452.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Churchill Secondary (Sir Winston Churchill)",
+      "url": "https://media.vsb.bc.ca/media/Default/frf/swc-2026-2027-course-selection-guide-final.15963486122.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "David Thompson Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/fgg/dt-course-planning-guide-2027-2028.70b1cf94765.pdf",
+      "verified": true,
+      "year": "2027-2028"
+    },
+    {
+      "school": "Gladstone Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/fgg/course-planning-guide-2026-2027.ee9ca086555.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Hamber Secondary (Eric Hamber)",
+      "url": "https://media.vsb.bc.ca/media/Default/fgg/hambercoursebooklet2026-2027.d79dc786687.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "John Oliver Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/2027-2028-jo-course-planning-guide.020b9a94766.pdf",
+      "verified": true
+    },
+    {
+      "school": "Killarney Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/cp-guide-2026-27.3b306c86232.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "King George Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/fgg/course-planning-guide-2026-2027.15241a86260.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Kitsilano Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/2026-2027-course-planning-guide-final.7d22b786214.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Magee Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/fgg/28-jan-2026-magee-course-planning-guide-2026-2027.7f73f086910.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Point Grey Secondary (stəywəte:n̓ Point Grey)",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/2026-2027-course-planning-guide.02664d86330.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Prince of Wales Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/pw-course-planning-guide-2026-2027.4d472a86676.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Templeton Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/frf/templeton-course-planning-guide-2026-27.45857c87244.pdf",
+      "verified": true,
+      "year": "2026-27"
+    },
+    {
+      "school": "Tupper Secondary (Sir Charles Tupper)",
+      "url": "https://media.vsb.bc.ca/media/Default/frf/course-planning-book-2027-2028.cf1f3894817.pdf",
+      "verified": true,
+      "year": "2027-2028"
+    },
+    {
+      "school": "University Hill Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/frf/2026-2027-uhill-course-book-final-copy-web-version.c4193486601.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Vancouver Technical Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/frf/2026-2027-van-tech-course-planning-guide.cdba9887297.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "Windermere Secondary",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/windermere-grade-8-12-course-planning-guide-2025-2026.2ab16577974.pdf",
+      "verified": true,
+      "year": "2026-2027"
+    },
+    {
+      "school": "District: VSB Mini School Programs brochure",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/2026-2027_secondary-choice-programs-brochure_final-2.a8052389994.pdf",
+      "verified": true,
+      "year": "September 2027 Grade 8"
+    },
+    {
+      "school": "District: Career Programs How To Apply brochure",
+      "url": "https://media.vsb.bc.ca/media/Default/medialib/how-to-apply.36ab5568004.pdf",
+      "verified": true
+    },
+    {
+      "school": "Britannia Secondary",
+      "url": "https://www.vsb.bc.ca/britannia-secondary/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Byng Secondary (Lord Byng)",
+      "url": "https://www.vsb.bc.ca/lord-byng/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Churchill Secondary (Sir Winston Churchill)",
+      "url": "https://www.vsb.bc.ca/sir-winston-churchill/course-planning",
+      "verified": true
+    },
+    {
+      "school": "David Thompson Secondary",
+      "url": "https://www.vsb.bc.ca/david-thompson/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Gladstone Secondary",
+      "url": "https://www.vsb.bc.ca/gladstone/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Hamber Secondary (Eric Hamber)",
+      "url": "https://www.vsb.bc.ca/eric-hamber/course-planning-2025-2026",
+      "verified": true
+    },
+    {
+      "school": "John Oliver Secondary",
+      "url": "https://www.vsb.bc.ca/john-oliver/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Killarney Secondary",
+      "url": "https://www.vsb.bc.ca/killarney/course-planning",
+      "verified": true
+    },
+    {
+      "school": "King George Secondary",
+      "url": "https://www.vsb.bc.ca/king-george/course-planning-2026-2027",
+      "verified": true
+    },
+    {
+      "school": "Kitsilano Secondary",
+      "url": "https://www.vsb.bc.ca/kitsilano/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Magee Secondary",
+      "url": "https://www.vsb.bc.ca/magee/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Point Grey Secondary (stəywəte:n̓ Point Grey)",
+      "url": "https://www.vsb.bc.ca/point-grey/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Prince of Wales Secondary",
+      "url": "https://www.vsb.bc.ca/prince-wales/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Templeton Secondary",
+      "url": "https://www.vsb.bc.ca/templeton/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Tupper Secondary (Sir Charles Tupper)",
+      "url": "https://www.vsb.bc.ca/sir-charles-tupper/course-planning",
+      "verified": true
+    },
+    {
+      "school": "University Hill Secondary",
+      "url": "https://www.vsb.bc.ca/university-hill/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Vancouver Technical Secondary",
+      "url": "https://www.vsb.bc.ca/vancouver-technical/course-planning",
+      "verified": true
+    },
+    {
+      "school": "Windermere Secondary",
+      "url": "https://www.vsb.bc.ca/windermere/program-planning",
+      "verified": true
+    }
+  ],
+  "blocked_urls": [
+    "https://www.ehchallengestudio.com/",
+    "https://www.idealminischool.ca/",
+    "http://blogs.vsb.bc.ca/jo-minischool/",
+    "https://blogs.vsb.bc.ca/thompson-odyssey/",
+    "https://kgmini.wixsite.com/mysite",
+    "http://pgmini.org/",
+    "http://www.pwminischool.com/",
+    "https://templetonminischool.wixsite.com/templeton/home",
+    "https://www.tupperminischool.ca/",
+    "https://vantechflexhumanities.wordpress.com/",
+    "https://vtsummit.wixsite.com/summit",
+    "https://www.windermereleadership.org",
+    "http://byng2.vsb.bc.ca/byngarts/",
+    "http://pwgold.blogspot.com/",
+    "https://dtcounselling.ca/course-planning/",
+    "http://vln.vsb.bc.ca/ (vlns.ca)",
+    "https://minireg.vsb.bc.ca",
+    "https://www.templetonmusicprogram.com/",
+    "https://admin.esportsdesk.com (VSSAA site)"
+  ],
+  "notes": "All facts from www.vsb.bc.ca pages fetched 2026-12-15. 18 secondary schools confirmed via VSB school directory (DivSeniorHigh entries) and secondary-programs page ('18 secondary schools'). Course-guide PDF URLs (verified:false) were seen linked on the verified school course-planning pages but the PDFs themselves are on media.vsb.bc.ca and were not opened; verified:true entries are the school course-planning web pages. AP: only UHill, Byng, Templeton, Magee, Gladstone, Point Grey have AP info on school pages; UHill (Feb 2024) and Templeton (Feb 2021) pages may be outdated; AP offerings at other schools not found (likely in course guide PDFs). IB: only Britannia and Churchill (district page). No IB Career-related Programme found. French Immersion: Churchill, Kitsilano, Van Tech only; no Programme francophone (CSF) info on VSB. Hamber Mandarin bilingual school-level page not found (district page only). Hamber Fashion Design program page says not accepting applications. Clubs/extracurriculars exist per school (each has /clubs and /athletics pages) but were not fetched. ibo.org and College Board school finders not checked. | Booklet pass (media.vsb.bc.ca PDFs, fetched 2026-12-15): all 18 school booklets plus Mini School brochure and Career Programs How To Apply brochure downloaded and read. Byng Secondary (Lord Byng): AP entry updated from booklet (https://media.vsb.bc.ca/media/Default/medialib/byng-course-planning-guide-2026-2027-january-13.91bd9586452.pdf); previous entry from https://www.vsb.bc.ca/lord-byng/ap-advanced-placement read: \"AP courses/exams: Byng students have typically participated in: AP Computer Science, AP Calculus, AP Studio Art, AP French, AP English. Students pay exam fee.\" Gladstone Secondary: AP entry updated from booklet (https://media.vsb.bc.ca/media/Default/fgg/course-planning-guide-2026-2027.ee9ca086555.pdf); previous entry from https://www.vsb.bc.ca/gladstone/enrichment-programs read: \"Advanced Placement courses: School states it offers some AP courses and supports students pursuing AP independently; specific AP courses not listed on page.\" Magee Secondary: AP entry updated from booklet (https://media.vsb.bc.ca/media/Default/fgg/28-jan-2026-magee-course-planning-guide-2026-2027.7f73f086910.pdf); previous entry from https://www.vsb.bc.ca/magee/ap-psychology-12 read: \"AP Psychology 12: Page exists on school site (content minimal).\" Point Grey Secondary (stəywəte:n̓ Point Grey): AP entry updated from booklet (https://media.vsb.bc.ca/media/Default/medialib/2026-2027-course-planning-guide.02664d86330.pdf); previous entry from https://www.vsb.bc.ca/point-grey/course-planning read: \"AP courses (application required): Course planning page links an AP Course Application Form; specific AP courses not listed on the page.\" Templeton Secondary: AP entry updated from booklet (https://media.vsb.bc.ca/media/Default/frf/templeton-course-planning-guide-2026-27.45857c87244.pdf); previous entry from https://www.vsb.bc.ca/templeton/advanced-placement-courses-at-templeton read: \"AP Calculus AB: Only AP course listed on school AP page (page dated Feb 2021; may be outdated).\" University Hill Secondary: AP entry updated from booklet (https://media.vsb.bc.ca/media/Default/frf/2026-2027-uhill-course-book-final-copy-web-version.c4193486601.pdf); previous entry from https://www.vsb.bc.ca/university-hill/ap-courses read: \"AP courses: AP Microeconomics 12, AP English Literature & Composition 12, AP Calculus AB 12, AP Statistics 12, Pre-AP Life Sciences 11, AP Biology 12, Pre-AP Chemistry 11, AP Chemistry 12, AP Physics 1 Honours 11, AP Physics 2 Honours 12, AP European History 12 / AP Human Geography 12 (alternating years). Supplemental AP application required. Page dated Feb 2024.\" Van Tech: existing 'District AP exam-only site' entry retyped AP->Other (it is the district exam location, not a school AP course list); booklet AP course list added as the school's AP entry. Churchill: 2026-2027 Course Selection Guide also lists IB Dance 11/12 (IDSL-11/IDSL-12) and IB Film/Dance/Art certificate options for non-IB students; not in IB entry details from web page. Booklet notes: Windermere PDF URL says 2025-2026 but the booklet cover states 2026-2027. John Oliver PDF URL says 2027-2028 but the booklet lists administration/counsellors for 2026-2027 (no year on cover), so no year recorded. David Thompson and Tupper booklets are for 2027-2028. Byng: booklet has no standalone AP English course; English Studies 12 AP Preparation prepares for the AP English Literature and Composition exam (web page said 'AP English'). AP Studio Art appears as AP Drawing/Design portfolio option in Honours Art 11/12. Templeton: booklet 2026-27 confirms Advanced Placement Calculus 12 AB is the only AP course (matches Feb 2021 web page).",
+  "retrieved": "2026-12-15"
+}

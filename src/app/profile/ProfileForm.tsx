@@ -46,13 +46,13 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
   const saving = state === "saving";
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-[#E6E8EB] p-6 mb-5">
-      <h2 className="text-sm font-semibold text-[#1A1D21] uppercase tracking-wide mb-5">
+    <div className="bg-paper-pure rounded-xl shadow-sm border border-line p-6 mb-5">
+      <h2 className="font-display text-[20px] font-semibold text-ink mb-5">
         About you
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="profile-role" className="block text-xs font-semibold text-[#9AA0A6] uppercase tracking-wide mb-1.5">
+          <label htmlFor="profile-role" className="block text-sm font-medium text-ink-soft mb-1.5">
             Role
           </label>
           <select
@@ -60,7 +60,7 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
             value={role}
             onChange={(e) => setRole(e.target.value as ProfileRole | "")}
             disabled={saving}
-            className="w-full border border-[#E6E8EB] rounded-lg px-3 py-2 text-sm text-[#1A1D21] bg-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full border border-line rounded-lg px-3 py-2 text-sm text-ink bg-paper-pure disabled:cursor-not-allowed disabled:opacity-60"
           >
             <option value="">Select a role</option>
             {PROFILE_ROLES.map((r) => (
@@ -72,12 +72,12 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#9AA0A6] uppercase tracking-wide mb-1.5">
+          <label className="block text-sm font-medium text-ink-soft mb-1.5">
             Grade interest
           </label>
           <div className="flex gap-3 pt-2">
             {VALID_GRADES.map((g) => (
-              <label key={g} className="flex items-center gap-1.5 text-sm text-[#1A1D21]">
+              <label key={g} className="flex items-center gap-1.5 text-sm text-ink">
                 <input
                   type="checkbox"
                   checked={gradeInterest.includes(g)}
@@ -91,7 +91,7 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
         </div>
 
         <div>
-          <label htmlFor="profile-school" className="block text-xs font-semibold text-[#9AA0A6] uppercase tracking-wide mb-1.5">
+          <label htmlFor="profile-school" className="block text-sm font-medium text-ink-soft mb-1.5">
             School
           </label>
           <input
@@ -101,12 +101,12 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
             onChange={(e) => setSchool(e.target.value)}
             disabled={saving}
             placeholder="e.g. Burnaby North Secondary"
-            className="w-full border border-[#E6E8EB] rounded-lg px-3 py-2 text-sm text-[#1A1D21] placeholder-[#C4C9D0] bg-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full border border-line rounded-lg px-3 py-2 text-sm text-ink placeholder:text-ink-faint bg-paper-pure disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
 
         <div>
-          <label htmlFor="profile-district" className="block text-xs font-semibold text-[#9AA0A6] uppercase tracking-wide mb-1.5">
+          <label htmlFor="profile-district" className="block text-sm font-medium text-ink-soft mb-1.5">
             District
           </label>
           <input
@@ -116,7 +116,7 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
             onChange={(e) => setDistrict(e.target.value)}
             disabled={saving}
             placeholder="e.g. SD 41 Burnaby"
-            className="w-full border border-[#E6E8EB] rounded-lg px-3 py-2 text-sm text-[#1A1D21] placeholder-[#C4C9D0] bg-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full border border-line rounded-lg px-3 py-2 text-sm text-ink placeholder:text-ink-faint bg-paper-pure disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
       </div>
@@ -125,12 +125,12 @@ export default function ProfileForm({ initialProfile }: { initialProfile: Profil
         <button
           onClick={handleSave}
           disabled={saving}
-          className="text-sm font-medium text-white bg-[#1A1D21] rounded-lg px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="text-sm font-medium text-paper bg-ink rounded-lg px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {saving ? "Saving…" : "Save"}
         </button>
-        {state === "success" && <span className="text-sm text-emerald-600 font-medium">Saved</span>}
-        {state === "error" && error && <span className="text-sm text-red-600">{error}</span>}
+        {state === "success" && <span className="text-sm text-ink font-medium">Saved</span>}
+        {state === "error" && error && <span className="text-sm text-accent">{error}</span>}
       </div>
     </div>
   );

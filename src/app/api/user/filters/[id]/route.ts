@@ -16,6 +16,8 @@ function isValidFilters(v: unknown): v is Filters {
   if (typeof v !== "object" || v === null) return false;
   const f = v as Record<string, unknown>;
   if (typeof f.query !== "string") return false;
+  // Added later, so pages opened before then do not send it.
+  if (f.requirements !== undefined && !(Array.isArray(f.requirements) && f.requirements.every((x) => typeof x === "string"))) return false;
   return STRING_ARRAY_KEYS.every(
     (key) => Array.isArray(f[key]) && (f[key] as unknown[]).every((x) => typeof x === "string")
   );

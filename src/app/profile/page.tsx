@@ -36,12 +36,12 @@ export default async function ProfilePage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-3rem)] bg-[var(--background)]">
+    <div className="min-h-[calc(100vh-3rem)] bg-paper">
       <div className="max-w-[880px] mx-auto px-4 py-8 sm:py-12">
 
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-[#6B7075] hover:text-[#1A1D21] transition-colors mb-6"
+          className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink transition-colors mb-6"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -50,17 +50,17 @@ export default async function ProfilePage() {
         </Link>
 
         <div className="mb-8">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1A1D21]">
+          <h1 className="text-3xl sm:text-4xl font-display font-semibold tracking-tight text-ink">
             Profile
           </h1>
-          <p className="text-base text-[#6B7075] mt-2">{userEmail}</p>
+          <p className="text-base text-ink-soft mt-2">{userEmail}</p>
         </div>
 
         <ProfileForm initialProfile={profile} />
 
         {/* Saved filter sets */}
-        <div className="bg-white rounded-xl shadow-sm border border-[#E6E8EB] p-6">
-          <h2 className="text-sm font-semibold text-[#1A1D21] uppercase tracking-wide mb-5">
+        <div className="bg-paper-pure rounded-xl shadow-sm border border-line p-6">
+          <h2 className="font-display text-[20px] font-semibold text-ink mb-5">
             Saved filters
           </h2>
           <SavedFiltersList initialSets={savedSets} />

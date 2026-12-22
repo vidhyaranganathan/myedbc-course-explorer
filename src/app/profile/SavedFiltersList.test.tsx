@@ -3,7 +3,7 @@ import { render, screen, fireEvent, cleanup, within } from "@testing-library/rea
 import SavedFiltersList from "./SavedFiltersList";
 import type { SavedFilterSet } from "@/lib/user-types";
 
-const FILTERS = { query: "", grades: [], categories: [], languages: [], subjects: [], credits: [] };
+const FILTERS = { query: "", grades: [], categories: [], languages: [], subjects: [], credits: [], requirements: [] };
 
 function set(overrides: Partial<SavedFilterSet> = {}): SavedFilterSet {
   return {
