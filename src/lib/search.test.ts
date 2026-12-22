@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { filterCourses, getFilterOptions, filtersEqual, emptyFilters, type Filters } from "./search";
+import {
+  filterCourses, getFilterOptions, filtersEqual, emptyFilters, sortCourses, highlightParts,
+  filtersFromParams, filtersToParams, sortFromParams, type Filters,
+} from "./search";
 
 interface TestCourse {
   code: string;
@@ -227,5 +230,66 @@ describe("filtersEqual", () => {
     const a: Filters = { ...emptyFilters, subjects: ["Mathematics"] };
     const b: Filters = { ...emptyFilters, subjects: ["Sciences"] };
     expect(filtersEqual(a, b)).toBe(false);
+  });
+});
+
+describe("multi-word search", () => {
+  const codes = (query: string) => filterCourses(courses, { ...emptyFilters, query }).map((c) => c.code);
+
+  it("matches words separately, so a short form plus a grade works", () => {
+    expect(codes("math 10")).toEqual(["MA10"]);
+    expect(codes("grade 10 math")).toEqual(["MA10"]);
+    expect(codes("arts english")).toEqual(["EN10"]);
+  });
+
+  it("requires every word to match", () => {
+    expect(codes("math 12")).toEqual([]);
+  });
+
+  it("ignores accents and stray spaces", () => {
+    expect(codes("  francais ")).toEqual(["FR10"]);
+    expect(codes("   ")).toHaveLength(courses.length);
+  });
+});
+
+describe("sortCourses", () => {
+  it("puts title matches ahead of subject-only matches", () => {
+    const base = courses[0];
+    const list = [
+      { ...base, code: "A1", title: "Calculus 12", subject: "Physics" },
+      { ...base, code: "A2", title: "Applied Physics 12", subject: "Physics" },
+      { ...base, code: "A3", title: "Physics 11", subject: "Physics" },
+    ];
+    expect(sortCourses(list, "best", "physics").map((c) => c.code)).toEqual(["A3", "A2", "A1"]);
+  });
+
+  it("sorts numbers naturally and does not mutate its input", () => {
+    const list = ["Art 10", "Art 9"].map((title) => ({ ...courses[0], title }));
+    expect(sortCourses(list, "title").map((c) => c.title)).toEqual(["Art 9", "Art 10"]);
+    expect(list[0].title).toBe("Art 10");
+  });
+});
+
+describe("highlightParts", () => {
+  it("marks matches in the original, accented text", () => {
+    expect(highlightParts("Le Français 10", "francais")).toEqual([
+      { text: "Le ", match: false },
+      { text: "Français", match: true },
+      { text: " 10", match: false },
+    ]);
+  });
+});
+
+describe("URL params", () => {
+  it("round-trips filters and sort", () => {
+    const f: Filters = { query: "math", grades: ["10", "11"], categories: ["Ministry"], languages: ["French"], subjects: ["Arts, Design & More"], credits: ["4"] };
+    const params = new URLSearchParams(filtersToParams(f, "grade").toString());
+    expect(filtersFromParams(params)).toEqual(f);
+    expect(sortFromParams(params)).toBe("grade");
+  });
+
+  it("keeps unrelated params and ignores an unknown sort", () => {
+    expect(filtersToParams(emptyFilters, "best", new URLSearchParams("ref=x&q=old")).toString()).toBe("ref=x");
+    expect(sortFromParams(new URLSearchParams("sort=bogus"))).toBe("best");
   });
 });

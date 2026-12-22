@@ -24,8 +24,9 @@ myedbc-course-explorer/
 │   │   ├── page.tsx       # Search page (single page app)
 │   │   ├── globals.css    # Tailwind + base styles + animations
 │   │   └── api/courses/   # DB gateway: GET (list), POST (gated upsert)
+│   ├── components/courses/ # Search page parts: CourseCard, FilterPanel, SaveFiltersButton
 │   └── lib/
-│       ├── search.ts          # In-memory filtering logic (generic)
+│       ├── search.ts          # In-memory filtering, sorting, highlighting, URL params (generic)
 │       ├── supabase-server.ts # Server-only Supabase client (service_role key)
 │       ├── courses-mapper.ts  # Maps DB snake_case rows ↔ API camelCase shapes
 │       └── types.ts           # Course / CourseDetail type definitions

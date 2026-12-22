@@ -17,14 +17,16 @@ export default async function Header() {
   const user = await getSessionUser();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-2.5">
+        {/* Full page load on purpose: it resets the search when already on the home page. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="flex items-center gap-2.5">
           <Mark />
           <span className="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink">
             BC Course Finder
           </span>
-        </Link>
+        </a>
 
         <div className="flex items-center gap-2.5 text-sm">
           {user ? (

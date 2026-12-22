@@ -55,6 +55,7 @@ async function renderLoaded() {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  window.history.replaceState(null, "", "/");
 });
 
 afterEach(() => {
@@ -65,7 +66,7 @@ describe("Home page — loading & data from API", () => {
   it("renders the page title immediately", () => {
     installFetch();
     render(<Home />);
-    expect(screen.getByText("BC Course Finder")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Find your BC high school courses");
   });
 
   it("shows a loading state before data arrives", () => {
@@ -95,11 +96,6 @@ describe("Home page — loading & data from API", () => {
 });
 
 describe("Home page — glossary", () => {
-  it("renders the glossary accordion header on initial load", async () => {
-    await renderLoaded();
-    expect(screen.getByText("Course categories & credits guide")).toBeInTheDocument();
-  });
-
   it("glossary content is collapsed by default", async () => {
     await renderLoaded();
     expect(screen.queryByText("Locally Developed")).not.toBeInTheDocument();
@@ -107,7 +103,7 @@ describe("Home page — glossary", () => {
 
   it("expands and collapses the glossary on toggle", async () => {
     await renderLoaded();
-    const toggle = screen.getByRole("button", { name: /course categories/i });
+    const toggle = screen.getByRole("button", { name: "What do these mean?" });
     fireEvent.click(toggle);
     expect(screen.getByText("Locally Developed")).toBeInTheDocument();
     fireEvent.click(toggle);
@@ -118,10 +114,10 @@ describe("Home page — glossary", () => {
 describe("Home page — filtering", () => {
   it("filters by search query", async () => {
     await renderLoaded();
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "mathematics" },
     });
-    expect(screen.getByText("Mathematics 10")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Mathematics 10" })).toBeInTheDocument();
     expect(screen.queryByText("English Language Arts 10")).not.toBeInTheDocument();
     expect(screen.getByText("1 of 5 courses")).toBeInTheDocument();
   });
@@ -169,7 +165,7 @@ describe("Home page — filtering", () => {
   it("shows and clears filters", async () => {
     await renderLoaded();
     expect(screen.queryByText("Clear all filters")).not.toBeInTheDocument();
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     expect(screen.getByText("Clear all filters")).toBeInTheDocument();
@@ -179,7 +175,7 @@ describe("Home page — filtering", () => {
 
   it("shows no results message when nothing matches", async () => {
     await renderLoaded();
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "xyznonexistent" },
     });
     expect(screen.getByText("No courses match your filters")).toBeInTheDocument();
@@ -236,13 +232,87 @@ describe("Home page — filtering", () => {
   });
 });
 
+describe("Home page: active filters, sorting and URL", () => {
+  it("removes one filter from its chip and leaves the others", async () => {
+    await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: "Grade 10" }));
+    fireEvent.click(screen.getByRole("button", { name: "French" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove French filter" }));
+    expect(screen.getByText("3 of 5 courses")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Grade 10" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("keeps a selected grade visible when nothing matches it any more", async () => {
+    await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: "Grade 12" }));
+    fireEvent.change(screen.getByLabelText("Search courses"), { target: { value: "science" } });
+    expect(screen.getByText("No courses match your filters")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Grade 12" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("clears only the search text from the search box", async () => {
+    await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: "Grade 10" }));
+    fireEvent.change(screen.getByLabelText("Search courses"), { target: { value: "math" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(screen.getByText("3 of 5 courses")).toBeInTheDocument();
+  });
+
+  it("sorts by title by default and by code on request", async () => {
+    await renderLoaded();
+    const titles = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(titles()[0]).toBe("Business Education 12");
+    expect(titles()[4]).toBe("Science 11");
+    fireEvent.change(screen.getByLabelText("Sort by"), { target: { value: "grade" } });
+    expect(titles()[4]).toBe("Business Education 12");
+  });
+
+  it("restores filters and sort from the URL", async () => {
+    window.history.replaceState(null, "", "/?q=math&grade=10&sort=code");
+    installFetch();
+    render(<Home />);
+    expect(await screen.findByText("1 of 5 courses")).toBeInTheDocument();
+    expect(screen.getByLabelText("Search courses")).toHaveValue("math");
+    expect(screen.getByLabelText("Sort by")).toHaveValue("code");
+  });
+
+  it("writes filters to the URL", async () => {
+    await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: "Grade 11" }));
+    await waitFor(() => expect(window.location.search).toBe("?grade=11"));
+    fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it("does not let a default saved set override a shared link", async () => {
+    window.history.replaceState(null, "", "/?grade=12");
+    installFetch((url) => {
+      if (url === "/api/courses") return okJson(LIST);
+      if (url === "/api/auth/me") return okJson({ isSignedIn: true });
+      return okJson(SAVED_SETS);
+    });
+    render(<Home />);
+    await screen.findByText("Business Education 12");
+    fireEvent.click(await screen.findByRole("button", { name: /save filters/i }));
+    expect(screen.getByRole("button", { name: "Grade 12" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByText("Science 11")).not.toBeInTheDocument();
+  });
+
+  it("loads the set named in ?loadFilterSet and then drops the param", async () => {
+    window.history.replaceState(null, "", "/?loadFilterSet=set-1");
+    await renderLoggedIn(SAVED_SETS);
+    expect(await screen.findByText("Viewing: My Grade 11 Set")).toBeInTheDocument();
+    await waitFor(() => expect(window.location.search).toBe("?grade=11"));
+  });
+});
+
 describe("Home page — faceted counts", () => {
   it("subject dropdown only shows subjects matching the active grade filter", async () => {
     await renderLoaded();
     // With Grade 10 selected, Sciences (grade 11) and Business (grade 12) should not appear
     fireEvent.click(screen.getByRole("button", { name: "Grade 10" }));
     fireEvent.click(screen.getByRole("button", { name: /all subjects/i }));
-    const listbox = screen.getByRole("listbox", { name: /subject/i });
+    const listbox = screen.getByRole("group", { name: "Subject options" });
     expect(within(listbox).getByText("Mathematics")).toBeInTheDocument();
     expect(within(listbox).getByText("English Language Arts")).toBeInTheDocument();
     expect(within(listbox).queryByText("Sciences")).not.toBeInTheDocument();
@@ -292,13 +362,13 @@ describe("Home page — pagination", () => {
     expect(screen.getByText("Course 55")).toBeInTheDocument();
     // Applying a filter resets pagination — all 55 are Mathematics, so results stay
     // but the page counter resets; re-filtering to a non-matching query collapses the list
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "Course 1" },
     });
     // Only courses matching "Course 1" show (Course 1, Course 10-19) — well under PAGE_SIZE
     expect(screen.queryByRole("button", { name: /show more/i })).not.toBeInTheDocument();
     // Clearing the query should show page 1 again (50 courses), not all 55
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "" },
     });
     expect(screen.getByText("Course 50")).toBeInTheDocument();
@@ -311,7 +381,7 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   it("expands to show the course's own fields", async () => {
     await renderLoaded();
     const card = screen.getByText("Science 11").closest("article")!;
-    fireEvent.click(within(card).getByRole("button", { name: "Toggle details" }));
+    fireEvent.click(within(card).getByRole("button", { name: /toggle details/i }));
     expect(within(card).getByText("Sub-category")).toBeInTheDocument();
     expect(within(card).getByText("Life Sciences")).toBeInTheDocument();
     expect(within(card).getByText("Subject")).toBeInTheDocument();
@@ -320,7 +390,7 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   it("does NOT fetch course detail on expand", async () => {
     const fetchFn = await renderLoaded();
     const card = screen.getByText("Mathematics 10").closest("article")!;
-    fireEvent.click(within(card).getByRole("button", { name: "Toggle details" }));
+    fireEvent.click(within(card).getByRole("button", { name: /toggle details/i }));
     const detailCalls = fetchFn.mock.calls.filter((c) => !(["/api/courses", "/api/auth/me"] as string[]).includes(String(c[0])));
     expect(detailCalls).toHaveLength(0);
   });
@@ -328,7 +398,7 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   it("collapses on a second click", async () => {
     await renderLoaded();
     const card = screen.getByText("Mathematics 10").closest("article")!;
-    const button = within(card).getByRole("button", { name: "Toggle details" });
+    const button = within(card).getByRole("button", { name: /toggle details/i });
     fireEvent.click(button);
     expect(within(card).getByText("Language")).toBeInTheDocument();
     fireEvent.click(button);
@@ -338,7 +408,7 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   it("hides Detail fields with null values", async () => {
     await renderLoaded();
     const card = screen.getByText("Business Education 12").closest("article")!;
-    fireEvent.click(within(card).getByRole("button", { name: "Toggle details" }));
+    fireEvent.click(within(card).getByRole("button", { name: /toggle details/i }));
     expect(within(card).queryByText("Sub-category")).not.toBeInTheDocument();
     expect(within(card).queryByText("Grad requirement")).not.toBeInTheDocument();
   });
@@ -346,7 +416,7 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   it("shows published description when non-empty", async () => {
     await renderLoaded();
     const card = screen.getByText("English Language Arts 10").closest("article")!;
-    fireEvent.click(within(card).getByRole("button", { name: "Toggle details" }));
+    fireEvent.click(within(card).getByRole("button", { name: /toggle details/i }));
     expect(within(card).getByText("Published description")).toBeInTheDocument();
     expect(within(card).getByText("Core literacy course.")).toBeInTheDocument();
   });
@@ -354,7 +424,7 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   it("hides published description section when empty", async () => {
     await renderLoaded();
     const card = screen.getByText("Mathematics 10").closest("article")!;
-    fireEvent.click(within(card).getByRole("button", { name: "Toggle details" }));
+    fireEvent.click(within(card).getByRole("button", { name: /toggle details/i }));
     expect(within(card).queryByText("Published description")).not.toBeInTheDocument();
   });
 });
@@ -396,7 +466,7 @@ async function renderLoggedIn(sets: SavedFilterSet[] = []) {
 describe("Home page — save filters (logged in)", () => {
   it("shows a login prompt instead of Save filters when logged out", async () => {
     await renderLoaded();
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     expect(screen.getByRole("link", { name: /save filters/i })).toHaveAttribute("href", "/login");
@@ -404,7 +474,7 @@ describe("Home page — save filters (logged in)", () => {
 
   it("shows an active Save filters button when logged in", async () => {
     await renderLoggedIn();
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     expect(screen.getByRole("button", { name: /save filters/i })).toBeInTheDocument();
@@ -412,7 +482,7 @@ describe("Home page — save filters (logged in)", () => {
 
   it("opens the popover, enters a name, and saves a new filter set", async () => {
     const fetchFn = await renderLoggedIn();
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     fireEvent.click(screen.getByRole("button", { name: /save filters/i }));
@@ -442,7 +512,7 @@ describe("Home page — save filters (logged in)", () => {
     });
     render(<Home />);
     await screen.findByText("Mathematics 10");
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     fireEvent.click(screen.getByRole("button", { name: /save filters/i }));
@@ -491,7 +561,7 @@ describe("Home page — active filter set indicator", () => {
     await renderLoggedIn(SAVED_SETS);
     await screen.findByText("Science 11");
     fireEvent.click(screen.getByRole("button", { name: /clear all filters/i }));
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     expect(screen.queryByText(/^Viewing:/)).not.toBeInTheDocument();
@@ -580,7 +650,7 @@ describe("Home page — duplicate filter set on save", () => {
   async function openSaveWithMatchingFilters(newName: string) {
     await renderLoggedIn([MATH_SET]);
     await screen.findByText("Mathematics 10");
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     fireEvent.click(screen.getByRole("button", { name: /save filters/i }));
@@ -608,7 +678,7 @@ describe("Home page — duplicate filter set on save", () => {
     });
     render(<Home />);
     await screen.findByText("Mathematics 10");
-    fireEvent.change(screen.getByPlaceholderText("Search by course title, code, or subject..."), {
+    fireEvent.change(screen.getByLabelText("Search courses"), {
       target: { value: "math" },
     });
     fireEvent.click(screen.getByRole("button", { name: /save filters/i }));
