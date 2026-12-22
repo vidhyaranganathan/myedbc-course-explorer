@@ -1,3 +1,6 @@
+import { creditOptions, formatSubject } from "./display";
+import { requirementsFor } from "./requirements";
+
 export interface Filters {
   query: string;
   grades: string[];
@@ -5,6 +8,8 @@ export interface Filters {
   languages: string[];
   subjects: string[];
   credits: string[];
+  /** Requirement ids, see requirements.ts. */
+  requirements: string[];
 }
 
 export const emptyFilters: Filters = {
@@ -14,6 +19,7 @@ export const emptyFilters: Filters = {
   languages: [],
   subjects: [],
   credits: [],
+  requirements: [],
 };
 
 /** True when two Filters select the same values, ignoring array order. */
@@ -25,7 +31,8 @@ export function filtersEqual(a: Filters, b: Filters): boolean {
     sameSet(a.categories, b.categories) &&
     sameSet(a.languages, b.languages) &&
     sameSet(a.subjects, b.subjects) &&
-    sameSet(a.credits, b.credits)
+    sameSet(a.credits, b.credits) &&
+    sameSet(a.requirements, b.requirements)
   );
 }
 
@@ -37,11 +44,13 @@ interface Searchable {
   category: string;
   language: string;
   subject: string | null;
+  subCategory?: string | null;
+  gradRequirement?: string | null;
 }
 
-/** Lowercases and strips accents, so "francais" finds "Français". */
+/** Drops case, accents, periods and apostrophes, so "francais" finds "Français" and "bc" finds "B.C.". */
 export function normalizeText(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return text.normalize("NFD").replace(/[\p{M}.'’]/gu, "").toLowerCase();
 }
 
 /** Splits a query into the words that must all match. "grade" is implied by the number beside it. */
@@ -58,7 +67,7 @@ function haystackOf(c: Searchable) {
   if (!h) {
     const title = normalizeText(c.title);
     const code = normalizeText(c.code);
-    h = { title, code, all: `${title}\n${code}\n${normalizeText(c.subject ?? "")}` };
+    h = { title, code, all: `${title}\n${code}\n${normalizeText(formatSubject(c.subject ?? ""))}\n${normalizeText(formatSubject(c.subCategory ?? ""))}` };
     haystacks.set(c, h);
   }
   return h;
@@ -69,14 +78,18 @@ export function filterCourses<T extends Searchable>(courses: T[], filters: Filte
 
   return courses.filter((c) => {
     if (tokens.length) {
-      const { all } = haystackOf(c);
-      if (!tokens.every((t) => all.includes(t) || t === c.grade)) return false;
+      const { title, code, all } = haystackOf(c);
+      // Course codes are long numbers, so a short number only counts there as a prefix.
+      const matches = (t: string) =>
+        /^\d{1,2}$/.test(t) ? t === c.grade || title.includes(t) || code.startsWith(t) : all.includes(t);
+      if (!tokens.every(matches)) return false;
     }
     if (filters.grades.length && !filters.grades.includes(c.grade)) return false;
     if (filters.categories.length && !filters.categories.includes(c.category)) return false;
     if (filters.languages.length && !filters.languages.includes(c.language)) return false;
     if (filters.subjects.length && !filters.subjects.includes(c.subject ?? "")) return false;
-    if (filters.credits.length && !filters.credits.includes(c.credits ?? "")) return false;
+    if (filters.credits.length && !creditOptions(c.credits).some((n) => filters.credits.includes(String(n)))) return false;
+    if (filters.requirements.length && !requirementsFor(c.gradRequirement).some((r) => filters.requirements.includes(r.id))) return false;
     return true;
   });
 }
@@ -96,17 +109,38 @@ function matchRank(c: Searchable, phrase: string, tokens: string[]): number {
   return 4;
 }
 
-/** Returns a sorted copy. "best" ranks by query match, and falls back to title order without a query. */
+// Most of the list is external credentials, so standard school courses lead when all else is equal.
+const CATEGORY_ORDER = ["Ministry", "Board Authority Authorized"];
+function categoryRank(c: Searchable): number {
+  const i = CATEGORY_ORDER.indexOf(c.category);
+  return i === -1 ? CATEGORY_ORDER.length : i;
+}
+
+// Many courses exist in both languages ("Mathematics 11", "Mathématiques 11"). A short search matches
+// both, so list the English one first. A French search word still only finds French courses.
+function languageRank(c: Searchable): number {
+  return c.language === "English" ? 0 : 1;
+}
+
+/** Returns a sorted copy. "best" ranks by query match, then standard school courses, then English, then title. */
 export function sortCourses<T extends Searchable>(courses: T[], sort: SortKey, query = ""): T[] {
   const byTitle = (a: T, b: T) => collator.compare(a.title, b.title) || collator.compare(a.code, b.code);
   const tokens = queryTokens(query);
 
   if (sort === "code") return [...courses].sort((a, b) => collator.compare(a.code, b.code) || byTitle(a, b));
   if (sort === "grade") return [...courses].sort((a, b) => collator.compare(a.grade, b.grade) || byTitle(a, b));
-  if (sort === "best" && tokens.length) {
+  if (sort === "best") {
     const phrase = normalizeText(query).trim();
-    const ranks = new Map(courses.map((c) => [c, matchRank(c, phrase, tokens)]));
-    return [...courses].sort((a, b) => ranks.get(a)! - ranks.get(b)! || byTitle(a, b));
+    // Title matches of any kind share a tier, so a school course beats an AP or IB one with the same words.
+    const tier = (c: T) => (tokens.length ? matchRank(c, phrase, tokens) : 0);
+    const keys = new Map(courses.map((c) => {
+      const rank = tier(c);
+      return [c, [rank <= 2 ? 0 : 1, categoryRank(c), languageRank(c), rank]] as const;
+    }));
+    return [...courses].sort((a, b) => {
+      const [x, y] = [keys.get(a)!, keys.get(b)!];
+      return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || x[3] - y[3] || byTitle(a, b);
+    });
   }
   return [...courses].sort(byTitle);
 }
@@ -146,6 +180,7 @@ const PARAM_KEYS = {
   languages: "language",
   subjects: "subject",
   credits: "credits",
+  requirements: "requirement",
 } as const;
 
 /** Reads filters from a URL query string. Values with no matching course simply return no results. */
@@ -158,6 +193,7 @@ export function filtersFromParams(params: URLSearchParams): Filters {
     languages: list(PARAM_KEYS.languages),
     subjects: list(PARAM_KEYS.subjects),
     credits: list(PARAM_KEYS.credits),
+    requirements: list(PARAM_KEYS.requirements),
   };
 }
 
@@ -195,6 +231,7 @@ export function getFilterOptions<T extends Searchable>(courses: T[]) {
     categories: count(courses.map((c) => c.category)),
     languages: count(courses.map((c) => c.language)),
     subjects: count(courses.map((c) => c.subject)),
-    credits: count(courses.map((c) => c.credits)),
+    credits: count(courses.flatMap((c) => creditOptions(c.credits).map(String))),
+    requirements: count(courses.flatMap((c) => requirementsFor(c.gradRequirement).map((r) => r.id))),
   };
 }

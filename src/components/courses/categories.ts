@@ -11,7 +11,7 @@ export const CATEGORY_GLOSSARY = [
     name: "Board Authority Authorized",
     tone: "tone-green",
     description: "Courses approved by local school boards",
-    counts: "Count as electives. Only offered where a board has approved them.",
+    counts: "Count as electives, and some meet the Indigenous-focused requirement. Only offered where a board has approved them.",
   },
   {
     name: "Locally Developed",
@@ -22,8 +22,8 @@ export const CATEGORY_GLOSSARY = [
   {
     name: "External Credential",
     tone: "tone-red",
-    description: "Approved learning done outside school, such as music exams or sport certification",
-    counts: "Your school adds the credit once you show proof that you completed it.",
+    description: "AP, IB, college courses taken in high school, and approved learning outside school such as music exams",
+    counts: "If you did it outside school, show your school the proof to get the credit.",
   },
 ];
 

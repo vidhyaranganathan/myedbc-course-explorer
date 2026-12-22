@@ -164,6 +164,10 @@ mark {
   color: var(--t);
 }
 
+/* Credit progress: finished, and planned but not finished */
+.bg-done { background: var(--green); }
+.bg-planned { background: var(--green-line); }
+
 .tone-dot {
   width: 8px;
   height: 8px;

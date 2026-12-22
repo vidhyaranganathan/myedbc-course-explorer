@@ -56,6 +56,7 @@ async function renderLoaded() {
 beforeEach(() => {
   vi.clearAllMocks();
   window.history.replaceState(null, "", "/");
+  window.localStorage.clear();
 });
 
 afterEach(() => {
@@ -248,6 +249,9 @@ describe("Home page: active filters, sorting and URL", () => {
     fireEvent.change(screen.getByLabelText("Search courses"), { target: { value: "science" } });
     expect(screen.getByText("No courses match your filters")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Grade 12" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Search without filters" }));
+    expect(screen.getByText("1 of 5 courses")).toBeInTheDocument();
+    expect(screen.getByLabelText("Search courses")).toHaveValue("science");
   });
 
   it("clears only the search text from the search box", async () => {
@@ -258,13 +262,12 @@ describe("Home page: active filters, sorting and URL", () => {
     expect(screen.getByText("3 of 5 courses")).toBeInTheDocument();
   });
 
-  it("sorts by title by default and by code on request", async () => {
+  it("puts school courses first by default, and sorts by title on request", async () => {
     await renderLoaded();
     const titles = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(titles()).toEqual(["English Language Arts 10", "Mathematics 10", "Science 11", "Français 10", "Business Education 12"]);
+    fireEvent.change(screen.getByLabelText("Sort by"), { target: { value: "title" } });
     expect(titles()[0]).toBe("Business Education 12");
-    expect(titles()[4]).toBe("Science 11");
-    fireEvent.change(screen.getByLabelText("Sort by"), { target: { value: "grade" } });
-    expect(titles()[4]).toBe("Business Education 12");
   });
 
   it("restores filters and sort from the URL", async () => {
@@ -437,12 +440,26 @@ describe("Home page — expand (courses-only, no detail fetch)", () => {
   });
 });
 
+describe("Home page: add to my credits", () => {
+  it("adds and removes a course without opening the card", async () => {
+    await renderLoaded();
+    fireEvent.click(screen.getByRole("button", { name: "Add Science 11 to my credits" }));
+    expect(screen.getByRole("link", { name: "View my credits" })).toHaveAttribute("href", "/credits");
+    expect(JSON.parse(window.localStorage.getItem("bc-course-finder:plan")!).entries).toMatchObject([
+      { code: "SC11", title: "Science 11", credits: 4, status: "planned" },
+    ]);
+    expect(screen.queryByText("Life Sciences")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Remove Science 11 from my credits" }));
+    expect(screen.queryByRole("link", { name: "View my credits" })).not.toBeInTheDocument();
+  });
+});
+
 const SAVED_SETS = [
   {
     id: "set-1",
     name: "My Grade 11 Set",
     isDefault: true,
-    filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [] },
+    filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [], requirements: [] },
     createdAt: "t1",
     updatedAt: "t1",
   },
@@ -590,7 +607,7 @@ describe("Home page — active filter set indicator", () => {
       id: "set-2",
       name: "My Other Set",
       isDefault: false,
-      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [] },
+      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [], requirements: [] },
       createdAt: "t1",
       updatedAt: "t1",
     };
@@ -605,7 +622,7 @@ describe("Home page — active filter set indicator", () => {
       id: "set-1",
       name: "My Grade 11 Set",
       isDefault: true,
-      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [] },
+      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: [], credits: [], requirements: [] },
       createdAt: "t1",
       updatedAt: "t1",
     };
@@ -613,7 +630,7 @@ describe("Home page — active filter set indicator", () => {
       id: "set-2",
       name: "My Grade 10 Set",
       isDefault: false,
-      filters: { query: "", grades: ["10"], categories: [], languages: [], subjects: [], credits: [] },
+      filters: { query: "", grades: ["10"], categories: [], languages: [], subjects: [], credits: [], requirements: [] },
       createdAt: "t1",
       updatedAt: "t1",
     };
@@ -650,7 +667,7 @@ describe("Home page — duplicate filter set on save", () => {
     id: "m1",
     name: "My Math Set",
     isDefault: false,
-    filters: { query: "math", grades: [], categories: [], languages: [], subjects: [], credits: [] },
+    filters: { query: "math", grades: [], categories: [], languages: [], subjects: [], credits: [], requirements: [] },
     createdAt: "t1",
     updatedAt: "t1",
   };

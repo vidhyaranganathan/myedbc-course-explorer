@@ -19,6 +19,7 @@ const LINKS = {
   requirements: `${GOV}/administration/legislation-policy/public-schools/graduation-requirements`,
   otherLearning: `${GOV}/administration/legislation-policy/public-schools/earning-credit-through-equivalency-challenge-external-credentials-post-secondary-credit-and-independent-directed-studies`,
   baa: `${GOV}/administration/legislation-policy/public-schools/board-authority-authorized-courses`,
+  indigenous: `${GOV}/support/indigenous-focused-graduation-requirements`,
   ap: `${GOV}/support/graduation/getting-credit-to-graduate/advanced-placement`,
 };
 
@@ -31,7 +32,7 @@ const STEPS = [
 
 const COURSE_TYPES = [
   { name: "Ministry", what: "The standard BC courses", counts: "Yes, as required courses or electives" },
-  { name: "Board Authority Authorized", what: "Local courses approved by a school board", counts: "Yes, as electives. Some Grade 11 ones can meet the arts or applied skills requirement" },
+  { name: "Board Authority Authorized", what: "Local courses approved by a school board", counts: "Yes, as electives. Some also meet the Indigenous-focused requirement, or at Grade 11 the arts or applied skills one" },
   { name: "External Credential", what: "Approved learning done outside the normal school curriculum", counts: "Yes. Some count as required courses, others as electives" },
   { name: "Locally Developed", what: "Courses developed by individual schools", counts: "No, not toward the 28 elective credits" },
 ];
@@ -75,9 +76,16 @@ export default function GuidePage() {
             <li>Physical and Health Education 10 (4)</li>
             <li>Arts, or Applied Design, Skills and Technologies (4)</li>
             <li>Career-Life Education and Connections (8)</li>
-            <li>Indigenous-focused course (4)</li>
+            <li>Indigenous-focused course (4, can overlap)</li>
           </ul>
+          <p className="mt-3 pb-1 text-[15px] leading-[1.55] text-ink-soft">
+            This adds up to more than 52 because one course can meet two requirements. For example, English First Peoples 12
+            counts as both Language Arts 12 and Indigenous-focused.
+          </p>
         </details>
+        <Link href="/credits" className="mt-6 inline-flex items-center h-11 rounded-[8px] bg-ink px-5 text-[15px] font-medium text-paper hover:opacity-85 transition-opacity">
+          Track my credits
+        </Link>
       </Section>
 
       <Section title="External credentials" id="external">
@@ -115,7 +123,7 @@ export default function GuidePage() {
       </Section>
 
       <Section title="Which courses count?">
-        <p className="max-w-[70ch] text-[16px] leading-[1.6]">Every course on this site has one of these four labels.</p>
+        <p className="max-w-[70ch] text-[16px] leading-[1.6]">Courses come in four types. Locally Developed courses are not listed on this site. External Credential also covers AP, IB and dual credit courses here.</p>
         <dl className="mt-4 max-w-[960px] border-t border-line">
           {COURSE_TYPES.map((c) => (
             <div key={c.name} className="grid sm:grid-cols-[220px_1fr_1fr] gap-x-6 gap-y-1 border-b border-line py-4 text-[15px] leading-[1.5]">
@@ -148,6 +156,7 @@ export default function GuidePage() {
           <li><SourceLink href={EXTERNAL}>External credentials</SourceLink></li>
           <li><SourceLink href={LINKS.otherLearning}>Earning credits for other learning (policy)</SourceLink></li>
           <li><SourceLink href={LINKS.baa}>Board Authority Authorized courses</SourceLink></li>
+          <li><SourceLink href={LINKS.indigenous}>Indigenous-focused requirement</SourceLink></li>
           <li><SourceLink href={LINKS.ap}>Advanced Placement</SourceLink></li>
           <li><SourceLink href={LINKS.dualCredit}>Dual credit</SourceLink></li>
         </ul>

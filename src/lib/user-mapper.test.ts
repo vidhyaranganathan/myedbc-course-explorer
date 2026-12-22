@@ -29,7 +29,7 @@ describe("toSavedFilterSet", () => {
       id: "abc-123",
       name: "Grade 11 Science",
       is_default: true,
-      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: ["Science"], credits: [] },
+      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: ["Science"], credits: [], requirements: [] },
       created_at: "2026-01-01T00:00:00Z",
       updated_at: "2026-01-02T00:00:00Z",
     };
@@ -37,7 +37,7 @@ describe("toSavedFilterSet", () => {
       id: "abc-123",
       name: "Grade 11 Science",
       isDefault: true,
-      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: ["Science"], credits: [] },
+      filters: { query: "", grades: ["11"], categories: [], languages: [], subjects: ["Science"], credits: [], requirements: [] },
       createdAt: "2026-01-01T00:00:00Z",
       updatedAt: "2026-01-02T00:00:00Z",
     });

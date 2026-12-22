@@ -13,11 +13,24 @@ function Mark() {
   );
 }
 
+const NAV = [
+  { href: "/credits", label: "My credits" },
+  { href: "/guide", label: "How credits work" },
+];
+
+function NavLinks() {
+  return NAV.map((l) => (
+    <Link key={l.href} href={l.href} className="px-2 sm:px-3 py-2.5 text-[15px] font-medium text-ink hover:text-accent transition-colors">
+      {l.label}
+    </Link>
+  ));
+}
+
 export default async function Header() {
   const user = await getSessionUser();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="sm:sticky top-0 z-40 border-b border-line bg-paper print:hidden">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-6">
         {/* Full page load on purpose: it resets the search when already on the home page. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -29,10 +42,7 @@ export default async function Header() {
         </a>
 
         <div className="flex items-center gap-2.5 text-sm">
-          {/* On phones this link lives under the home page heading and in the footer. */}
-          <Link href="/guide" className="hidden sm:block mr-2 px-2 py-2 text-[15px] font-medium text-ink link-ink">
-            How credits work
-          </Link>
+          <nav aria-label="Main" className="hidden sm:flex mr-2"><NavLinks /></nav>
           {user ? (
             <>
               <a
@@ -61,6 +71,8 @@ export default async function Header() {
           )}
         </div>
       </div>
+      {/* Phones do not have room beside the logo, so the links get their own row. */}
+      <nav aria-label="Main" className="sm:hidden flex border-t border-line px-3"><NavLinks /></nav>
     </header>
   );
 }

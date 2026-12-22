@@ -4,6 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import type { CourseListItem } from "@/lib/types";
 import { highlightParts } from "@/lib/search";
+import { formatCredits, formatSubject } from "@/lib/display";
+import { describeRequirement } from "@/lib/requirements";
+import { courseEntryId, entryFromCourse } from "@/lib/plan";
+import { updatePlan, usePlan } from "@/lib/use-plan";
 import { categoryInfo, categoryTone } from "./categories";
 
 export default function CourseCard({
@@ -36,8 +40,8 @@ export default function CourseCard({
           </h3>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-ink-soft">
             <span className="font-mono text-[13px] text-accent"><Highlighted text={course.code} query={query} /></span>
-            {course.credits && <span>{course.credits} {course.credits === "1" ? "credit" : "credits"}</span>}
-            {course.subject && <span>{course.subject}</span>}
+            {course.credits && <span>{formatCredits(course.credits)}</span>}
+            {course.subject && <span>{formatSubject(course.subject)}</span>}
             <span className={`${categoryTone(course.category)} inline-flex items-center gap-1.5`}>
               <span className="tone-dot" aria-hidden="true" />
               {course.category}
@@ -47,11 +51,18 @@ export default function CourseCard({
           {!expanded && description && (
             <p className="mt-2.5 text-[14.5px] leading-[1.55] text-ink-soft line-clamp-2 max-w-[75ch]">{description}</p>
           )}
-          {!expanded && course.gradRequirement && (
-            <p className="mt-2.5 inline-block tone-green chip-tone rounded-[4px] px-2 py-0.5 text-[13px] font-medium">
-              Grad requirement: {course.gradRequirement}
-            </p>
-          )}
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <AddToCredits course={course} />
+            {course.gradRequirement && (
+              course.gradRequirement === "Elective" ? (
+                <span className="text-[13.5px] text-ink-soft">Counts as an elective</span>
+              ) : (
+                <span className="tone-green chip-tone rounded-[4px] px-2 py-0.5 text-[13.5px] font-medium">
+                  Counts toward {describeRequirement(course.gradRequirement)}
+                </span>
+              )
+            )}
+          </div>
         </div>
 
         <button
@@ -78,10 +89,10 @@ export default function CourseCard({
           )}
 
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 border-t border-line pt-5">
-            <DetailField label="Subject" value={course.subject} />
-            <DetailField label="Sub-category" value={course.subCategory} />
+            <DetailField label="Subject" value={course.subject && formatSubject(course.subject)} />
+            <DetailField label="Sub-category" value={course.subCategory && formatSubject(course.subCategory)} />
             <DetailField label="Language" value={course.language} />
-            <DetailField label="Grad requirement" value={course.gradRequirement} />
+            <DetailField label="Grad requirement" value={describeRequirement(course.gradRequirement)} />
           </dl>
 
           {info && (
@@ -97,6 +108,32 @@ export default function CourseCard({
         </div>
       )}
     </article>
+  );
+}
+
+function AddToCredits({ course }: { course: CourseListItem }) {
+  const { plan } = usePlan();
+  const id = courseEntryId(course);
+  const added = plan.entries.some((e) => e.id === id);
+
+  return (
+    <span className="inline-flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
+      <button
+        onClick={() =>
+          updatePlan((p) => ({
+            ...p,
+            entries: added ? p.entries.filter((e) => e.id !== id) : [...p.entries, entryFromCourse(course)],
+          }))
+        }
+        aria-label={`${added ? "Remove" : "Add"} ${course.title} ${added ? "from" : "to"} my credits`}
+        className={`h-9 px-3 rounded-[6px] border text-[14px] font-medium transition-colors ${
+          added ? "border-ink bg-ink text-paper" : "border-line bg-paper-pure text-ink hover:border-ink-faint"
+        }`}
+      >
+        {added ? "Added" : "Add to my credits"}
+      </button>
+      {added && <Link href="/credits" className="text-[14px] text-ink link-ink">View my credits</Link>}
+    </span>
   );
 }
 
@@ -122,7 +159,7 @@ function CopyBar({ course }: { course: CourseListItem }) {
     course.code,
     course.title,
     `Grade ${course.grade}`,
-    course.credits ? `${course.credits} credits` : null,
+    formatCredits(course.credits),
     course.category,
   ].filter(Boolean).join(" · ");
 

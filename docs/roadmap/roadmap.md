@@ -14,7 +14,7 @@ BC Course Finder is a functional single-page app with search and filtering acros
 | R-002 | Course comparison | Select multiple courses to compare side-by-side | Unassigned | Planned |
 | R-003 | Improved search | Partly done (2026-12-22): words match separately ("math 11"), accents are ignored, matches are highlighted and ranked. Remaining: typo-tolerant (fuzzy) matching | Unassigned | In progress |
 | R-011 | Fill missing course descriptions | ~951 of 5,569 courses have no `publishedDescription` (mostly French-language and newer courses). Scrape from BC curriculum website or use browser-based search to retrieve descriptions for the remaining courses | Unassigned | Planned |
-| R-004 | Graduation planning | For each grad requirement (e.g. Language Arts 12, Career-Life Connections), list the courses that satisfy it, using the existing `gradRequirement` field. Answers "what do I need to graduate?" — the question the removed course map didn't | Unassigned | Planned |
+| R-004 | Graduation planning | Done (2026-12-22): "My credits" page (`/credits`) tracks done and planned courses against every 2023 requirement, and the finder has a "Counts toward" filter by requirement. The list is stored in the browser only (ADR-011). Remaining idea: sync it to signed-in accounts | Unassigned | Done |
 
 ## Medium-Term
 

@@ -15,6 +15,8 @@ import {
   type Filters,
   type SortKey,
 } from "@/lib/search";
+import { formatSubject, formatTitle } from "@/lib/display";
+import { requirementLabel } from "@/lib/requirements";
 import type { SavedFilterSet } from "@/lib/user-types";
 import CourseCard from "@/components/courses/CourseCard";
 import FilterPanel, { type FilterKey } from "@/components/courses/FilterPanel";
@@ -23,11 +25,13 @@ import SaveFiltersButton from "@/components/courses/SaveFiltersButton";
 const PAGE_SIZE = 50;
 const URL_SYNC_DELAY_MS = 250;
 
-const FILTER_KEYS: FilterKey[] = ["grades", "subjects", "categories", "languages", "credits"];
+const FILTER_KEYS: FilterKey[] = ["requirements", "grades", "subjects", "categories", "languages", "credits"];
 
 function chipLabel(key: FilterKey, value: string): string {
   if (key === "grades") return `Grade ${value}`;
   if (key === "credits") return `${value} ${value === "1" ? "credit" : "credits"}`;
+  if (key === "subjects") return formatSubject(value);
+  if (key === "requirements") return requirementLabel(value);
   return value;
 }
 
@@ -82,7 +86,7 @@ export default function Home() {
         const fromUrl = filtersFromParams(params);
         if (!filtersEqual(fromUrl, emptyFilters)) setFilters(fromUrl);
         setSort(sortFromParams(params));
-        setCourses(data);
+        setCourses(data.map((c) => ({ ...c, title: formatTitle(c) })));
       })
       .catch((e: Error) => {
         if (!cancelled) setLoadError(e.message);
@@ -136,6 +140,7 @@ export default function Home() {
       languages: facet("languages"),
       subjects: facet("subjects"),
       credits: facet("credits"),
+      requirements: facet("requirements"),
     };
   }, [courses, filters]);
   const results = useMemo(
@@ -205,7 +210,7 @@ export default function Home() {
       </header>
 
       {/* Search stays in reach while scrolling, just under the site header. */}
-      <div className="sticky top-16 z-30 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 mt-3 sm:mt-4 py-3 bg-paper flex gap-2">
+      <div className="sticky top-0 sm:top-16 z-30 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 mt-3 sm:mt-4 py-3 bg-paper flex gap-2">
         <div className="relative flex-1 min-w-0">
           <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-ink-soft pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -254,7 +259,7 @@ export default function Home() {
         </button>
       </div>
 
-      <section ref={resultsRef} className="mt-3 sm:mt-5 scroll-mt-[150px] lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+      <section ref={resultsRef} className="mt-3 sm:mt-5 scroll-mt-[84px] sm:scroll-mt-[150px] lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-10 lg:items-start">
         <aside
           id="filter-panel"
           aria-label="Filters"
@@ -387,9 +392,17 @@ export default function Home() {
                   <p className="text-[15px] text-ink-soft mt-2">
                     {activeChips.length > 0 ? "Remove a filter above, or try fewer words." : "Check the spelling, or try fewer words."}
                   </p>
-                  <button onClick={reset} className="mt-4 text-[15px] text-accent hover:text-accent-dark font-medium link-ink">
-                    Clear filters
-                  </button>
+                  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px] font-medium">
+                    {filters.query.trim() !== "" && activeChips.length > 0 && (
+                      <button
+                        onClick={() => updateFilters((f) => ({ ...emptyFilters, query: f.query }))}
+                        className="text-accent hover:text-accent-dark link-ink"
+                      >
+                        Search without filters
+                      </button>
+                    )}
+                    <button onClick={reset} className="text-accent hover:text-accent-dark link-ink">Clear filters</button>
+                  </div>
                 </div>
               )}
             </>

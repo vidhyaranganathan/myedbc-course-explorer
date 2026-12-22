@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { Filters } from "@/lib/search";
+import { formatSubject } from "@/lib/display";
+import { REQUIREMENTS, requirementLabel } from "@/lib/requirements";
 import { CATEGORY_GLOSSARY, categoryTone } from "./categories";
 
 export type FilterKey = keyof Omit<Filters, "query">;
@@ -37,6 +39,11 @@ export default function FilterPanel({
     : languages.filter((l, i) => i < LANGUAGE_PREVIEW || filters.languages.includes(l.value));
   const credits = withSelected(options.credits, filters.credits).sort((a, b) => Number(a.value) - Number(b.value));
 
+  const requirementOrder = (id: string) => REQUIREMENTS.findIndex((r) => r.id === id);
+  const requirements = withSelected(options.requirements, filters.requirements).sort(
+    (a, b) => requirementOrder(a.value) - requirementOrder(b.value)
+  );
+
   return (
     <div className="flex flex-col gap-6">
       <FilterGroup label="Grade">
@@ -49,12 +56,25 @@ export default function FilterPanel({
         </div>
       </FilterGroup>
 
+      <FilterGroup label="Counts toward">
+        <CheckboxDropdown
+          label="Counts toward"
+          allLabel="Any requirement"
+          selected={filters.requirements}
+          options={requirements}
+          onToggle={(v) => onToggle("requirements", v)}
+          onClear={() => onClear("requirements")}
+          formatOption={requirementLabel}
+        />
+      </FilterGroup>
+
       <FilterGroup label="Subject">
         <CheckboxDropdown
           label="Subject"
           allLabel="All subjects"
           selected={filters.subjects}
-          options={withSelected(options.subjects, filters.subjects)}
+          options={withSelected(options.subjects, filters.subjects).sort((a, b) => formatSubject(a.value).localeCompare(formatSubject(b.value)))}
+          formatOption={formatSubject}
           onToggle={(v) => onToggle("subjects", v)}
           onClear={() => onClear("subjects")}
         />

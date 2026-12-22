@@ -98,7 +98,7 @@ describe("filterCourses", () => {
   });
 
   it("filters by a single selected credits value", () => {
-    const filters: Filters = { ...emptyFilters, credits: ["4"] };
+    const filters: Filters = { ...emptyFilters, credits: ["4"], requirements: [] };
     const result = filterCourses(courses, filters);
     expect(result).toHaveLength(5);
   });
@@ -130,7 +130,7 @@ describe("filterCourses", () => {
   });
 
   it("empty credits array matches all courses", () => {
-    const filters: Filters = { ...emptyFilters, credits: [] };
+    const filters: Filters = { ...emptyFilters, credits: [], requirements: [] };
     const result = filterCourses(courses, filters);
     expect(result).toHaveLength(6);
   });
@@ -198,7 +198,7 @@ describe("emptyFilters", () => {
 
   it("has all expected filter keys", () => {
     expect(Object.keys(emptyFilters).sort()).toEqual(
-      ["categories", "credits", "grades", "languages", "query", "subjects"]
+      ["categories", "credits", "grades", "languages", "query", "requirements", "subjects"]
     );
   });
 });
@@ -282,7 +282,7 @@ describe("highlightParts", () => {
 
 describe("URL params", () => {
   it("round-trips filters and sort", () => {
-    const f: Filters = { query: "math", grades: ["10", "11"], categories: ["Ministry"], languages: ["French"], subjects: ["Arts, Design & More"], credits: ["4"] };
+    const f: Filters = { query: "math", grades: ["10", "11"], categories: ["Ministry"], languages: ["French"], subjects: ["Arts, Design & More"], credits: ["4"], requirements: [] };
     const params = new URLSearchParams(filtersToParams(f, "grade").toString());
     expect(filtersFromParams(params)).toEqual(f);
     expect(sortFromParams(params)).toBe("grade");
@@ -291,5 +291,45 @@ describe("URL params", () => {
   it("keeps unrelated params and ignores an unknown sort", () => {
     expect(filtersToParams(emptyFilters, "best", new URLSearchParams("ref=x&q=old")).toString()).toBe("ref=x");
     expect(sortFromParams(new URLSearchParams("sort=bogus"))).toBe("best");
+  });
+});
+
+describe("registry-style data", () => {
+  const base = { ...courses[0], credits: "1,2,4", subject: "26 LIFE SCIENCES", subCategory: "01 BIOLOGY, GENERAL" };
+  const life = { ...base, code: "2601011", grade: "11", title: "Life Sciences 11", gradRequirement: "Science 11 or 12,Elective" };
+  const math = { ...base, code: "2701102", grade: "10", title: "Mathematics 10", subject: "27 MATHEMATICS", subCategory: null, gradRequirement: "Mathematics 10,Elective" };
+  const ap = { ...life, code: "2601099", grade: "12", title: "AP Biology 12", category: "External Credential" };
+  const find = (f: Partial<Filters>) => filterCourses([life, math, ap], { ...emptyFilters, ...f }).map((c) => c.code);
+
+  it("matches any one of a course's credit options", () => {
+    expect(find({ credits: ["2"] })).toHaveLength(3);
+    expect(find({ credits: ["3"] })).toHaveLength(0);
+    expect(getFilterOptions([life]).credits.map((o) => o.value)).toEqual(["1", "2", "4"]);
+  });
+
+  it("filters by graduation requirement", () => {
+    expect(find({ requirements: ["science-11-12"] })).toEqual(["2601011", "2601099"]);
+    expect(getFilterOptions([life, math]).requirements).toContainEqual({ value: "math-10", count: 1 });
+  });
+
+  it("finds a course by its sub-category", () => {
+    expect(find({ query: "biology" })).toEqual(["2601011", "2601099"]);
+  });
+
+  it("does not match a grade number buried in a course code or subject number", () => {
+    expect(find({ query: "math 11" })).toEqual([]);
+    expect(find({ query: "math 26" })).toEqual([]);
+  });
+
+  it("ignores periods and apostrophes", () => {
+    const bc = { ...life, code: "1", title: "BC First Peoples 12" };
+    const halq = { ...life, code: "2", title: "HALQ'EMEYLEM 11" };
+    const codes = (query: string) => filterCourses([bc, halq], { ...emptyFilters, query }).map((c) => c.code);
+    expect(codes("b.c. first peoples")).toEqual(["1"]);
+    expect(codes("halqemeylem")).toEqual(["2"]);
+  });
+
+  it("puts school courses ahead of external ones", () => {
+    expect(sortCourses([ap, life], "best").map((c) => c.code)).toEqual(["2601011", "2601099"]);
   });
 });
