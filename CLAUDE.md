@@ -22,10 +22,16 @@ myedbc-course-explorer/
 │   ├── app/
 │   │   ├── layout.tsx     # Root layout (Inter font)
 │   │   ├── page.tsx       # Search page (single page app)
+│   │   ├── credits/       # My credits: tracks a student's courses against graduation requirements
+│   │   ├── guide/page.tsx # Credits guide for students and parents (claims cite gov.bc.ca)
 │   │   ├── globals.css    # Tailwind + base styles + animations
 │   │   └── api/courses/   # DB gateway: GET (list), POST (gated upsert)
+│   ├── components/courses/ # Search page parts: StartingPoints, CourseCard, FilterPanel, SaveFiltersButton
 │   └── lib/
-│       ├── search.ts          # In-memory filtering logic (generic)
+│       ├── search.ts          # In-memory filtering, sorting, highlighting, URL params (generic)
+│       ├── requirements.ts    # Graduation requirements and how `gradRequirement` maps to them
+│       ├── plan.ts, use-plan.ts # Credit rules (pure) and browser storage for My credits
+│       ├── display.ts         # Tidies registry titles, subjects and credits for display
 │       ├── supabase-server.ts # Server-only Supabase client (service_role key)
 │       ├── courses-mapper.ts  # Maps DB snake_case rows ↔ API camelCase shapes
 │       └── types.ts           # Course / CourseDetail type definitions
@@ -90,7 +96,9 @@ The `course_details` table exists in the DB but is not surfaced by any app code 
 - **DB source of truth via API-only gateway**: Supabase is the single source of truth; the browser reaches it only through `src/app/api/courses/` route handlers (ADR-007, supersedes ADR-004; amended by ADR-009).
 - **course_details not used by the app**: the table and its data remain in the DB but no app code references them; the API is courses-only (ADR-009).
 - **In-memory search**: `GET /api/courses` loads all courses once into the client, then filtering is instant (<10ms).
+- **Home starts with choices, not the full list**: courses appear once someone searches or picks a filter. External credentials (about 80% of the list) are hidden by default but never silently: the page says how many match, and shows them when no school course does.
 - **No runtime deduplication**: The DB stores one row per course; the old `gradPrograms`/`DeduplicatedCourse` machinery is gone.
+- **My credits stays in the browser**: the student's course list is in localStorage, not the DB (ADR-011).
 - **2023 Graduation Program, grades 10-12 only**: ~3,951 courses; grade 9 and non-2023 programs do not appear (ADR-008, supersedes ADR-005).
 
 ## Documentation

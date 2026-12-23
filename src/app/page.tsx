@@ -1,36 +1,80 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { Suspense, useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { CourseListItem } from "@/lib/types";
-import { filterCourses, getFilterOptions, filtersEqual, emptyFilters, type Filters } from "@/lib/search";
+import {
+  emptyFilters,
+  EXTERNAL_CATEGORY,
+  filterCourses,
+  filtersEqual,
+  filtersFromParams,
+  filtersToParams,
+  getFilterOptions,
+  sortCourses,
+  sortFromParams,
+  type Filters,
+  type SortKey,
+} from "@/lib/search";
+import { formatSubject, formatTitle } from "@/lib/display";
+import { requirementLabel } from "@/lib/requirements";
 import type { SavedFilterSet } from "@/lib/user-types";
+import CourseCard from "@/components/courses/CourseCard";
+import FilterPanel, { type FilterKey } from "@/components/courses/FilterPanel";
+import StartingPoints from "@/components/courses/StartingPoints";
+import SaveFiltersButton from "@/components/courses/SaveFiltersButton";
 
 const PAGE_SIZE = 50;
+const URL_SYNC_DELAY_MS = 250;
 
-const CATEGORY_GLOSSARY = [
-  { name: "Ministry", tone: "tone-blue", description: "Courses developed by the BC Ministry of Education" },
-  { name: "Board Authority Authorized", tone: "tone-green", description: "Courses approved by local school boards" },
-  { name: "Locally Developed", tone: "tone-amber", description: "Courses developed by individual schools" },
-  { name: "External Credential", tone: "tone-red", description: "Approved external courses students can take to earn course credits" },
-];
+const GRADES = ["10", "11", "12"];
+// Grades are left out: their buttons are always on screen and already show what is selected.
+const CHIP_KEYS: FilterKey[] = ["requirements", "subjects", "categories", "languages", "credits"];
 
-const CATEGORY_TONE: Record<string, string> = Object.fromEntries(CATEGORY_GLOSSARY.map((c) => [c.name, c.tone]));
+/** Whether the list includes external credentials. null = not chosen, so school courses only. */
+type Scope = "school" | "all" | null;
 
-/** Small mono uppercase label, the page's "eyebrow" style. */
-const EYEBROW = "font-mono text-[11px] font-medium tracking-[0.14em] uppercase";
+function scopeFromParams(params: URLSearchParams): Scope {
+  const show = params.get("show");
+  return show === "school" || show === "all" ? show : null;
+}
 
+function chipLabel(key: FilterKey, value: string): string {
+  if (key === "credits") return `${value} ${value === "1" ? "credit" : "credits"}`;
+  if (key === "subjects") return formatSubject(value);
+  if (key === "requirements") return requirementLabel(value);
+  return value;
+}
+
+/** Next.js requires a Suspense boundary around anything that reads the URL's search params. */
 export default function Home() {
+  return (
+    <Suspense>
+      <CourseFinder />
+    </Suspense>
+  );
+}
+
+function CourseFinder() {
   const [courses, setCourses] = useState<CourseListItem[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [filters, setFilters] = useState<Filters>(emptyFilters);
+  // The query string the page was opened with, captured before the URL sync below rewrites it.
+  const searchParams = useSearchParams();
+  const [initialParams] = useState(() => new URLSearchParams(searchParams.toString()));
+  const [filters, setFilters] = useState<Filters>(() => filtersFromParams(initialParams));
+  const [sort, setSort] = useState<SortKey>(() => sortFromParams(initialParams));
+  const [scope, setScope] = useState<Scope>(() => scopeFromParams(initialParams));
   const [page, setPage] = useState(0);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const [showGlossary, setShowGlossary] = useState(false);
+  // Small screens only: the filter panel is always visible from the lg breakpoint up.
+  const [showFilters, setShowFilters] = useState(false);
   // undefined = loading
   const [isSignedIn, setIsSignedIn] = useState<boolean | undefined>(undefined);
   const [savedSets, setSavedSets] = useState<SavedFilterSet[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Press "/" anywhere (outside a text field) to jump to search.
   useEffect(() => {
@@ -53,25 +97,6 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (!isSignedIn) return;
-    let cancelled = false;
-    fetch("/api/user/filters")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((sets: SavedFilterSet[]) => {
-        if (cancelled) return;
-        setSavedSets(sets);
-        const params = new URLSearchParams(window.location.search);
-        const loadId = params.get("loadFilterSet");
-        const target = loadId
-          ? sets.find((s) => s.id === loadId)
-          : sets.find((s) => s.isDefault);
-        if (target) setFilters(target.filters);
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [isSignedIn]);
-
-  useEffect(() => {
     let cancelled = false;
     fetch("/api/courses")
       .then((r) => {
@@ -79,7 +104,8 @@ export default function Home() {
         return r.json();
       })
       .then((data: CourseListItem[]) => {
-        if (!cancelled) setCourses(data);
+        if (cancelled) return;
+        setCourses(data.map((c) => ({ ...c, title: formatTitle(c) })));
       })
       .catch((e: Error) => {
         if (!cancelled) setLoadError(e.message);
@@ -87,17 +113,91 @@ export default function Home() {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    if (!isSignedIn) return;
+    let cancelled = false;
+    fetch("/api/user/filters")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((sets: SavedFilterSet[]) => {
+        if (cancelled) return;
+        setSavedSets(sets);
+        const loadId = initialParams.get("loadFilterSet");
+        const requested = loadId ? sets.find((s) => s.id === loadId) : undefined;
+        if (requested) {
+          setFilters(requested.filters);
+          return;
+        }
+        // A default set must not replace a shared link's filters, or anything already typed.
+        const fallback = loadId ? undefined : sets.find((s) => s.isDefault);
+        if (fallback && !scopeFromParams(initialParams) && filtersEqual(filtersFromParams(initialParams), emptyFilters)) {
+          setFilters((cur) => (filtersEqual(cur, emptyFilters) ? fallback.filters : cur));
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [isSignedIn, initialParams]);
+
+  const hasFilters = !filtersEqual(filters, emptyFilters);
+  // Until someone searches or picks something, show starting points instead of thousands of courses.
+  const browsing = hasFilters || scope !== null;
+
+  // Mirror filters into the URL so a search survives refresh and can be shared.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const params = filtersToParams(filters, sort, new URLSearchParams(window.location.search));
+      params.delete("loadFilterSet");
+      params.delete("show");
+      if (scope === "all" || (scope && !hasFilters)) params.set("show", scope);
+      const search = params.size > 0 ? `?${params}` : "";
+      if (search === window.location.search) return;
+      const url = `${window.location.pathname}${search}${window.location.hash}`;
+      // Leaving the starting points is a step of its own, so the Back button returns to them.
+      if (window.location.search === "") window.history.pushState(null, "", url);
+      else window.history.replaceState(null, "", url);
+    }, URL_SYNC_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [filters, hasFilters, scope, sort]);
+
+  useEffect(() => {
+    function onPopState() {
+      if (window.location.pathname !== "/") return;
+      const params = new URLSearchParams(window.location.search);
+      setFilters(filtersFromParams(params));
+      setSort(sortFromParams(params));
+      setScope(scopeFromParams(params));
+      setPage(0);
+      setExpanded(null);
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const matches = useMemo(() => filterCourses(courses ?? [], filters), [courses, filters]);
+  const schoolMatches = useMemo(() => matches.filter((c) => c.category !== EXTERNAL_CATEGORY), [matches]);
+  const externalCount = matches.length - schoolMatches.length;
+  const pickedCategory = filters.categories.length > 0;
+  // With no school course to show, go straight to the external ones rather than to an empty page.
+  const onlyExternal = !pickedCategory && schoolMatches.length === 0 && externalCount > 0;
+  const showExternal = scope === "all" || pickedCategory || onlyExternal;
+  const canSwitchScope = !pickedCategory && !onlyExternal && externalCount > 0;
+
   const filterOptions = useMemo(() => {
     const all = courses ?? [];
+    const listed = showExternal ? all : all.filter((c) => c.category !== EXTERNAL_CATEGORY);
+    const facet = (key: FilterKey, from = listed) => getFilterOptions(filterCourses(from, { ...filters, [key]: [] }))[key];
     return {
-      grades:     getFilterOptions(filterCourses(all, { ...filters, grades: [] })).grades,
-      categories: getFilterOptions(filterCourses(all, { ...filters, categories: [] })).categories,
-      languages:  getFilterOptions(filterCourses(all, { ...filters, languages: [] })).languages,
-      subjects:   getFilterOptions(filterCourses(all, { ...filters, subjects: [] })).subjects,
-      credits:    getFilterOptions(filterCourses(all, { ...filters, credits: [] })).credits,
+      // Picking a category overrides the school/all switch, so offer every one.
+      categories: facet("categories", all),
+      languages: facet("languages"),
+      subjects: facet("subjects"),
+      credits: facet("credits"),
+      requirements: facet("requirements"),
     };
-  }, [courses, filters]);
-  const results = useMemo(() => filterCourses(courses ?? [], filters), [courses, filters]);
+  }, [courses, filters, showExternal]);
+  const results = useMemo(
+    () => sortCourses(showExternal ? matches : schoolMatches, sort, filters.query),
+    [matches, schoolMatches, showExternal, sort, filters.query]
+  );
   const paged = useMemo(() => results.slice(0, (page + 1) * PAGE_SIZE), [results, page]);
   const hasMore = paged.length < results.length;
   const activeSet = useMemo(
@@ -118,786 +218,335 @@ export default function Home() {
     });
   }
 
-  function updateQuery(value: string) {
-    setFilters((f) => ({ ...f, query: value }));
+  /** Back to the first page, and to the top of the list if it was scrolled past. */
+  function restartList() {
     setPage(0);
     setExpanded(null);
+    if ((resultsRef.current?.getBoundingClientRect().top ?? 0) < 0) {
+      resultsRef.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    }
   }
 
-  function toggleFilter(key: keyof Omit<Filters, "query">, value: string) {
-    setFilters((f) => {
-      const current = f[key] as string[];
-      const next = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : [...current, value];
-      return { ...f, [key]: next };
+  function updateFilters(change: (f: Filters) => Filters) {
+    const next = change(filters);
+    setFilters(next);
+    // Taking off the last filter leads back to the starting points, not to the full list.
+    if (filtersEqual(next, emptyFilters)) setScope(null);
+    restartList();
+  }
+
+  function changeScope(next: Scope) {
+    setScope(next);
+    restartList();
+  }
+
+  /** The button that was pressed is about to disappear, so move on to the results that replace it. */
+  function focusResults() {
+    requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true });
+      const section = resultsRef.current;
+      if (section && section.getBoundingClientRect().top < parseFloat(getComputedStyle(section).scrollMarginTop)) {
+        section.scrollIntoView?.({ block: "start", behavior: "instant" });
+      }
     });
-    setPage(0);
-    setExpanded(null);
+  }
+
+  function toggleFilter(key: FilterKey, value: string) {
+    updateFilters((f) => ({
+      ...f,
+      [key]: f[key].includes(value) ? f[key].filter((v) => v !== value) : [...f[key], value],
+    }));
   }
 
   function reset() {
-    setFilters(emptyFilters);
-    setPage(0);
-    setExpanded(null);
+    updateFilters(() => emptyFilters);
   }
 
-  function toggleExpand(course: CourseListItem) {
-    const key = `${course.code}-${course.grade}`;
-    setExpanded((cur) => (cur === key ? null : key));
-  }
-
-  const hasFilters =
-    filters.query !== "" ||
-    filters.grades.length > 0 ||
-    filters.categories.length > 0 ||
-    filters.languages.length > 0 ||
-    filters.subjects.length > 0 ||
-    filters.credits.length > 0;
+  const activeChips = CHIP_KEYS.flatMap((key) => filters[key].map((value) => ({ key, value })));
+  /** Anything selected besides the search text. */
+  const hasPicks = !filtersEqual({ ...filters, query: "" }, emptyFilters);
   const isLoading = courses === null && !loadError;
-  const total = courses?.length ?? 0;
-  const stats = useMemo(() => {
-    const all = courses ?? [];
-    return {
-      subjects: new Set(all.map((c) => c.subject).filter(Boolean)).size,
-      languages: new Set(all.map((c) => c.language)).size,
-      described: all.filter((c) => (c.publishedDescription ?? "").trim().length > 0).length,
-    };
-  }, [courses]);
 
   return (
-    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20">
-
-      {/* Hero */}
-      <header className="animate-rise">
-        <p className={`${EYEBROW} text-accent`}>BC Course Finder</p>
-        <h1 className="mt-5 font-display text-[40px] sm:text-[56px] lg:text-[68px] font-semibold leading-[1.02] tracking-[-0.035em] text-ink max-w-[16ch] text-balance">
-          Every course in BC&rsquo;s graduation program
+    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12">
+      <header>
+        <h1 className="font-display text-[32px] sm:text-[44px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink text-balance">
+          Find your BC high school courses
         </h1>
-        <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.55] text-ink-soft max-w-[62ch] text-pretty">
-          Explore {courses ? total.toLocaleString() : "…"} British Columbia courses for grades 10–12
-          in the 2023 Graduation Program. Map them, filter them, and save the views you use most.
+        <p className="mt-3 text-[16px] sm:text-[18px] leading-[1.5] text-ink-soft max-w-[62ch] text-pretty">
+          Search by name, pick a grade, or start with what you need to graduate.
         </p>
-
-        <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 border-y border-line divide-x divide-line">
-          {[
-            { k: "Courses", v: total },
-            { k: "Subjects", v: stats.subjects },
-            { k: "Languages", v: stats.languages },
-            { k: "With descriptions", v: stats.described },
-          ].map((s, i) => (
-            <div key={s.k} className={`py-5 px-4 sm:px-6 first:pl-0 ${i === 2 ? "max-sm:pl-0 max-sm:border-l-0" : ""} ${i >= 2 ? "max-sm:border-t max-sm:border-line" : ""}`}>
-              <dt className={`${EYEBROW} text-ink-faint`}>{s.k}</dt>
-              <dd className="mt-2 font-mono text-[26px] sm:text-[30px] tabular-nums text-ink">
-                {courses ? s.v.toLocaleString() : "—"}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </header>
 
-      {/* Explore panel */}
-      <section
-        aria-label="Search and filter courses"
-        className="mt-16 sm:mt-20 rounded-[10px] border border-line bg-surface p-4 sm:p-7 lg:p-8 animate-rise"
-        style={{ animationDelay: "200ms" }}
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="font-display text-[26px] sm:text-[30px] tracking-[-0.02em] leading-tight">Explore courses</h2>
-          <button
-            onClick={() => setShowGlossary((s) => !s)}
-            className="text-[14px] text-ink-soft hover:text-ink link-ink inline-flex items-center gap-1.5"
-            aria-expanded={showGlossary}
-          >
-            Course categories &amp; credits guide
-            <svg
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${showGlossary ? "rotate-180" : ""}`}
-              fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Glossary */}
-        {showGlossary && (
-          <div className="mt-5 animate-slide-down">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {CATEGORY_GLOSSARY.map((cat) => (
-                <div key={cat.name} className={`${cat.tone} rounded-[6px] bg-paper-pure border border-line border-l-[3px] px-4 py-3.5`} style={{ borderLeftColor: "var(--t)" }}>
-                  <span className="text-[14px] font-semibold" style={{ color: "var(--t)" }}>{cat.name}</span>
-                  <p className="text-[13.5px] leading-snug text-ink-soft mt-1">{cat.description}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-[13.5px] text-ink-soft mt-3">
-              <strong className="text-ink font-semibold">Credits</strong> indicate how many credits a course earns toward graduation.
-            </p>
-          </div>
-        )}
-
-        {/* Search */}
-        <div className="relative mt-6">
-          <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-ink-faint pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      {/* Search stays in reach while scrolling, just under the site header. */}
+      <div className="sticky top-0 sm:top-16 z-30 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 mt-3 sm:mt-4 py-3 bg-paper flex gap-2">
+        <div className="relative flex-1 min-w-0">
+          <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-ink-soft pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
             ref={searchRef}
             type="text"
+            enterKeyHint="search"
             value={filters.query}
-            onChange={(e) => updateQuery(e.target.value)}
-            placeholder="Search by course title, code, or subject..."
-            disabled={isLoading || !!loadError}
+            onChange={(e) => {
+              const query = e.target.value;
+              updateFilters((f) => ({ ...f, query }));
+            }}
+            placeholder={'Try "math 11", "biology" or a course code'}
+            disabled={!!loadError}
             aria-label="Search courses"
-            className="w-full pl-11 pr-14 h-[52px] rounded-[8px] border border-line bg-paper-pure text-[16px] text-ink placeholder:text-ink-faint shadow-[0_1px_0_rgba(0,0,0,0.02)] focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/5 transition-[border-color,box-shadow] disabled:opacity-60"
+            className="w-full pl-11 pr-12 h-[52px] rounded-[8px] border border-ink-faint bg-paper-pure text-[16px] text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-[border-color,box-shadow] disabled:opacity-60"
           />
-          <kbd className="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 h-6 min-w-6 px-1.5 items-center justify-center rounded-[4px] border border-line bg-surface font-mono text-[12px] text-ink-faint">
-            /
-          </kbd>
-        </div>
-
-        {/* Filters */}
-        <div className="mt-6 flex flex-col gap-3.5">
-          <ChipGroup
-            label="Grade"
-            options={filterOptions.grades}
-            selected={filters.grades}
-            onToggle={(v) => toggleFilter("grades", v)}
-            formatOption={(v) => `Grade ${v}`}
-          />
-          <ChipGroup
-            label="Language"
-            options={filterOptions.languages}
-            selected={filters.languages}
-            onToggle={(v) => toggleFilter("languages", v)}
-          />
-          <ChipGroup
-            label="Category"
-            options={filterOptions.categories}
-            selected={filters.categories}
-            onToggle={(v) => toggleFilter("categories", v)}
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
-          <MultiSelectDropdown
-            label="Subject"
-            selected={filters.subjects}
-            options={filterOptions.subjects}
-            onToggle={(v) => toggleFilter("subjects", v)}
-            onClear={() => setFilters((f) => ({ ...f, subjects: [] }))}
-          />
-          <MultiSelectDropdown
-            label="Credits"
-            selected={filters.credits}
-            options={filterOptions.credits}
-            onToggle={(v) => toggleFilter("credits", v)}
-            onClear={() => setFilters((f) => ({ ...f, credits: [] }))}
-            formatOption={(v) => `${v} credits`}
-          />
-        </div>
-
-        {hasFilters && (
-          <div className="mt-5 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-3 animate-fade-in">
-            <button onClick={reset} className="text-[14px] text-accent hover:text-accent-dark font-medium transition-colors flex items-center gap-1.5">
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-              Clear all filters
-            </button>
-            <div className="flex flex-wrap items-center gap-2">
-              {activeSet && (
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink bg-paper-pure border border-line rounded-[6px] px-3 py-1.5">
-                  <svg className="w-3 h-3 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                  </svg>
-                  <span>Viewing: {activeSet.name}</span>
-                  {activeSet.isDefault && (
-                    <span className={`${EYEBROW} text-accent border-l border-line pl-1.5 ml-0.5 !text-[10px]`}>
-                      Default
-                    </span>
-                  )}
-                </span>
-              )}
-              {isSignedIn ? (
-                <SaveFiltersButton filters={filters} existingSets={savedSets} onSaved={upsertSavedSet} />
-              ) : (
-                <Link
-                  href="/login"
-                  className="text-[14px] font-medium text-paper bg-ink rounded-[6px] px-3.5 py-2 flex items-center gap-1.5 hover:opacity-85 transition-opacity"
-                >
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                  </svg>
-                  Save filters
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Load error */}
-      {loadError && (
-        <div className="mt-8 rounded-[6px] border border-accent-line bg-accent-faint border-l-[3px] border-l-accent px-4 py-3 text-[14px] text-accent-dark">
-          {`Couldn't load courses:`} {loadError}. Please refresh to try again.
-        </div>
-      )}
-
-      {/* Loading */}
-      {isLoading && (
-        <div className="mt-8 flex flex-col gap-2.5" aria-live="polite">
-          <p className={`${EYEBROW} text-ink-faint`}>Loading courses…</p>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-[92px] rounded-[6px] border border-line bg-surface animate-pulse" style={{ animationDelay: `${i * 120}ms` }} />
-          ))}
-        </div>
-      )}
-
-      {/* Results */}
-      {!isLoading && !loadError && (
-        <section aria-label="Results" className="mt-10">
-          <div className="flex items-baseline justify-between gap-4 mb-4 pb-3 border-b border-line">
-            <p className={`${EYEBROW} text-ink-soft`} aria-live="polite">
-              {hasFilters
-                ? `${results.length.toLocaleString()} of ${total.toLocaleString()} courses`
-                : `${total.toLocaleString()} courses`}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2.5">
-            {paged.map((course) => {
-              const courseKey = `${course.code}-${course.grade}`;
-              return (
-                <CourseCard
-                  key={courseKey}
-                  course={course}
-                  expanded={expanded === courseKey}
-                  onToggle={() => toggleExpand(course)}
-                />
-              );
-            })}
-          </div>
-
-          {hasMore && (
+          {filters.query ? (
             <button
-              onClick={() => setPage((p) => p + 1)}
-              className="mt-6 w-full h-12 text-[14px] font-medium text-ink bg-surface rounded-[6px] border border-line hover:bg-surface-strong transition-colors"
+              onClick={() => {
+                updateFilters((f) => ({ ...f, query: "" }));
+                searchRef.current?.focus();
+              }}
+              aria-label="Clear search"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-[6px] text-ink-soft hover:text-ink"
             >
-              Show more ({(results.length - paged.length).toLocaleString()} remaining)
+              <CrossIcon />
             </button>
-          )}
-
-          {results.length === 0 && hasFilters && (
-            <div className="text-center py-20 rounded-[10px] border border-dashed border-line">
-              <p className="font-display text-[24px] tracking-[-0.02em] text-ink">No courses match your filters</p>
-              <p className="text-[14px] text-ink-soft mt-2">Try removing a filter or searching a broader term.</p>
-              <button onClick={reset} className="mt-4 text-[14px] text-accent hover:text-accent-dark font-medium link-ink">
-                Clear filters
-              </button>
-            </div>
-          )}
-        </section>
-      )}
-    </div>
-  );
-}
-
-function SaveFiltersButton({
-  filters,
-  existingSets,
-  onSaved,
-}: {
-  filters: Filters;
-  existingSets: SavedFilterSet[];
-  onSaved: (set: SavedFilterSet) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [makeDefault, setMakeDefault] = useState(false);
-  const [state, setState] = useState<"idle" | "confirm-duplicate" | "saving" | "success" | "error">("idle");
-  const [error, setError] = useState<string | null>(null);
-  const [duplicate, setDuplicate] = useState<SavedFilterSet | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function handler(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
-
-  function resetPanel() {
-    setState("idle");
-    setOpen(false);
-    setName("");
-    setMakeDefault(false);
-    setDuplicate(null);
-  }
-
-  async function saveAsNew() {
-    const trimmed = name.trim();
-    setState("saving");
-    setError(null);
-    try {
-      const res = await fetch("/api/user/filters", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: trimmed, filters, isDefault: makeDefault }),
-      });
-      if (!res.ok) {
-        const b = await res.json().catch(() => null);
-        throw new Error(b?.error ?? `Failed to save (${res.status})`);
-      }
-      onSaved((await res.json()) as SavedFilterSet);
-      setState("success");
-      setTimeout(resetPanel, 1200);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to save");
-      setState("error");
-    }
-  }
-
-  async function renameExisting(target: SavedFilterSet) {
-    const trimmed = name.trim();
-    setState("saving");
-    setError(null);
-    try {
-      const res = await fetch(`/api/user/filters/${target.id}`, {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: trimmed, isDefault: makeDefault }),
-      });
-      if (!res.ok) {
-        const b = await res.json().catch(() => null);
-        throw new Error(b?.error ?? `Failed to save (${res.status})`);
-      }
-      onSaved((await res.json()) as SavedFilterSet);
-      setState("success");
-      setTimeout(resetPanel, 1200);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to save");
-      setState("error");
-    }
-  }
-
-  function handleSaveClick() {
-    if (!name.trim()) return;
-    const dup = existingSets.find((s) => filtersEqual(s.filters, filters));
-    if (dup) {
-      setDuplicate(dup);
-      setMakeDefault(dup.isDefault);
-      setState("confirm-duplicate");
-      return;
-    }
-    void saveAsNew();
-  }
-
-  const saving = state === "saving";
-  const confirmingDuplicate = state === "confirm-duplicate" && duplicate;
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="text-[14px] font-medium text-paper bg-ink rounded-[6px] px-3.5 py-2 flex items-center gap-1.5 hover:opacity-85 transition-opacity"
-      >
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-        </svg>
-        {state === "success" ? "Saved" : "Save filters"}
-      </button>
-
-      {open && (
-        <div className="absolute right-0 z-30 mt-2 w-80 bg-paper-pure border border-line rounded-[8px] shadow-soft p-4 animate-slide-down">
-          {confirmingDuplicate ? (
-            <>
-              <p className="text-sm text-ink">
-                This matches your saved filter <strong>&ldquo;{duplicate.name}&rdquo;</strong> — rename it to
-                &ldquo;{name.trim()}&rdquo;?
-              </p>
-              <label className="flex items-center gap-2 mt-3 text-sm text-ink">
-                <input
-                  type="checkbox"
-                  checked={makeDefault}
-                  onChange={(e) => setMakeDefault(e.target.checked)}
-                  disabled={saving}
-                />
-                {duplicate.isDefault ? "Keep this as my default filter set" : "Make this my default"}
-              </label>
-              {error && <p className="text-xs text-accent mt-2">{error}</p>}
-              <div className="flex items-center gap-2 mt-4 flex-wrap">
-                <button
-                  onClick={() => renameExisting(duplicate)}
-                  disabled={saving}
-                  className="text-sm font-medium text-paper bg-ink rounded-[6px] px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {saving ? "Saving…" : "Rename existing"}
-                </button>
-                <button
-                  onClick={() => void saveAsNew()}
-                  disabled={saving}
-                  className="text-sm font-medium text-ink border border-line bg-surface rounded-[6px] px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Save as new
-                </button>
-                <button
-                  onClick={() => { setState("idle"); setDuplicate(null); }}
-                  disabled={saving}
-                  className="text-sm text-ink-soft hover:text-ink"
-                >
-                  Cancel
-                </button>
-              </div>
-            </>
           ) : (
-            <>
-              <label className={`block ${EYEBROW} text-ink-faint mb-2`}>
-                Name this filter set
-              </label>
-              <input
-                autoFocus
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSaveClick()}
-                disabled={saving}
-                placeholder="e.g. Grade 11 Science French"
-                className="w-full border border-line bg-paper rounded-[6px] px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-ink disabled:opacity-60"
-              />
-              <label className="flex items-center gap-2 mt-3 text-sm text-ink">
-                <input
-                  type="checkbox"
-                  checked={makeDefault}
-                  onChange={(e) => setMakeDefault(e.target.checked)}
-                  disabled={saving}
-                />
-                Make this my default
-              </label>
-              {error && <p className="text-xs text-accent mt-2">{error}</p>}
-              <div className="flex items-center gap-2 mt-4">
-                <button
-                  onClick={handleSaveClick}
-                  disabled={saving || !name.trim()}
-                  className="text-sm font-medium text-paper bg-ink rounded-[6px] px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {saving ? "Saving…" : "Save"}
-                </button>
-                <button onClick={() => setOpen(false)} className="text-sm text-ink-soft hover:text-ink">
-                  Cancel
-                </button>
-              </div>
-            </>
+            <kbd aria-hidden="true" className="hidden lg:flex absolute right-3.5 top-1/2 -translate-y-1/2 h-6 min-w-6 px-1.5 items-center justify-center rounded-[4px] border border-line bg-surface font-mono text-[12px] text-ink-soft">
+              /
+            </kbd>
           )}
         </div>
-      )}
-    </div>
-  );
-}
+        {browsing && <button
+          onClick={() => {
+            setShowFilters((s) => !s);
+            resultsRef.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+          }}
+          aria-expanded={showFilters}
+          aria-controls="filter-panel"
+          className="lg:hidden shrink-0 h-[52px] px-4 rounded-[8px] border border-ink-faint bg-paper-pure text-[15px] font-medium text-ink"
+        >
+          Filters{activeChips.length > 0 && ` (${activeChips.length})`}
+        </button>}
+      </div>
 
-function ChipGroup({
-  label,
-  options,
-  selected,
-  onToggle,
-  formatOption,
-}: {
-  label: string;
-  options: { value: string; count: number }[];
-  selected: string[];
-  onToggle: (value: string) => void;
-  formatOption?: (v: string) => string;
-}) {
-  return (
-    <div className="flex items-center gap-2 flex-wrap">
-      <span className={`${EYEBROW} text-ink-faint w-[78px] shrink-0`}>
-        {label}
-      </span>
-      {options.map((o) => {
-        const active = selected.includes(o.value);
-        return (
+      <div role="group" aria-label="Grade" className="mt-1 grid grid-cols-3 gap-2 max-w-[480px]">
+        {GRADES.map((g) => (
           <button
-            key={o.value}
-            onClick={() => onToggle(o.value)}
-            aria-pressed={active}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-[14px] border transition-colors duration-150 cursor-pointer ${
-              active
-                ? "bg-ink text-paper border-ink"
-                : "bg-paper-pure text-ink border-line hover:bg-surface-strong"
+            key={g}
+            onClick={() => toggleFilter("grades", g)}
+            aria-pressed={filters.grades.includes(g)}
+            className={`h-12 rounded-[8px] border text-[16px] font-medium transition-colors cursor-pointer ${
+              filters.grades.includes(g) ? "border-ink bg-ink text-paper" : "border-line bg-paper-pure text-ink hover:border-ink-faint"
             }`}
           >
-            {formatOption ? formatOption(o.value) : o.value}
-            {active && (
-              <svg width="8" height="8" viewBox="0 0 8 8" fill="none" className="opacity-70 shrink-0">
-                <path d="M1 1L7 7M7 1L1 7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-              </svg>
-            )}
+            Grade {g}
           </button>
-        );
-      })}
-    </div>
-  );
-}
+        ))}
+      </div>
 
-function pluralLabel(label: string): string {
-  if (label.endsWith("s")) return label;
-  if (label.endsWith("y")) return label.slice(0, -1) + "ies";
-  return label + "s";
-}
-
-function MultiSelectDropdown({
-  label,
-  selected,
-  options,
-  onToggle,
-  onClear,
-  formatOption,
-}: {
-  label: string;
-  selected: string[];
-  options: { value: string; count: number }[];
-  onToggle: (value: string) => void;
-  onClear: () => void;
-  formatOption?: (v: string) => string;
-}) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function handler(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
-
-  const hasSelection = selected.length > 0;
-  const buttonLabel =
-    selected.length === 0
-      ? `All ${pluralLabel(label)}`
-      : selected.length === 1
-      ? (formatOption ? formatOption(selected[0]) : selected[0])
-      : `${selected.length} ${pluralLabel(label).toLowerCase()}`;
-
-  return (
-    <div ref={ref} className="relative">
-      <div className={`flex items-stretch rounded-[6px] border overflow-hidden transition-all duration-150 ${
-        hasSelection
-          ? "bg-paper-pure border-ink"
-          : "bg-paper-pure border-line hover:border-ink-faint"
-      }`}>
-        <button
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-haspopup="listbox"
-          className="flex-1 min-w-0 px-3.5 h-11 text-sm text-left flex items-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
+      <section ref={resultsRef} className={`scroll-mt-[84px] sm:scroll-mt-[150px] ${browsing ? "mt-6 lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-10 lg:items-start" : "mt-9 sm:mt-12"}`}>
+        {browsing && <aside
+          id="filter-panel"
+          aria-label="Filters"
+          className={`${showFilters ? "block" : "hidden"} lg:block mb-8 lg:mb-0 lg:sticky lg:top-[150px] lg:max-h-[calc(100vh-166px)] lg:overflow-y-auto lg:p-1 lg:-m-1`}
         >
-          <span className={`flex-1 truncate text-[14px] ${hasSelection ? "text-ink font-semibold" : "text-ink-soft"}`}>
-            {buttonLabel}
-          </span>
-          <svg
-            className={`w-4 h-4 flex-shrink-0 transition-transform duration-150 ${open ? "rotate-180" : ""} ${hasSelection ? "text-ink" : "text-ink-faint"}`}
-            fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        {hasSelection && (
+          {courses && (
+            <FilterPanel
+              filters={filters}
+              options={filterOptions}
+              onToggle={toggleFilter}
+              onClear={(key) => updateFilters((f) => ({ ...f, [key]: [] }))}
+            />
+          )}
           <button
-            onClick={onClear}
-            aria-label={`Clear ${label} filter`}
-            className="px-3 flex items-center border-l border-line text-ink-faint hover:text-accent hover:bg-accent-faint transition-colors cursor-pointer"
+            onClick={() => {
+              setShowFilters(false);
+              resultsRef.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+            }}
+            className="lg:hidden sticky bottom-4 mt-6 w-full h-12 rounded-[8px] bg-ink text-paper text-[15px] font-medium shadow-soft"
           >
-            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-              <path d="M1 1L7 7M7 1L1 7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-            </svg>
+            Show {results.length.toLocaleString()} {results.length === 1 ? "course" : "courses"}
           </button>
-        )}
-      </div>
+        </aside>}
 
-      {open && (
-        <div
-          role="listbox"
-          aria-multiselectable="true"
-          aria-label={label}
-          className="absolute z-30 mt-2 w-full max-h-72 overflow-y-auto bg-paper-pure border border-line rounded-[8px] shadow-soft py-1 animate-slide-down"
-        >
-          {options.map((o) => {
-            const checked = selected.includes(o.value);
-            return (
-              <label
-                key={o.value}
-                className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-surface cursor-pointer group transition-colors"
-              >
-                <span
-                  className={`w-[18px] h-[18px] flex-shrink-0 rounded-[4px] border-[1.5px] flex items-center justify-center transition-all duration-100 ${
-                    checked
-                      ? "bg-ink border-ink"
-                      : "bg-paper-pure border-line group-hover:border-ink-faint"
-                  }`}
-                >
-                  {checked && (
-                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                      <path d="M1.5 3.5L3.75 6L8.5 1.5" stroke="var(--paper)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
-                </span>
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => onToggle(o.value)}
-                  className="sr-only"
-                />
-                <span className="text-[14px] text-ink flex-1 leading-snug">
-                  {formatOption ? formatOption(o.value) : o.value}
-                </span>
-                <span className="font-mono text-[12px] text-ink-faint tabular-nums">{o.count.toLocaleString()}</span>
-              </label>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function CourseCard({
-  course, expanded, onToggle,
-}: {
-  course: CourseListItem;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
-  const description = (course.publishedDescription ?? "").trim();
-  const tone = CATEGORY_TONE[course.category] ?? "tone-blue";
-
-  return (
-    <article
-      className={`group/card rounded-[6px] border border-line bg-paper-pure overflow-hidden transition-[box-shadow,border-color] duration-200 ${
-        expanded ? "shadow-soft border-l-[3px] border-l-accent" : "hover:border-ink-faint"
-      }`}
-    >
-      {/* Header — the whole row toggles; the button is the accessible control */}
-      <div
-        onClick={onToggle}
-        className="flex items-start gap-4 sm:gap-6 px-5 sm:px-6 py-5 cursor-pointer"
-      >
-        <div className="flex-1 min-w-0 flex flex-col gap-2.5">
-          <span className="font-mono text-[12.5px] tracking-[0.02em] text-accent">
-            {course.code} · grade {course.grade}{course.credits ? ` · ${course.credits} cr` : ""}
-          </span>
-          <p className="font-display text-[20px] sm:text-[22px] font-semibold tracking-[-0.015em] leading-[1.2] text-ink">
-            {course.title}
-          </p>
-          <div className="flex flex-wrap gap-2 items-center">
-            <span className={`${tone} chip-tone text-[12.5px] font-medium px-2 py-[3px] rounded-[4px]`}>
-              {course.category}
-            </span>
-            {course.subject && (
-              <span className="text-[13px] text-ink-soft">{course.subject}</span>
-            )}
-          </div>
-        </div>
-        <button
-          onClick={(e) => { e.stopPropagation(); onToggle(); }}
-          aria-label="Toggle details"
-          aria-expanded={expanded}
-          className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-line bg-surface rounded-[6px] text-ink-soft hover:bg-surface-strong hover:text-ink transition-colors"
-        >
-          <span className={`inline-flex transition-transform duration-200 ease-in-out ${expanded ? "rotate-0" : "rotate-180"}`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="18 15 12 9 6 15" />
-            </svg>
-          </span>
-        </button>
-      </div>
-
-      {/* Detail panel */}
-      {expanded && (
-        <div className="border-t border-line bg-paper px-5 sm:px-6 py-6 flex flex-col gap-6 animate-fade-in">
-          <div className="grid grid-cols-1 sm:grid-cols-[1.15fr_1fr] gap-6 sm:gap-9">
-            <div className="flex flex-col gap-5">
-              <DetailField label="Category" value={course.category} />
-              <div className="flex flex-col gap-1.5">
-                <span className={`${EYEBROW} text-ink-faint`}>Subject</span>
-                <span className="text-[16px] text-ink">{course.subject ?? "—"}</span>
-                {course.subCategory && (
-                  <div className="mt-2.5 pl-3.5 border-l-2 border-line flex flex-col gap-1">
-                    <span className={`${EYEBROW} text-ink-faint`}>Sub-category</span>
-                    <span className="text-[15px] text-ink-soft">{course.subCategory}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="flex flex-col gap-5">
-              <DetailField label="Language" value={course.language} />
-              <DetailField label="Grad requirement" value={course.gradRequirement} />
-            </div>
-          </div>
-
-          {description.length > 0 && (
-            <div className="border-t border-line pt-5 flex flex-col gap-2">
-              <span className={`${EYEBROW} text-ink-faint`}>Published description</span>
-              <p className="text-[15.5px] leading-[1.65] text-ink whitespace-pre-line text-pretty max-w-[75ch]">{description}</p>
+        <div className="min-w-0">
+          {loadError && (
+            <div role="alert" className="rounded-[8px] border border-accent-line bg-accent-faint px-4 py-3 text-[15px] text-accent-dark">
+              {`Couldn't load courses:`} {loadError}. Please refresh to try again.
             </div>
           )}
 
-          <CopyBar course={course} />
+          {!browsing && (
+            <StartingPoints
+              onStart={(f) => {
+                updateFilters(() => f);
+                focusResults();
+              }}
+              onBrowse={() => {
+                changeScope("school");
+                focusResults();
+              }}
+            />
+          )}
+
+          {browsing && isLoading && (
+            <div className="flex flex-col gap-2.5" aria-live="polite">
+              <p className="text-[15px] text-ink-soft">Loading courses…</p>
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-[120px] rounded-[8px] border border-line bg-surface animate-pulse" style={{ animationDelay: `${i * 120}ms` }} />
+              ))}
+            </div>
+          )}
+
+          {browsing && courses && (
+            <>
+              {canSwitchScope && (
+                <div role="group" aria-label="Which courses to show" className="mb-4 grid grid-cols-2 gap-1 rounded-[8px] border border-line bg-surface p-1 max-w-[560px]">
+                  <ScopeButton active={!showExternal} onClick={() => changeScope("school")} title="School courses" count={schoolMatches.length} />
+                  <ScopeButton active={showExternal} onClick={() => changeScope("all")} title="With AP, IB, college" count={matches.length} />
+                </div>
+              )}
+              {onlyExternal && (
+                <p className="mb-4 rounded-[8px] bg-surface px-4 py-3 text-[15px] leading-[1.5] text-ink">
+                  No school courses match. These are external credits, such as AP, IB, college courses and music exams.{" "}
+                  <Link href="/guide#external" className="link-ink font-medium">How they work</Link>
+                </p>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 min-h-10">
+                <h2 ref={headingRef} tabIndex={-1} className="text-[16px] font-semibold text-ink outline-none" aria-live="polite">
+                  {results.length.toLocaleString()} {results.length === 1 ? "course" : "courses"}
+                </h2>
+                <label className="flex items-center gap-2 text-[14px] text-ink-soft">
+                  Sort by
+                  <select
+                    value={sort}
+                    onChange={(e) => {
+                      setSort(e.target.value as SortKey);
+                      restartList();
+                    }}
+                    className="h-10 rounded-[6px] border border-line bg-paper-pure px-2.5 text-[14px] text-ink"
+                  >
+                    <option value="best">Best match</option>
+                    <option value="title">Title</option>
+                    <option value="grade">Grade</option>
+                    <option value="code">Course code</option>
+                  </select>
+                </label>
+              </div>
+
+              {hasFilters && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 animate-fade-in">
+                  {activeChips.map(({ key, value }) => (
+                    <button
+                      key={`${key}:${value}`}
+                      onClick={() => toggleFilter(key, value)}
+                      aria-label={`Remove ${chipLabel(key, value)} filter`}
+                      className="inline-flex items-center gap-2 h-9 px-3 rounded-[6px] bg-surface text-[14px] text-ink hover:bg-surface-strong transition-colors"
+                    >
+                      {chipLabel(key, value)}
+                      <CrossIcon />
+                    </button>
+                  ))}
+                  <button onClick={reset} className="h-9 pr-1.5 text-[14px] font-medium text-accent hover:text-accent-dark link-ink">
+                    Clear all filters
+                  </button>
+                  <div className="ml-auto flex flex-wrap items-center gap-2.5">
+                    {activeSet && (
+                      <span className="inline-flex items-center gap-2 text-[14px] text-ink-soft">
+                        <span>Viewing: {activeSet.name}</span>
+                        {activeSet.isDefault && (
+                          <span className="tone-red chip-tone rounded-[4px] px-1.5 py-0.5 text-[12px] font-medium">Default</span>
+                        )}
+                      </span>
+                    )}
+                    {isSignedIn ? (
+                      <SaveFiltersButton filters={filters} existingSets={savedSets} onSaved={upsertSavedSet} />
+                    ) : (
+                      <Link href="/login" className="inline-flex items-center h-9 px-3.5 rounded-[6px] border border-line text-[14px] font-medium text-ink hover:border-ink-faint transition-colors">
+                        Save filters
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-3.5 flex flex-col gap-2.5">
+                {paged.map((course) => {
+                  const key = `${course.code}-${course.grade}`;
+                  return (
+                    <CourseCard
+                      key={key}
+                      course={course}
+                      query={filters.query}
+                      expanded={expanded === key}
+                      onToggle={() => setExpanded((cur) => (cur === key ? null : key))}
+                    />
+                  );
+                })}
+              </div>
+
+              {hasMore && (
+                <button
+                  onClick={() => setPage((p) => p + 1)}
+                  className="mt-6 w-full h-12 text-[15px] font-medium text-ink bg-surface rounded-[8px] border border-line hover:bg-surface-strong transition-colors"
+                >
+                  Show more ({(results.length - paged.length).toLocaleString()} remaining)
+                </button>
+              )}
+
+              {canSwitchScope && !showExternal && !hasMore && (
+                <button
+                  onClick={() => changeScope("all")}
+                  className="mt-6 w-full min-h-12 px-4 py-2 text-[15px] font-medium text-ink bg-surface rounded-[8px] border border-line hover:bg-surface-strong transition-colors"
+                >
+                  Show {externalCount.toLocaleString()} more from AP, IB, colleges and other external credits
+                </button>
+              )}
+
+              {results.length === 0 && hasFilters && (
+                <div className="text-center px-5 py-16 rounded-[8px] border border-dashed border-line">
+                  <p className="font-display text-[24px] tracking-[-0.02em] text-ink">No courses match your filters</p>
+                  <p className="text-[15px] text-ink-soft mt-2">
+                    {hasPicks ? "Remove a filter above, or try fewer words." : "Check the spelling, or try fewer words."}
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px] font-medium">
+                    {filters.query.trim() !== "" && hasPicks && (
+                      <button
+                        onClick={() => updateFilters((f) => ({ ...emptyFilters, query: f.query }))}
+                        className="text-accent hover:text-accent-dark link-ink"
+                      >
+                        Search without filters
+                      </button>
+                    )}
+                    <button onClick={reset} className="text-accent hover:text-accent-dark link-ink">Clear filters</button>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
         </div>
-      )}
-    </article>
-  );
-}
-
-/** Mono citation line + Copy button, for pasting a course into notes or email. */
-function CopyBar({ course }: { course: CourseListItem }) {
-  const [copied, setCopied] = useState(false);
-  const text = [
-    course.code,
-    course.title,
-    `Grade ${course.grade}`,
-    course.credits ? `${course.credits} credits` : null,
-    course.category,
-  ].filter(Boolean).join(" · ");
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1400);
-    } catch {
-      // Clipboard can be blocked (insecure context, permissions); fail quietly.
-    }
-  }
-
-  return (
-    <div className="flex items-stretch gap-1.5 rounded-[8px] border border-line bg-paper-pure p-1.5">
-      <code className="flex-1 min-w-0 truncate px-3 py-2 rounded-[5px] bg-paper font-mono text-[13px] text-ink-soft" title={text}>
-        {text}
-      </code>
-      <button
-        type="button"
-        onClick={(e) => { e.stopPropagation(); void copy(); }}
-        aria-label={`Copy ${course.code} summary`}
-        className="shrink-0 px-4 rounded-[6px] bg-accent text-paper-pure text-[14px] font-medium hover:bg-accent-dark transition-colors"
-      >
-        {copied ? "Copied" : "Copy"}
-      </button>
+      </section>
     </div>
   );
 }
 
-function DetailField({ label, value }: { label: string; value: string | null }) {
-  if (!value) return null;
+function ScopeButton({ active, onClick, title, count }: { active: boolean; onClick: () => void; title: string; count: number }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className={`${EYEBROW} text-ink-faint`}>{label}</span>
-      <span className="text-[16px] text-ink">{value}</span>
-    </div>
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      className={`min-h-12 rounded-[6px] px-2 py-1.5 text-[14.5px] leading-tight transition-colors cursor-pointer ${
+        active ? "bg-ink text-paper font-medium" : "text-ink hover:bg-surface-strong"
+      }`}
+    >
+      {title} <span className={`tabular-nums ${active ? "opacity-75" : "text-ink-soft"}`}>({count.toLocaleString()})</span>
+    </button>
+  );
+}
+
+function CrossIcon() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+      <path d="M1 1L7 7M7 1L1 7" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+    </svg>
   );
 }

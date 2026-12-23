@@ -1,0 +1,692 @@
+{
+  "district": "Coquitlam",
+  "sd": "SD43",
+  "schools": [
+    {
+      "name": "Centennial Secondary School",
+      "url": "https://www.sd43.bc.ca/centennial",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement: Biology, Calculus, Chemistry, Physics, Psychology",
+          "details": "Offered in second semester, ending with the Board exam in May. Centennial is not an exam site and does not accept walk-ins.",
+          "source": "https://www.sd43.bc.ca/centennial/advanced-placement-courses",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Accelerated Science 9/10 (Grade 9)",
+          "details": "Grade 9 students take Science 9 and Science 10; leads to grade 11/12 sciences early and eligibility for AP Chemistry 12 or AP Biology 12 in Grade 12.",
+          "source": "https://www.sd43.bc.ca/centennial/accelerated-science-9-10-for-grade-9-students",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Honours Math (Grade 9) - Math 10 Honours for Grade 9 students",
+          "details": "Listed as application-based program.",
+          "source": "https://www.sd43.bc.ca/centennial/applications-forms-for-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Environmental Studies Academy (Junior & Senior)",
+          "details": "Junior (Sem 1, Gr 10): PHE 10, CLE 10, Science 10, Social Studies 10, Earth Science 11, Outdoor Leadership 10 as a full-day program. Senior (Sem 2): BC First Peoples 12, Environmental Science 11/12, First Peoples English 11/12, Life Sciences 11, Outdoor Education 11/12, Outdoor Leadership 11/12. Application required; additional program fee; day and overnight trips.",
+          "source": "https://www.sd43.bc.ca/centennial/es",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy",
+          "details": "Hockey 10, 11 & 12 courses; run with RPM Hockey; for male and female players; grades 9-12 per applications page.",
+          "source": "https://www.sd43.bc.ca/centennial/hockey-academy",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Fitness & Conditioning 11/12 - Sports Training; Optimizing Athletic Performance 11/12",
+          "details": "Listed as course pages on school site navigation (content not reviewed in detail).",
+          "source": "https://www.sd43.bc.ca/centennial",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Peer Tutoring 11/12; Athletic Leadership (Gr 11-12)",
+          "details": "Application-based classes.",
+          "source": "https://www.sd43.bc.ca/centennial/applications-forms-for-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "TRAIN in Trades host site: Automotive Service Technician; Cook (with Riverside)",
+          "details": "District trades programs delivered at Centennial.",
+          "source": "https://www.sd43.bc.ca/automotive-service-tech",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Cafeteria Teaching Kitchen (Culinary Arts)",
+          "details": "Listed in school site navigation.",
+          "source": "https://www.sd43.bc.ca/centennial",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "École Dr. Charles Best Secondary School",
+      "url": "https://www.sd43.bc.ca/charlesbest",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "French Immersion (Gr 9-12)",
+          "details": "Gr 9: Français 9, Sciences Humaines 9, Éducation Physique 9, Communication 9. Gr 10: Français 10, Sciences Humaines 10, Études de choix de carrière et de vie 10, Éducation Physique 10. Gr 11: Étude du cinéma et de la littérature francophone 11 OR Langue et culture de la francophonie 11; Peuples Autochtones de la C.-B. 11/12; Éducation Physique 11; Perspectives Mondiales 11/12. Gr 12: Français 12, Histoire 12, Étude comparative des religions du monde 12. DELF exam and French Immersion Literacy exam written in Français 12. Graduates receive a Bilingual Graduation Certificate plus Dogwood.",
+          "source": "https://www.sd43.bc.ca/charlesbest/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Construction Electrician (TRAIN in Trades host site)",
+          "details": "School's main program of choice; tuition-free Level 1 training; 16 Gr-12 credits per school page. District page: prerequisites Physics 11, Math 11 (Foundations C+/Pre-Calc C+/Workplace B), a Tech Ed 10/11 course; ~$350 student cost; runs semester 1 at Dr. Charles Best.",
+          "source": "https://www.sd43.bc.ca/charlesbest/programs-of-choice",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Skills Exploration 10-12 (Foundations in Trades)",
+          "details": "4-credit course offered at Dr. Charles Best (district list).",
+          "source": "https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Peer Tutoring; Digital Learning 10; Career Life Connections",
+          "details": "Listed in Programs & Services.",
+          "source": "https://www.sd43.bc.ca/charlesbest/programs-and-services",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Psychology 12 AP",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/course-catalogue-2026-2027-6.108a7d9074.pdf ; https://media.sd43.bc.ca/media/Default/medialib/course-planning-for-grades-10-12.d5d1e29090.pdf",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Gleneagle Secondary School",
+      "url": "https://www.sd43.bc.ca/gleneagle",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Mandarin Bilingual Program (Gr 9-12)",
+          "details": "District Mandarin Bilingual Program of Choice continues at Gleneagle (Walton Elem K-5, Scott Creek Middle 6-8, Gleneagle 9-12). District map lists 'Mandarin Immersion'.",
+          "source": "https://www.sd43.bc.ca/mandarin-bilingual-program",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "TRAIN in Trades host site: Plumber",
+          "details": "District program list says Plumber 'takes place at Gleneagle, BCIT Burnaby, and UAPIC'.",
+          "source": "https://www.sd43.bc.ca/all-programs",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Skills Exploration 10-12 (Foundations in Trades)",
+          "details": "4-credit course offered at Gleneagle.",
+          "source": "https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Cafeteria & Culinary Program",
+          "details": "Culinary Arts program runs the school cafeteria.",
+          "source": "https://www.sd43.bc.ca/gleneagle/cafeteria-culinary-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Languages: French, Spanish, Chinese (Mandarin)",
+          "details": "'Tentatively' offered per Languages page.",
+          "source": "https://www.sd43.bc.ca/gleneagle/languages",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Gleneagle Course Planning Booklet 2026-2027 School Year was read: no AP / Advanced Placement courses listed (Calculus 12 is a regular course, foundation Pre-Calculus 12).",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-27.cb50f114080.pdf ; https://www.sd43.bc.ca/gleneagle",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "Heritage Woods Secondary School",
+      "url": "https://www.sd43.bc.ca/heritagewoods",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Calculus 12 AP (ACAL-12, prerequisite Precalculus 12), Psychology 12 AP (APSY-12, teacher recommendation). Per school website department pages: AP Calculus in semester two of Gr 12 (Accelerated math pathway; recommendation >90% in Pre-Calculus 12). AP Psychology 12 does not meet Social Studies 11/12 grad requirement.",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/2026-2027-hwss-course-request-booklet.863f7d18388.pdf ; https://www.sd43.bc.ca/heritagewoods/mathematics ; https://www.sd43.bc.ca/heritagewoods/social-studies",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Math 9 Accelerated Program; Pre-Calculus 11 Honours; Literary Studies 11 Honours; English Studies 12 Honours",
+          "details": "Accelerated math requires an entrance exam.",
+          "source": "https://www.sd43.bc.ca/heritagewoods/mathematics ; https://www.sd43.bc.ca/heritagewoods/english",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Leadership & interdisciplinary: Junior Leadership 9/10, Senior Leadership 11/12, Athletic Leadership 11/12, Philanthropy 11/12, Red Cross/Kodiak's Kare 11/12, Musical Theatre 11/12",
+          "details": "Musical Theatre runs Mon/Wed/Thu 4-6 pm outside timetable.",
+          "source": "https://www.sd43.bc.ca/heritagewoods/interdisciplinary ; https://www.sd43.bc.ca/heritagewoods/interdisciplinary-1",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Skills Exploration / Foundations in Trades 11/12",
+          "details": "Electrical, Plumbing, Carpentry plus one other trade.",
+          "source": "https://www.sd43.bc.ca/heritagewoods/technology-education",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Pinetree Secondary School",
+      "url": "https://www.sd43.bc.ca/pinetree",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Anatomy & Physiology 12 Honours/AP (formerly Biology 12 H/AP), Chemistry 12 Honours/AP, Physics 12 AP; Life Sciences 11 Honours/AP (formerly Biology 11 H/AP), Chemistry 11 Honours and Physics 11 Honours are described as the first part of the AP courses. Booklet: \"Students may choose to write any of the following: AP Biology, AP Chemistry, AP Physics. No other AP exams are offered at Pinetree Secondary\"; Calculus 12 Honours students may write the UBC/SFU Challenge Exam or the AP Calculus Exam. 2026-2027 Grade 12 planning sheet: \"Students selecting Chem 12 H; Phys 12 H; Anat & Phys 12 H will be automatically placed in corresponding AP course.\" CONFLICT: www.sd43.bc.ca/pinetree/learning-centre marks Senior Sciences honours and AP Biology/Chemistry/Physics 12 \"not running 2026/27\"; the 2026-2027 booklet and Grade 12 planning sheet still list them.",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-2027-grade-10-12.27363d12553.pdf ; https://media.sd43.bc.ca/media/Default/medialib/2026-2027-grade-12-planning-sheet-fillable.71099f12555.pdf ; https://www.sd43.bc.ca/pinetree/programs-of-choice ; https://www.sd43.bc.ca/pinetree/learning-centre",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Honours: Science 9 & 10, Life Sci/Chem/Physics 11, Math 9-12, Calculus 12, Humanities 9, English 10, Social Studies 10 & 11, Art 9; Chemistry IDS; Calculus 12 IDS",
+          "details": "Several marked 'not running 2026/27' on the Honours & AP page.",
+          "source": "https://www.sd43.bc.ca/pinetree/programs-of-choice",
+          "status": "offered"
+        },
+        {
+          "type": "Academy",
+          "name": "Cisco Networking Academy",
+          "details": "IT Essentials; students receive industry-recognized CISCO IT Essentials certification.",
+          "source": "https://www.sd43.bc.ca/pinetree/technology",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Shares site with Douglas College David Lam Campus and Coquitlam Parks & Leisure",
+          "details": "Principal page mentions shared programs with Douglas College (no specific dual-credit course named).",
+          "source": "https://www.sd43.bc.ca/pinetree/principals-information",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Port Moody Secondary School",
+      "url": "https://www.sd43.bc.ca/portmoody",
+      "programs": [
+        {
+          "type": "IB",
+          "name": "IB Diploma Programme (district-wide program of choice) with Pre-IB/Pre-DP grades 9-10",
+          "details": "Only SD43 school listed for IB. Apply in December of Gr 8 (info nights Dec 1-2, 2026; applications due Dec 18, 2026 4pm); limited Gr 10/11 entry spaces. Diploma: 6 subjects (two languages, a social science - History, Business Management or Geography, an experimental science - Biology, Chemistry or Physics, Mathematics, one other incl. Visual Arts or Film), TOK, 4000-word Extended Essay, CAS. Diploma Courses (partial) option where space permits. Annual fee Gr 9-10; IBO exam fees in Gr 12.",
+          "source": "https://www.sd43.bc.ca/portmoody/ib ; https://www.sd43.bc.ca/portmoody/pmss-ib-programme-registration-information",
+          "status": "offered"
+        },
+        {
+          "type": "IB",
+          "name": "IB course outlines listed 2026-27",
+          "details": "IB Language A HL; IB French 11/12 SL; IB Mandarin 11/12 SL; IB Japanese 11/12 SL; IB Economics 11 SL; IB Geography 11/12 HL; IB History 11/12 HL; IB Biology 11/12 HL; IB Chemistry 11/12 SL; IB Physics 11/12 HL; IB Math AA SL/HL; IB TOK 11/12; IB Core 11/12 (CAS, EE, CLC). Pre-IB: Literary Studies 9, Math 9/10, Social Studies 9/10, Science 10.",
+          "source": "https://www.sd43.bc.ca/portmoody/port-moody-ib-course-outlines ; https://www.sd43.bc.ca/portmoody/ib-core",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Career Transitions: Work Experience 12, Secondary School Apprenticeship, ACE-IT",
+          "details": "SSA: 4 credits per 120 hours worked, max 16 credits (page uses older program names).",
+          "source": "https://www.sd43.bc.ca/portmoody/cafeteria-1",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Port Moody course planning presentation (Grade 9, 10 & 11, February 2024) was read: no AP / Advanced Placement courses mentioned (IB only). The full course info site http://pmss.sd43.bc.ca/courseinfo/ was not fetched (host not on the allowed list).",
+          "source": "https://media.sd43.bc.ca/media/Default/medialib/2024-course-planning-presentation-10-12.8f7fbb9250.pdf",
+          "status": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "École Riverside Secondary School",
+      "url": "https://www.sd43.bc.ca/riverside",
+      "programs": [
+        {
+          "type": "French Immersion",
+          "name": "French Immersion 'Les Rapides' (Gr 9-12)",
+          "details": "Bilingual Graduation Certificate plus Dogwood; Français Langue Seconde Immersion 12 exam; DELF opportunity in Gr 12.",
+          "source": "https://www.sd43.bc.ca/riverside/french-immersion",
+          "status": "offered"
+        },
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "Riverside Course Information 2026-2027 (myriverside.sd43.bc.ca/courseinfo, incl. full Search Courses list and Honours, Mathematics, English, Science, Social Studies pages) was read: no AP / Advanced Placement course is listed (Calculus 12 and Honours courses only). The www.sd43.bc.ca/riverside specialty-programs page still lists \"Advanced Placement\" with no subjects.",
+          "source": "https://myriverside.sd43.bc.ca/courseinfo/ ; https://myriverside.sd43.bc.ca/courseinfo/search-courses/ ; https://www.sd43.bc.ca/riverside/specialty-programs-1 ; https://www.sd43.bc.ca/riverside/about-us",
+          "status": "not_found"
+        },
+        {
+          "type": "Academy",
+          "name": "Hockey Academy; High Performance Athletic Academy",
+          "details": "Hockey Academy open to boys and girls of all skill levels; HP Athletic Academy for dryland training.",
+          "source": "https://www.sd43.bc.ca/riverside/principals-information",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Science 11 Co-op; Outdoor Education; Dance; Musical Theatre; Performing Arts Leadership; Women's Fitness 11/12; Leadership",
+          "details": "Specialty programs list.",
+          "source": "https://www.sd43.bc.ca/riverside/specialty-programs-1",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "IT certifications: Networking 11/12 (Cisco CCENT), ITM 11 (CompTIA A+), ITM 12 (Linux Essentials)",
+          "details": "",
+          "source": "https://www.sd43.bc.ca/riverside/specialty-programs-1",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Culinary Arts (District ACE-IT/TRAIN in Trades Cook host with Centennial)",
+          "details": "Principal page: Culinary Arts Chef Training with Vancouver Community College.",
+          "source": "https://www.sd43.bc.ca/riverside/specialty-programs ; https://www.sd43.bc.ca/cook",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Skills Exploration 10-12 (Foundations in Trades)",
+          "details": "4-credit course offered at Riverside.",
+          "source": "https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Terry Fox Secondary School",
+      "url": "https://www.sd43.bc.ca/terryfox",
+      "programs": [
+        {
+          "type": "AP",
+          "name": "Advanced Placement",
+          "details": "AP Chemistry 12, AP Psychology 12 (APSY-12), AP Seminar STEM (recommended for Gr. 10-12), AP World History 12, Pre-Calculus 12 & AP Calculus 12 (MPREC12H & ACAL-12; combined year-long course). Per TFS AP page: \"Currently, Terry Fox Secondary offers AP Calculus & AP Seminar. We are hoping to offer more AP courses in 2027-28\"; sidebar marks AP Chemistry and AP World History 12 as \"**New 2027\". 2026-27 Grade 11/12 course planning forms list ACAL-12 (Pre Calc 12 Honours + AP Calculus 12) and APSY-12 (AP Psychology 12).",
+          "source": "https://terryfox.sd43.bc.ca/courseguide/advanced-placement/ ; https://terryfox.sd43.bc.ca/ap/ ; https://media.sd43.bc.ca/media/Default/medialib/grade-11-course-planning-form-2026-27.9aa22910023.pdf ; https://media.sd43.bc.ca/media/Default/medialib/grade-12-course-planning-form-2026-27.999ec410024.pdf ; https://www.sd43.bc.ca/terryfox/principals-information",
+          "status": "offered"
+        },
+        {
+          "type": "Trades",
+          "name": "Apprenticeship programs: Automotive Service Technician & Carpentry",
+          "details": "Principal page. District Carpenter page: 2026 intake at Terry Fox Secondary and BCIT Burnaby (6 weeks).",
+          "source": "https://www.sd43.bc.ca/terryfox/principals-information ; https://www.sd43.bc.ca/carpenter",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "STEAM Program",
+          "details": "Referenced via terryfox.sd43.bc.ca/steam (blocked).",
+          "source": "https://www.sd43.bc.ca/terryfox/course-selection",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Chess 10/11/12 courses",
+          "details": "",
+          "source": "https://www.sd43.bc.ca/terryfox/chess-program",
+          "status": "offered"
+        },
+        {
+          "type": "Other",
+          "name": "Skills Exploration 10-12 (Foundations in Trades)",
+          "details": "4-credit course offered at Terry Fox.",
+          "source": "https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Inquiry Hub Secondary School",
+      "url": "https://www.sd43.bc.ca/inquiryhub",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "Self-directed inquiry school (program of choice by application)",
+          "details": "About half of time in scheduled project-based classes, half unscheduled (DCL) for coursework and inquiry projects. Application for September 2027 via form.",
+          "source": "https://www.sd43.bc.ca/inquiryhub/about-us ; https://www.sd43.bc.ca/inquiryhub/apply",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "Burke Mountain Secondary School",
+      "url": "https://www.sd43.bc.ca/burkemountain",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "New school",
+          "details": "Opening September 2027 for Grades 8-10, expanding to 8-12 by 2029. No program info yet.",
+          "source": "https://www.sd43.bc.ca/burkemountain/about-us ; https://www.sd43.bc.ca/school-websites",
+          "status": "offered"
+        }
+      ]
+    },
+    {
+      "name": "CABE Secondary School (alternate)",
+      "url": "https://www.sd43.bc.ca/cabe",
+      "programs": [
+        {
+          "type": "Other",
+          "name": "District alternate school (Gr 10-12, ages 16-18, by referral)",
+          "details": "Self-paced individualized core courses; GOAL program; Skills Exploration offered.",
+          "source": "https://www.sd43.bc.ca/cabe/about-us ; https://www.sd43.bc.ca/CABE ; https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+          "status": "offered"
+        }
+      ]
+    }
+  ],
+  "district_programs": [
+    {
+      "type": "IB",
+      "name": "International Baccalaureate Diploma (district-wide)",
+      "details": "SD43 offers the IB Diploma Program district-wide for equitable access, Gr 9-12 coordinated curriculum, at Port Moody Secondary.",
+      "source": "https://www.sd43.bc.ca/international-baccalaureate",
+      "schools": [
+        "Port Moody Secondary School"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "French Immersion",
+      "name": "Early & Late French Immersion",
+      "details": "Early FI from K; Late FI from Gr 6 (Citadel, Moody, Montgomery middle). Gr 9-10: 50% French; Gr 11-12: 25%. Secondary FI schools: École Dr. Charles Best, École Riverside. Core French offered as elective in every secondary school. Applications via Programs of Choice (Jan 7-13, 2027).",
+      "source": "https://www.sd43.bc.ca/french-programs",
+      "schools": [
+        "École Dr. Charles Best Secondary School",
+        "École Riverside Secondary School"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Mandarin Bilingual Program",
+      "details": "50/50 English-Mandarin program of choice; secondary continuation at Gleneagle.",
+      "source": "https://www.sd43.bc.ca/mandarin-bilingual-program",
+      "schools": [
+        "Gleneagle Secondary School"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "TRAIN in Trades (Youth Train in Trades)",
+      "details": "25+ tuition-free dual-credit Level 1 trades programs, mostly in Gr 12; apply in Gr 11 by March 1; Canadian citizen/PR; student costs for materials. Programs: Aircraft Maintenance Engineer (BCIT Aerospace), Appliance Service Tech (KPU Cloverdale), Automotive Service Tech (Centennial), Auto Collision & Refinishing (VCC), Baker (VCC), Cabinetmaker (BCIT), Carpenter (Terry Fox + BCIT), CNC Machinist (BCIT), Cook (Centennial and Riverside), Electrician (Dr. Charles Best), Hairstylist (VCC), Heavy Duty Equipment Tech (VCC/BCIT), Ironworker (BCIT), Landscape Horticulturist, Marine Mechanical Tech (BCIT Annacis), Metal Fabricator (BCIT/KPU), Millwright (BCIT/KPU), Motorcycle Mechanic (KPU Cloverdale per detail page; BCIT per summary), Parts Technician, Painter (KPU Cloverdale per detail page; Finishing Trades Institute per summary), Plumber (Gleneagle, BCIT, UAPIC), Refrigeration Mechanic (BCIT), Security Systems Tech, Sheet Metal Worker (BCIT), Welder (BCIT).",
+      "source": "https://www.sd43.bc.ca/careerprograms/train-in-trades ; https://www.sd43.bc.ca/careerprograms/trades-programs-list ; https://www.sd43.bc.ca/all-programs",
+      "schools": [
+        "Centennial Secondary School",
+        "Dr. Charles Best Secondary School",
+        "Terry Fox Secondary School",
+        "Riverside Secondary School",
+        "Gleneagle Secondary School"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Trades",
+      "name": "WORK in Trades (Youth Work in Trades)",
+      "details": "For students already in a paid trades job; coursework online via Coquitlam Open Learning; up to 16 grad credits; possible $1000 Ministry scholarship.",
+      "source": "https://www.sd43.bc.ca/careerprograms/work-in-trades",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "KPU Pre-Health",
+      "details": "BIOL 1160, BIOL 1260, PSYC 1100, ENGL 1100 at KPU Langley; 12 university credits + 16 HS credits; Gr 12; $300 fee; prereqs Chem 11 (B), Life Sci 11 (B), Anatomy & Physiology 12 (B), English 12 (C+).",
+      "source": "https://www.sd43.bc.ca/careerprograms/dual-credit-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "WCC Early Childhood Educator (ECE Assistant)",
+      "details": "Western Community College at Riverside Centre, Maple Ridge; Sept-May; 969 hrs; not recognized by ECE Registry (equivalency process needed).",
+      "source": "https://www.sd43.bc.ca/careerprograms/dual-credit-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "WCC Medical Office Assistant",
+      "details": "Riverside Centre, Maple Ridge; Sept-Feb; 520 hrs.",
+      "source": "https://www.sd43.bc.ca/careerprograms/dual-credit-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "KPU Computer Aided Design & Drafting (CADD)",
+      "details": "KPU Cloverdale Tue/Thu evenings; CADD 1100/1150/1160/1110; 4 HS credits per KPU course; $300; prereq Pre-Calc 11 (C) or Foundations 11 (C+).",
+      "source": "https://www.sd43.bc.ca/careerprograms/dual-credit-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "Emily Carr University 'HeadStart in Art' (FNDT 108)",
+      "details": "Saturdays Sem 1 at ECU Vancouver; 3 ECU credits + 4 HS credits; portfolio waiver for ECU admission; $200; prereqs English 11 (C), Visual Art 11 & 12 (C+).",
+      "source": "https://www.sd43.bc.ca/careerprograms/dual-credit-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Dual Credit",
+      "name": "BCIT Trades Discovery (General / Women in Trades)",
+      "details": "~15 trades sampled; 16 Gr 12 credits + BCIT credits; 2 HS seats per intake across Lower Mainland; BCIT assessments required.",
+      "source": "https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Skills Exploration 10-12 (Foundations in Trades 11/12)",
+      "details": "4-credit high school course offered at CABE, Dr. Charles Best, Gleneagle, Heritage Woods, Riverside and Terry Fox.",
+      "source": "https://www.sd43.bc.ca/careerprograms/explore-the-trades",
+      "schools": [
+        "CABE",
+        "Dr. Charles Best",
+        "Gleneagle",
+        "Heritage Woods",
+        "Riverside",
+        "Terry Fox"
+      ],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Junior Firefighter Academies",
+      "details": "With Coquitlam, PoCo and Port Moody Fire Rescue; Gr 11-12; application (due Dec 4, 2026), fitness test, interview.",
+      "source": "https://www.sd43.bc.ca/careerprograms/experiences",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Certifications: 'What the L' ICBC learner program; Occupational First Aid Level 1 ($95); BCIT Enhanced Bridge Watch Rating",
+      "details": "",
+      "source": "https://www.sd43.bc.ca/careerprograms/certifications",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Coquitlam Open Learning 10-12 (online) and Summer Learning",
+      "details": "Accredited online secondary courses; summer credit/completion courses for Gr 9-12.",
+      "source": "https://www.sd43.bc.ca/all-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Challenge, Equivalency and External Credentials",
+      "details": "Earn grad credits for learning outside regular classes meeting provincial standards.",
+      "source": "https://www.sd43.bc.ca/all-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Alternate programs: CABE, Encompass 10-12, Customized Learning Centre (Gr 9-12), Suwa'lkh (late Gr 8-10)",
+      "details": "",
+      "source": "https://www.sd43.bc.ca/all-programs",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "Gifted Education",
+      "details": "School-, district- and community-based programs for identified gifted students.",
+      "source": "https://www.sd43.bc.ca/gifted-education",
+      "schools": [],
+      "status": "offered"
+    },
+    {
+      "type": "Other",
+      "name": "SD43 STEAM Secondary Innovation Design Challenge 'STEAMing into the Future'",
+      "details": "District extracurricular team challenge (design thinking + AI); celebration event in May; contact school STEAM Lead teacher.",
+      "source": "https://www.sd43.bc.ca/sd43-steam-secondary-innovation-design-challenge.25928",
+      "schools": [],
+      "status": "offered"
+    }
+  ],
+  "course_guides": [
+    {
+      "school": "Centennial",
+      "url": "https://heyzine.com/flip-book/4bc7fcd054.html",
+      "verified": false,
+      "note": "Course Planner 2027-28 linked from https://www.sd43.bc.ca/centennial/course-planning-2026-27 (external host, not fetched)"
+    },
+    {
+      "school": "Centennial",
+      "url": "https://www.sd43.bc.ca/centennial/course-planning-2026-27",
+      "verified": true
+    },
+    {
+      "school": "Dr. Charles Best",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/course-catalogue-2026-2027-6.108a7d9074.pdf",
+      "verified": true,
+      "note": "Course Catalogue 2026-2027, linked from https://www.sd43.bc.ca/charlesbest/counselling",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Dr. Charles Best",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-for-grades-10-12.d5d1e29090.pdf",
+      "verified": true,
+      "note": "Dr. Charles Best \"Getting Ready for Grade 10, 11 and 12\" presentation (pages dated 2/9/2026)"
+    },
+    {
+      "school": "Gleneagle",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-27.cb50f114080.pdf",
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/gleneagle/course-selection",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Heritage Woods",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/2026-2027-hwss-course-request-booklet.863f7d18388.pdf",
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/heritagewoods/counselling; department pages on www.sd43.bc.ca/heritagewoods contain full course descriptions (verified)",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Pinetree",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/course-planning-booklet-2026-2027-grade-10-12.27363d12553.pdf",
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/pinetree/course-planning-information",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Port Moody",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/2024-course-planning-presentation-10-12.8f7fbb9250.pdf",
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/portmoody/counselling; IB outlines at https://www.sd43.bc.ca/portmoody/port-moody-ib-course-outlines",
+      "year": "February 2024"
+    },
+    {
+      "school": "Riverside",
+      "url": "https://myriverside.sd43.bc.ca/courseinfo/",
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/riverside/specialty-programs",
+      "year": "2026-2027"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://terryfox.sd43.bc.ca/courseguide/",
+      "verified": true,
+      "note": "linked from https://www.sd43.bc.ca/terryfox/course-selection; grade planning forms on media.sd43.bc.ca"
+    },
+    {
+      "school": "Centennial",
+      "url": "https://heyzine.com/flip-book/694fabcba2.html",
+      "verified": false,
+      "note": "Second heyzine flip-book linked from https://www.sd43.bc.ca/centennial/course-planning-2026-27 (external host, blocked; not fetched)"
+    },
+    {
+      "school": "Pinetree",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/2026-2027-grade-12-planning-sheet-fillable.71099f12555.pdf",
+      "verified": true,
+      "year": "2026-2027",
+      "note": "Grade 12 planning sheet, linked from https://www.sd43.bc.ca/pinetree/course-planning-information"
+    },
+    {
+      "school": "Port Moody",
+      "url": "http://pmss.sd43.bc.ca/courseinfo/",
+      "verified": false,
+      "note": "Course info site linked from https://www.sd43.bc.ca/portmoody/counselling; host not on allowed list, not fetched"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://terryfox.sd43.bc.ca/ap/",
+      "verified": true,
+      "note": "TFS AP Program page, linked from the course guide"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/grade-11-course-planning-form-2026-27.9aa22910023.pdf",
+      "verified": true,
+      "year": "2026-27",
+      "note": "Grade 11 course planning form, linked from https://www.sd43.bc.ca/terryfox/course-selection"
+    },
+    {
+      "school": "Terry Fox",
+      "url": "https://media.sd43.bc.ca/media/Default/medialib/grade-12-course-planning-form-2026-27.999ec410024.pdf",
+      "verified": true,
+      "year": "2026-27",
+      "note": "Grade 12 course planning form, linked from https://www.sd43.bc.ca/terryfox/course-selection"
+    }
+  ],
+  "blocked_urls": [
+    "https://heyzine.com/flip-book/4bc7fcd054.html",
+    "https://www.inquiryhub.org/",
+    "https://cicmsapi.azurewebsites.net/sd43 (program/school list API; data was embedded in page HTML instead)",
+    "https://www.rpmhockey.com/",
+    "https://ce43.augusoft.net/ (Coquitlam Open Learning / Summer Learning)",
+    "https://heyzine.com/flip-book/694fabcba2.html (Centennial; heyzine.com blocked)",
+    "http://pmss.sd43.bc.ca/courseinfo/ (Port Moody course info; host not on allowed list, not attempted)"
+  ],
+  "notes": "Secondary school list from embedded data on https://www.sd43.bc.ca/school-websites (type SEC): Centennial, Dr. Charles Best, Gleneagle, Heritage Woods, Pinetree, Port Moody, Riverside, Terry Fox, Inquiry Hub, Burke Mountain (opens Sept 2027, Gr 8-10); CABE listed as OTHER (alternate). Secondary schools serve Gr 9-12. All facts fetched 2026-12-15 from www.sd43.bc.ca. AP: Centennial (5 subjects), Pinetree (7 listed, sciences not running 2026/27), Heritage Woods (Calculus, Psychology), Riverside and Terry Fox (AP mentioned, subjects not found). No AP found for Charles Best, Gleneagle, Port Moody (IB school), Inquiry Hub. No district-level AP page found. Douglas College/BCIT dual credit: BCIT trades only via TRAIN in Trades/Trades Discovery; no Douglas College dual-credit program found. Some school pages contain stale info (e.g., Charles Best electrician page mentions Camosun College and 2016-17; PMSS uses old ACE-IT/SSA naming). Course booklets on media.sd43.bc.ca could not be verified (blocked). UPDATE 2026-12-15 (booklets on media.sd43.bc.ca, myriverside.sd43.bc.ca and terryfox.sd43.bc.ca now fetched and read): AP lists from booklets: Terry Fox (AP Chemistry 12, AP Psychology 12, AP Seminar STEM, AP World History 12, Pre-Calculus 12 & AP Calculus 12; AP page says currently AP Calculus & AP Seminar, Chemistry and World History new 2027), Heritage Woods (Calculus 12 AP, Psychology 12 AP), Pinetree (AP Biology/Chemistry/Physics only). Corrections: Dr. Charles Best DOES offer Psychology 12 AP per its 2026-2027 Course Catalogue (earlier \"no AP found\" was wrong). Pinetree: 2026-2027 booklet says \"No other AP exams are offered at Pinetree Secondary\" beyond Biology/Chemistry/Physics, contradicting the Programs of Choice page list (AP English Language 11, AP Literature 12, AP European History, AP Economics), which were removed from the AP entry; the booklet and 2026-2027 Grade 12 planning sheet still list the AP sciences although the learning-centre page says \"not running 2026/27\" (unresolved conflict). Riverside: 2026-2027 course info site lists no AP courses; AP status changed from \"offered\" to \"not_found\" (website specialty-programs page still mentions Advanced Placement). Gleneagle 2026-2027 booklet: no AP. Port Moody Feb 2024 presentation: no AP (pmss.sd43.bc.ca/courseinfo not fetched). Centennial course planner (heyzine.com) still unreadable; Centennial AP entry unchanged (website source). Dr. Charles Best FI entry is a summary; the 2026-2027 catalogue says FI students take a minimum of four FI classes over Gr 11-12 (Français langue seconde immersion 11 and 12 required) and lists electives incl. Éducation Physique 11, Perspectives Mondiales 11/12, Communication Orale 12, Histoire du Monde 12.",
+  "retrieved": "2026-12-15"
+}
