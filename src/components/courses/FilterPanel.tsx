@@ -25,14 +25,13 @@ export default function FilterPanel({
   onClear,
 }: {
   filters: Filters;
-  options: Record<FilterKey, Option[]>;
+  options: Record<Exclude<FilterKey, "grades">, Option[]>;
   onToggle: (key: FilterKey, value: string) => void;
   onClear: (key: FilterKey) => void;
 }) {
   const [showGuide, setShowGuide] = useState(false);
   const [allLanguages, setAllLanguages] = useState(false);
 
-  const grades = withSelected(options.grades, filters.grades).sort((a, b) => Number(a.value) - Number(b.value));
   const languages = withSelected(options.languages, filters.languages).sort((a, b) => b.count - a.count);
   const shownLanguages = allLanguages
     ? languages
@@ -46,16 +45,6 @@ export default function FilterPanel({
 
   return (
     <div className="flex flex-col gap-6">
-      <FilterGroup label="Grade">
-        <div className="grid grid-cols-3 gap-1.5">
-          {grades.map((o) => (
-            <Chip key={o.value} active={filters.grades.includes(o.value)} onClick={() => onToggle("grades", o.value)} center>
-              Grade {o.value}
-            </Chip>
-          ))}
-        </div>
-      </FilterGroup>
-
       <FilterGroup label="Counts toward">
         <CheckboxDropdown
           label="Counts toward"
@@ -151,19 +140,18 @@ function FilterGroup({ label, children }: { label: string; children: ReactNode }
 }
 
 function Chip({
-  active, onClick, count, center, children,
+  active, onClick, count, children,
 }: {
   active: boolean;
   onClick: () => void;
   count?: number;
-  center?: boolean;
   children: ReactNode;
 }) {
   return (
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`flex items-center gap-2 min-h-10 px-3 py-1.5 rounded-[6px] text-[14px] text-left border transition-colors duration-150 cursor-pointer ${center ? "justify-center !px-1" : ""} ${
+      className={`flex items-center gap-2 min-h-10 px-3 py-1.5 rounded-[6px] text-[14px] text-left border transition-colors duration-150 cursor-pointer ${
         active ? "bg-ink text-paper border-ink font-medium" : "bg-paper-pure text-ink border-line hover:border-ink-faint"
       }`}
     >

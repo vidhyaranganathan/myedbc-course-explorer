@@ -36,6 +36,9 @@ export function filtersEqual(a: Filters, b: Filters): boolean {
   );
 }
 
+/** College, AP, IB, music exams and so on: most of the list, but not what most people look for first. */
+export const EXTERNAL_CATEGORY = "External Credential";
+
 interface Searchable {
   code: string;
   grade: string;
@@ -59,6 +62,9 @@ export function queryTokens(query: string): string[] {
   return words.length > 1 ? words.filter((w) => w !== "grade") : words;
 }
 
+// Short names that hide inside other words ("ap" in "Capilano"), so they must match a whole word.
+const WHOLE_WORDS = new Set(["ap", "ib"]);
+
 // Courses are immutable once loaded, so each one is normalized only once.
 const haystacks = new WeakMap<Searchable, { title: string; code: string; all: string }>();
 
@@ -81,6 +87,7 @@ export function filterCourses<T extends Searchable>(courses: T[], filters: Filte
       const { title, code, all } = haystackOf(c);
       // Course codes are long numbers, so a short number only counts there as a prefix.
       const matches = (t: string) =>
+        WHOLE_WORDS.has(t) ? title.split(/[^\p{L}\p{N}]+/u).includes(t) :
         /^\d{1,2}$/.test(t) ? t === c.grade || title.includes(t) || code.startsWith(t) : all.includes(t);
       if (!tokens.every(matches)) return false;
     }

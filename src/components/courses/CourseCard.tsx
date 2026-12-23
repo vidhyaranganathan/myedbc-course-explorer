@@ -126,7 +126,7 @@ function AddToCredits({ course }: { course: CourseListItem }) {
           }))
         }
         aria-label={`${added ? "Remove" : "Add"} ${course.title} ${added ? "from" : "to"} my credits`}
-        className={`h-9 px-3 rounded-[6px] border text-[14px] font-medium transition-colors ${
+        className={`h-9 px-2.5 sm:px-3 whitespace-nowrap rounded-[6px] border text-[14px] font-medium transition-colors ${
           added ? "border-ink bg-ink text-paper" : "border-line bg-paper-pure text-ink hover:border-ink-faint"
         }`}
       >

@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { Suspense, useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { CourseListItem } from "@/lib/types";
 import {
   emptyFilters,
+  EXTERNAL_CATEGORY,
   filterCourses,
   filtersEqual,
   filtersFromParams,
@@ -20,26 +22,49 @@ import { requirementLabel } from "@/lib/requirements";
 import type { SavedFilterSet } from "@/lib/user-types";
 import CourseCard from "@/components/courses/CourseCard";
 import FilterPanel, { type FilterKey } from "@/components/courses/FilterPanel";
+import StartingPoints from "@/components/courses/StartingPoints";
 import SaveFiltersButton from "@/components/courses/SaveFiltersButton";
 
 const PAGE_SIZE = 50;
 const URL_SYNC_DELAY_MS = 250;
 
-const FILTER_KEYS: FilterKey[] = ["requirements", "grades", "subjects", "categories", "languages", "credits"];
+const GRADES = ["10", "11", "12"];
+// Grades are left out: their buttons are always on screen and already show what is selected.
+const CHIP_KEYS: FilterKey[] = ["requirements", "subjects", "categories", "languages", "credits"];
+
+/** Whether the list includes external credentials. null = not chosen, so school courses only. */
+type Scope = "school" | "all" | null;
+
+function scopeFromParams(params: URLSearchParams): Scope {
+  const show = params.get("show");
+  return show === "school" || show === "all" ? show : null;
+}
 
 function chipLabel(key: FilterKey, value: string): string {
-  if (key === "grades") return `Grade ${value}`;
   if (key === "credits") return `${value} ${value === "1" ? "credit" : "credits"}`;
   if (key === "subjects") return formatSubject(value);
   if (key === "requirements") return requirementLabel(value);
   return value;
 }
 
+/** Next.js requires a Suspense boundary around anything that reads the URL's search params. */
 export default function Home() {
+  return (
+    <Suspense>
+      <CourseFinder />
+    </Suspense>
+  );
+}
+
+function CourseFinder() {
   const [courses, setCourses] = useState<CourseListItem[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [filters, setFilters] = useState<Filters>(emptyFilters);
-  const [sort, setSort] = useState<SortKey>("best");
+  // The query string the page was opened with, captured before the URL sync below rewrites it.
+  const searchParams = useSearchParams();
+  const [initialParams] = useState(() => new URLSearchParams(searchParams.toString()));
+  const [filters, setFilters] = useState<Filters>(() => filtersFromParams(initialParams));
+  const [sort, setSort] = useState<SortKey>(() => sortFromParams(initialParams));
+  const [scope, setScope] = useState<Scope>(() => scopeFromParams(initialParams));
   const [page, setPage] = useState(0);
   const [expanded, setExpanded] = useState<string | null>(null);
   // Small screens only: the filter panel is always visible from the lg breakpoint up.
@@ -49,8 +74,7 @@ export default function Home() {
   const [savedSets, setSavedSets] = useState<SavedFilterSet[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
-  // The query string the page was opened with, captured before the URL sync below rewrites it.
-  const initialParams = useRef<URLSearchParams | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Press "/" anywhere (outside a text field) to jump to search.
   useEffect(() => {
@@ -74,8 +98,6 @@ export default function Home() {
 
   useEffect(() => {
     let cancelled = false;
-    const params = new URLSearchParams(window.location.search);
-    initialParams.current ??= params;
     fetch("/api/courses")
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load courses (${r.status})`);
@@ -83,9 +105,6 @@ export default function Home() {
       })
       .then((data: CourseListItem[]) => {
         if (cancelled) return;
-        const fromUrl = filtersFromParams(params);
-        if (!filtersEqual(fromUrl, emptyFilters)) setFilters(fromUrl);
-        setSort(sortFromParams(params));
         setCourses(data.map((c) => ({ ...c, title: formatTitle(c) })));
       })
       .catch((e: Error) => {
@@ -102,8 +121,7 @@ export default function Home() {
       .then((sets: SavedFilterSet[]) => {
         if (cancelled) return;
         setSavedSets(sets);
-        const params = initialParams.current ?? new URLSearchParams();
-        const loadId = params.get("loadFilterSet");
+        const loadId = initialParams.get("loadFilterSet");
         const requested = loadId ? sets.find((s) => s.id === loadId) : undefined;
         if (requested) {
           setFilters(requested.filters);
@@ -111,41 +129,74 @@ export default function Home() {
         }
         // A default set must not replace a shared link's filters, or anything already typed.
         const fallback = loadId ? undefined : sets.find((s) => s.isDefault);
-        if (fallback && filtersEqual(filtersFromParams(params), emptyFilters)) {
+        if (fallback && !scopeFromParams(initialParams) && filtersEqual(filtersFromParams(initialParams), emptyFilters)) {
           setFilters((cur) => (filtersEqual(cur, emptyFilters) ? fallback.filters : cur));
         }
       })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [isSignedIn]);
+  }, [isSignedIn, initialParams]);
+
+  const hasFilters = !filtersEqual(filters, emptyFilters);
+  // Until someone searches or picks something, show starting points instead of thousands of courses.
+  const browsing = hasFilters || scope !== null;
 
   // Mirror filters into the URL so a search survives refresh and can be shared.
   useEffect(() => {
-    if (!courses) return;
     const timer = setTimeout(() => {
       const params = filtersToParams(filters, sort, new URLSearchParams(window.location.search));
       params.delete("loadFilterSet");
-      const search = params.toString();
-      window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`);
+      params.delete("show");
+      if (scope === "all" || (scope && !hasFilters)) params.set("show", scope);
+      const search = params.size > 0 ? `?${params}` : "";
+      if (search === window.location.search) return;
+      const url = `${window.location.pathname}${search}${window.location.hash}`;
+      // Leaving the starting points is a step of its own, so the Back button returns to them.
+      if (window.location.search === "") window.history.pushState(null, "", url);
+      else window.history.replaceState(null, "", url);
     }, URL_SYNC_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [courses, filters, sort]);
+  }, [filters, hasFilters, scope, sort]);
+
+  useEffect(() => {
+    function onPopState() {
+      if (window.location.pathname !== "/") return;
+      const params = new URLSearchParams(window.location.search);
+      setFilters(filtersFromParams(params));
+      setSort(sortFromParams(params));
+      setScope(scopeFromParams(params));
+      setPage(0);
+      setExpanded(null);
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const matches = useMemo(() => filterCourses(courses ?? [], filters), [courses, filters]);
+  const schoolMatches = useMemo(() => matches.filter((c) => c.category !== EXTERNAL_CATEGORY), [matches]);
+  const externalCount = matches.length - schoolMatches.length;
+  const pickedCategory = filters.categories.length > 0;
+  // With no school course to show, go straight to the external ones rather than to an empty page.
+  const onlyExternal = !pickedCategory && schoolMatches.length === 0 && externalCount > 0;
+  const showExternal = scope === "all" || pickedCategory || onlyExternal;
+  const canSwitchScope = !pickedCategory && !onlyExternal && externalCount > 0;
 
   const filterOptions = useMemo(() => {
     const all = courses ?? [];
-    const facet = (key: FilterKey) => getFilterOptions(filterCourses(all, { ...filters, [key]: [] }))[key];
+    const listed = showExternal ? all : all.filter((c) => c.category !== EXTERNAL_CATEGORY);
+    const facet = (key: FilterKey, from = listed) => getFilterOptions(filterCourses(from, { ...filters, [key]: [] }))[key];
     return {
-      grades: facet("grades"),
-      categories: facet("categories"),
+      // Picking a category overrides the school/all switch, so offer every one.
+      categories: facet("categories", all),
       languages: facet("languages"),
       subjects: facet("subjects"),
       credits: facet("credits"),
       requirements: facet("requirements"),
     };
-  }, [courses, filters]);
+  }, [courses, filters, showExternal]);
   const results = useMemo(
-    () => sortCourses(filterCourses(courses ?? [], filters), sort, filters.query),
-    [courses, filters, sort]
+    () => sortCourses(showExternal ? matches : schoolMatches, sort, filters.query),
+    [matches, schoolMatches, showExternal, sort, filters.query]
   );
   const paged = useMemo(() => results.slice(0, (page + 1) * PAGE_SIZE), [results, page]);
   const hasMore = paged.length < results.length;
@@ -176,9 +227,28 @@ export default function Home() {
     }
   }
 
-  function updateFilters(next: (f: Filters) => Filters) {
+  function updateFilters(change: (f: Filters) => Filters) {
+    const next = change(filters);
     setFilters(next);
+    // Taking off the last filter leads back to the starting points, not to the full list.
+    if (filtersEqual(next, emptyFilters)) setScope(null);
     restartList();
+  }
+
+  function changeScope(next: Scope) {
+    setScope(next);
+    restartList();
+  }
+
+  /** The button that was pressed is about to disappear, so move on to the results that replace it. */
+  function focusResults() {
+    requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true });
+      const section = resultsRef.current;
+      if (section && section.getBoundingClientRect().top < parseFloat(getComputedStyle(section).scrollMarginTop)) {
+        section.scrollIntoView?.({ block: "start", behavior: "instant" });
+      }
+    });
   }
 
   function toggleFilter(key: FilterKey, value: string) {
@@ -192,10 +262,10 @@ export default function Home() {
     updateFilters(() => emptyFilters);
   }
 
-  const activeChips = FILTER_KEYS.flatMap((key) => filters[key].map((value) => ({ key, value })));
-  const hasFilters = filters.query !== "" || activeChips.length > 0;
+  const activeChips = CHIP_KEYS.flatMap((key) => filters[key].map((value) => ({ key, value })));
+  /** Anything selected besides the search text. */
+  const hasPicks = !filtersEqual({ ...filters, query: "" }, emptyFilters);
   const isLoading = courses === null && !loadError;
-  const total = courses?.length ?? 0;
 
   return (
     <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12">
@@ -204,8 +274,7 @@ export default function Home() {
           Find your BC high school courses
         </h1>
         <p className="mt-3 text-[16px] sm:text-[18px] leading-[1.5] text-ink-soft max-w-[62ch] text-pretty">
-          {courses ? `Search ${total.toLocaleString()} courses` : "Search courses"} for grades 10 to 12 in the 2023 Graduation Program.{" "}
-          <Link href="/guide" className="link-ink whitespace-nowrap font-medium text-ink">See how credits work</Link>
+          Search by name, pick a grade, or start with what you need to graduate.
         </p>
       </header>
 
@@ -225,7 +294,7 @@ export default function Home() {
               updateFilters((f) => ({ ...f, query }));
             }}
             placeholder={'Try "math 11", "biology" or a course code'}
-            disabled={isLoading || !!loadError}
+            disabled={!!loadError}
             aria-label="Search courses"
             className="w-full pl-11 pr-12 h-[52px] rounded-[8px] border border-ink-faint bg-paper-pure text-[16px] text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/10 transition-[border-color,box-shadow] disabled:opacity-60"
           />
@@ -246,7 +315,7 @@ export default function Home() {
             </kbd>
           )}
         </div>
-        <button
+        {browsing && <button
           onClick={() => {
             setShowFilters((s) => !s);
             resultsRef.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
@@ -256,11 +325,26 @@ export default function Home() {
           className="lg:hidden shrink-0 h-[52px] px-4 rounded-[8px] border border-ink-faint bg-paper-pure text-[15px] font-medium text-ink"
         >
           Filters{activeChips.length > 0 && ` (${activeChips.length})`}
-        </button>
+        </button>}
       </div>
 
-      <section ref={resultsRef} className="mt-3 sm:mt-5 scroll-mt-[84px] sm:scroll-mt-[150px] lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-10 lg:items-start">
-        <aside
+      <div role="group" aria-label="Grade" className="mt-1 grid grid-cols-3 gap-2 max-w-[480px]">
+        {GRADES.map((g) => (
+          <button
+            key={g}
+            onClick={() => toggleFilter("grades", g)}
+            aria-pressed={filters.grades.includes(g)}
+            className={`h-12 rounded-[8px] border text-[16px] font-medium transition-colors cursor-pointer ${
+              filters.grades.includes(g) ? "border-ink bg-ink text-paper" : "border-line bg-paper-pure text-ink hover:border-ink-faint"
+            }`}
+          >
+            Grade {g}
+          </button>
+        ))}
+      </div>
+
+      <section ref={resultsRef} className={`scroll-mt-[84px] sm:scroll-mt-[150px] ${browsing ? "mt-6 lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-10 lg:items-start" : "mt-9 sm:mt-12"}`}>
+        {browsing && <aside
           id="filter-panel"
           aria-label="Filters"
           className={`${showFilters ? "block" : "hidden"} lg:block mb-8 lg:mb-0 lg:sticky lg:top-[150px] lg:max-h-[calc(100vh-166px)] lg:overflow-y-auto lg:p-1 lg:-m-1`}
@@ -282,7 +366,7 @@ export default function Home() {
           >
             Show {results.length.toLocaleString()} {results.length === 1 ? "course" : "courses"}
           </button>
-        </aside>
+        </aside>}
 
         <div className="min-w-0">
           {loadError && (
@@ -291,7 +375,20 @@ export default function Home() {
             </div>
           )}
 
-          {isLoading && (
+          {!browsing && (
+            <StartingPoints
+              onStart={(f) => {
+                updateFilters(() => f);
+                focusResults();
+              }}
+              onBrowse={() => {
+                changeScope("school");
+                focusResults();
+              }}
+            />
+          )}
+
+          {browsing && isLoading && (
             <div className="flex flex-col gap-2.5" aria-live="polite">
               <p className="text-[15px] text-ink-soft">Loading courses…</p>
               {[0, 1, 2, 3].map((i) => (
@@ -300,13 +397,23 @@ export default function Home() {
             </div>
           )}
 
-          {courses && (
+          {browsing && courses && (
             <>
+              {canSwitchScope && (
+                <div role="group" aria-label="Which courses to show" className="mb-4 grid grid-cols-2 gap-1 rounded-[8px] border border-line bg-surface p-1 max-w-[560px]">
+                  <ScopeButton active={!showExternal} onClick={() => changeScope("school")} title="School courses" count={schoolMatches.length} />
+                  <ScopeButton active={showExternal} onClick={() => changeScope("all")} title="With AP, IB, college" count={matches.length} />
+                </div>
+              )}
+              {onlyExternal && (
+                <p className="mb-4 rounded-[8px] bg-surface px-4 py-3 text-[15px] leading-[1.5] text-ink">
+                  No school courses match. These are external credits, such as AP, IB, college courses and music exams.{" "}
+                  <Link href="/guide#external" className="link-ink font-medium">How they work</Link>
+                </p>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 min-h-10">
-                <h2 className="text-[16px] font-semibold text-ink" aria-live="polite">
-                  {hasFilters
-                    ? `${results.length.toLocaleString()} of ${total.toLocaleString()} courses`
-                    : `${total.toLocaleString()} courses`}
+                <h2 ref={headingRef} tabIndex={-1} className="text-[16px] font-semibold text-ink outline-none" aria-live="polite">
+                  {results.length.toLocaleString()} {results.length === 1 ? "course" : "courses"}
                 </h2>
                 <label className="flex items-center gap-2 text-[14px] text-ink-soft">
                   Sort by
@@ -339,7 +446,7 @@ export default function Home() {
                       <CrossIcon />
                     </button>
                   ))}
-                  <button onClick={reset} className="h-9 px-1.5 text-[14px] font-medium text-accent hover:text-accent-dark link-ink">
+                  <button onClick={reset} className="h-9 pr-1.5 text-[14px] font-medium text-accent hover:text-accent-dark link-ink">
                     Clear all filters
                   </button>
                   <div className="ml-auto flex flex-wrap items-center gap-2.5">
@@ -386,14 +493,23 @@ export default function Home() {
                 </button>
               )}
 
+              {canSwitchScope && !showExternal && !hasMore && (
+                <button
+                  onClick={() => changeScope("all")}
+                  className="mt-6 w-full min-h-12 px-4 py-2 text-[15px] font-medium text-ink bg-surface rounded-[8px] border border-line hover:bg-surface-strong transition-colors"
+                >
+                  Show {externalCount.toLocaleString()} more from AP, IB, colleges and other external credits
+                </button>
+              )}
+
               {results.length === 0 && hasFilters && (
                 <div className="text-center px-5 py-16 rounded-[8px] border border-dashed border-line">
                   <p className="font-display text-[24px] tracking-[-0.02em] text-ink">No courses match your filters</p>
                   <p className="text-[15px] text-ink-soft mt-2">
-                    {activeChips.length > 0 ? "Remove a filter above, or try fewer words." : "Check the spelling, or try fewer words."}
+                    {hasPicks ? "Remove a filter above, or try fewer words." : "Check the spelling, or try fewer words."}
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px] font-medium">
-                    {filters.query.trim() !== "" && activeChips.length > 0 && (
+                    {filters.query.trim() !== "" && hasPicks && (
                       <button
                         onClick={() => updateFilters((f) => ({ ...emptyFilters, query: f.query }))}
                         className="text-accent hover:text-accent-dark link-ink"
@@ -410,6 +526,20 @@ export default function Home() {
         </div>
       </section>
     </div>
+  );
+}
+
+function ScopeButton({ active, onClick, title, count }: { active: boolean; onClick: () => void; title: string; count: number }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      className={`min-h-12 rounded-[6px] px-2 py-1.5 text-[14.5px] leading-tight transition-colors cursor-pointer ${
+        active ? "bg-ink text-paper font-medium" : "text-ink hover:bg-surface-strong"
+      }`}
+    >
+      {title} <span className={`tabular-nums ${active ? "opacity-75" : "text-ink-soft"}`}>({count.toLocaleString()})</span>
+    </button>
   );
 }
 

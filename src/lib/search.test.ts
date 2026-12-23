@@ -321,6 +321,13 @@ describe("registry-style data", () => {
     expect(find({ query: "math 26" })).toEqual([]);
   });
 
+  it("matches AP and IB as whole words only", () => {
+    const college = { ...ap, code: "3", title: "Capilano University Business 12A" };
+    const codes = (query: string) => filterCourses([ap, college], { ...emptyFilters, query }).map((c) => c.code);
+    expect(codes("ap")).toEqual(["2601099"]);
+    expect(codes("capi")).toEqual(["3"]);
+  });
+
   it("ignores periods and apostrophes", () => {
     const bc = { ...life, code: "1", title: "BC First Peoples 12" };
     const halq = { ...life, code: "2", title: "HALQ'EMEYLEM 11" };
